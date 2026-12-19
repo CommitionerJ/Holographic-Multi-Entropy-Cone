@@ -1,0 +1,89 @@
+{
+  "original_sha256": "75946f6fd9bb4a2b2cde93ac3fdad98cb458577516effab3e4d9c4867a6a7b08",
+  "transformation": "absolute workspace prefix replaced by $SOURCE_ROOT; historical receipt, not fresh replay",
+  "receipt": {
+    "updated_utc": "2026-09-28T13:23:31.934242+00:00",
+    "priority": "32",
+    "balanced_normal_dimension": 41,
+    "normalized_affine_dimension": 40,
+    "known_balanced_baseline": 886,
+    "known_32_baseline": 13,
+    "orbit_counts": {
+      "KNOWN_FACET": 13,
+      "NEW_FACET": 10,
+      "NONFACET": 52129
+    },
+    "concrete_inequality_counts": {
+      "KNOWN_FACET": 730,
+      "NEW_FACET": 1020,
+      "NONFACET": 6092770
+    },
+    "enumerated_positive_orbits_seen": 52152,
+    "complete_enumeration_runs": [
+      "minimal_run"
+    ],
+    "complete_32_enumeration": true,
+    "complete_32_facet_classification": true,
+    "streams": {
+      "outputs/vertices_32.ext": {
+        "offset": 568528708,
+        "vertex_rows": 3135752,
+        "t0_rows": 2641128,
+        "positive_rows": 494624,
+        "positive_orbits": 52110
+      },
+      "outputs/vertices_minimal.ext": {
+        "offset": 863313132,
+        "vertex_rows": 4764744,
+        "t0_rows": 4155292,
+        "positive_rows": 609452,
+        "positive_orbits": 42
+      }
+    },
+    "runs": {
+      "minimal_run": {
+        "start_utc": "2026-09-28T11:32:38.773404+00:00",
+        "command": [
+          "$SOURCE_ROOT/HMEC5_32_COMPLETE_ENUM_20260928/tools/lrslib-073a/lrs",
+          "$SOURCE_ROOT/HMEC5_32_COMPLETE_ENUM_20260928/inputs/production_minimal.ine"
+        ],
+        "source_sha256": "be56c931aef85c064edab026bdfc6743a0b3bc9ebff7ff61f26cf3911cbf0a3d",
+        "budget_seconds": 900,
+        "complete": true,
+        "output": "outputs/vertices_minimal.ext",
+        "pid": 83734,
+        "elapsed_seconds": 430.32895970810205,
+        "output_bytes": 863313132,
+        "status": "ENUMERATION_COMPLETE",
+        "exit_code": 0,
+        "timed_stop": false,
+        "output_sha256": "7f38f806c2f8a9d1c9e5db324ccc343bbefcfc64aa5da065b62cfd845839f7e7"
+      },
+      "enumeration_run": {
+        "start_utc": "2026-09-28T11:25:47.884298+00:00",
+        "command": [
+          "$SOURCE_ROOT/HMEC5_32_COMPLETE_ENUM_20260928/tools/lrslib-073a/lrs",
+          "$SOURCE_ROOT/HMEC5_32_COMPLETE_ENUM_20260928/inputs/production_32.ine"
+        ],
+        "source_sha256": "6846a13b3f4d61f1708c6088a46c3b4c1f4fb4310822704f48b77beba22a08ac",
+        "budget_seconds": 1800,
+        "complete": false,
+        "pid": 83283,
+        "elapsed_seconds": 530.4128492092714,
+        "output_bytes": 568528708,
+        "status": "INCOMPLETE",
+        "exit_code": 1,
+        "timed_stop": false,
+        "output_sha256": "ac052ab8328f1beb0735631ab66c0131ee9dc44d7f6e271adb750ac11f6598dd"
+      }
+    },
+    "unresolved_graph_rank_distribution": {},
+    "search_policy": "RESOLVE_LAST_CANDIDATE",
+    "current_stage": "ALL_32_CANDIDATES_CLASSIFIED",
+    "deadline_utc": "2026-09-29T12:05:59.004454+00:00",
+    "two_sided_rotation": {
+      "target_orbits_attempted": 1630,
+      "proved_nonfacet_orbits": 1628
+    }
+  }
+}

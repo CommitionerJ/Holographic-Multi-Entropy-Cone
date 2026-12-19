@@ -1,0 +1,14 @@
+{
+  "format": "hmec-jsonl-gzip-v1",
+  "records": 23,
+  "shards": [
+    {
+      "path": "facets-shards/0000.jsonl.gz",
+      "first_record": 702,
+      "records": 23,
+      "bytes": 2394,
+      "sha256": "72f86f890669538ebfc90f8987f63306718700e67adc568c94270362db0849b9",
+      "uncompressed_sha256": "e73aa4b287352e2051bb3b0c60d807bc0b3e7f3303d5fe14df6044e45656278b"
+    }
+  ]
+}

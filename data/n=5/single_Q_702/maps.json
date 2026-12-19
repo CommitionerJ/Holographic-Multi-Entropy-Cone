@@ -1,0 +1,14 @@
+{
+  "format": "hmec-jsonl-gzip-v1",
+  "records": 702,
+  "shards": [
+    {
+      "path": "maps-shards/0000.jsonl.gz",
+      "first_record": 0,
+      "records": 702,
+      "bytes": 19265,
+      "sha256": "3c662c295a31db15854bf49261b071f4bf377915d674478cf54fb98e7bb5db94",
+      "uncompressed_sha256": "56b59b31cb2ce308f4ada79b9e9cf3b6f84f516923b4d5e5f74cad1471474370"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "total_source_accepted_orbits": 61343,
+  "family_counts": {
+    "single_Q_702": 702,
+    "type32": 23,
+    "type221": 49639,
+    "type1112": 4144,
+    "others": 6835
+  },
+  "portable_rank50_certificates": {
+    "single_Q_702": 702,
+    "type32": 23,
+    "type221": 49639,
+    "type1112": 3869,
+    "others": 6835
+  },
+  "historical_theorems_not_replayed": {
+    "single_Q_702": 0,
+    "type32": 0,
+    "type221": 0,
+    "type1112": 275,
+    "others": 0
+  },
+  "new_source_accepted_orbits": 10979,
+  "unique_graphs": 4328,
+  "new_families_complete": false,
+  "extreme_ray_catalogue_included": false
+}

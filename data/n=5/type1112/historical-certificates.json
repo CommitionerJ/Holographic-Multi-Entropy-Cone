@@ -1,0 +1,14 @@
+{
+  "format": "hmec-jsonl-gzip-v1",
+  "records": 275,
+  "shards": [
+    {
+      "path": "historical-certificates-shards/0000.jsonl.gz",
+      "first_record": 0,
+      "records": 275,
+      "bytes": 314549,
+      "sha256": "f7fcdbbbe06ef70a2b853027e8da25eab51e2b400065cb969807d830cebd0a7c",
+      "uncompressed_sha256": "e2cdc551475aeaebd23c996373c46e222b219e7b5c4f0016a475eced1bf72655"
+    }
+  ]
+}

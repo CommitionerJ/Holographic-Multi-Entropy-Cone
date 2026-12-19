@@ -1,0 +1,45 @@
+{
+  "original_sha256": "1de18f35944448f41c89d85db8b86852a8031effa3f39d23addd5f7c93a58831",
+  "transformation": "absolute workspace prefix replaced by $SOURCE_ROOT; historical receipt, not fresh replay",
+  "receipt": {
+    "status": "VERIFIED_IMPORTED_AND_STOPPED",
+    "updated_utc": "2026-10-02T01:51:16.509857+00:00",
+    "final_counts": {
+      "facet": 49478,
+      "nonfacet": 4161041,
+      "attempted_unknown": 0,
+      "unattempted": 0
+    },
+    "known": 161,
+    "facets_including_known": 49639,
+    "final70": {
+      "FULL_HMEC_NONFACET": 67,
+      "NEW_FULL_HMEC_FACET": 3
+    },
+    "queues": {
+      "leases": 0,
+      "pending": 0,
+      "ready": 0,
+      "reservations": 0
+    },
+    "all_research_processes_exited": true,
+    "clocks_preserved": true,
+    "source_banks_unchanged": true,
+    "original_accepted_certificates_preserved": true,
+    "evidence": {
+      "CLASSIFICATION_COMPLETE.json": "6b32dbae593125a9725576a356262f3d3dd257ea6bf68da6d65c73fa565c8660",
+      "IMPORT_RECEIPT.json": "7fdc7b298edfc8fe741c715c0931927f460c5ad8a9b984f3b75e353fd01adaec",
+      "PACKAGE_REPLAY.json": "1ce7b3fe18e0f5c1513ed8c9efd7475de88070c4644296d4f90cfffdb721331c",
+      "PRODUCTION_REPLAY.json": "322b164062550e913d4667c18a9072a240036fe40cf84057580bffb7a4455b58",
+      "PROCESS_EXIT_CHECK.json": "ddf0a433f92e7049783464e63f25f6d0e731f080a9458d4c67feba66ace7595b",
+      "FINAL_QUEUES.json": "19132fa2582bb842111b365fec8f9cdad32c77474d219aee5a4fa16b0005c37b",
+      "FINAL_LIVE_REFRESH.json": "4cae8e1b11aa85e71438c07f2396ac235b26fa7dc90b5a70224169ab483bbda2"
+    },
+    "published_files": {
+      "MODEL_STATUS.json": "40e2e6c5d1f2b631fac012bc6ca2ce9f184508b5dc3de4ac9f31db8d0cde393a",
+      "CAMPAIGN.json": "582a42c35a26c63569f1731acf6ee3909d33a51f190b980f45ccaa06d3ab05d7",
+      "CURRENT_CLASSIFIER.json": "f5e88e51c6557631577784cdce6f58130da9e18fac4951b12a86e67aef177058",
+      "LIVE_221_FACET_NONFACET_5MIN.log": "c7c6ff506fe7825d13d7c645d086ff4fe76c40496209033d714a57440835659a"
+    }
+  }
+}

@@ -1,0 +1,518 @@
+{
+  "format": "hmec-jsonl-gzip-v1",
+  "records": 61343,
+  "shards": [
+    {
+      "path": "single_Q_702/maps-shards/0000.jsonl.gz",
+      "first_record": 0,
+      "records": 702,
+      "bytes": 19265,
+      "sha256": "3c662c295a31db15854bf49261b071f4bf377915d674478cf54fb98e7bb5db94",
+      "uncompressed_sha256": "56b59b31cb2ce308f4ada79b9e9cf3b6f84f516923b4d5e5f74cad1471474370"
+    },
+    {
+      "path": "type32/maps-shards/0000.jsonl.gz",
+      "first_record": 702,
+      "records": 23,
+      "bytes": 1048,
+      "sha256": "4075f53b6bfc435780607926500e74076949551c324d909782862a2f35aa93be",
+      "uncompressed_sha256": "d7991e249d57569a0bb94345f9cf4e7187e11eaaf46debdace4b61ab5511c8ff"
+    },
+    {
+      "path": "type221/maps-shards/0000.jsonl.gz",
+      "first_record": 725,
+      "records": 1000,
+      "bytes": 99397,
+      "sha256": "27589e5a8d4eb073d94cc941f278ea90a86f35322882aeccdcb45e8532ec3e38",
+      "uncompressed_sha256": "0f7d3ed89a399358250330fcf7d963200efa44d3892aa9bcf7c2b0de9bcd6a44"
+    },
+    {
+      "path": "type221/maps-shards/0001.jsonl.gz",
+      "first_record": 1725,
+      "records": 1000,
+      "bytes": 93191,
+      "sha256": "1d42623595b2a5422415bfd69cb8656173955d1a1569767022f1ab82e859c8ca",
+      "uncompressed_sha256": "09c460d5041a17ee703dd2136d0482b0c5b00f51585818d3a91b9f1050b1cc4f"
+    },
+    {
+      "path": "type221/maps-shards/0002.jsonl.gz",
+      "first_record": 2725,
+      "records": 1000,
+      "bytes": 98267,
+      "sha256": "64ed9baca6c9158a7d03b2c8de15821d8912f1435e197f6f40d6b739f7a5b331",
+      "uncompressed_sha256": "0290801b1de0c8a5b0875d7b5d60e5f671f1a27eaa387dcc5a8112cd67cfc579"
+    },
+    {
+      "path": "type221/maps-shards/0003.jsonl.gz",
+      "first_record": 3725,
+      "records": 1000,
+      "bytes": 95821,
+      "sha256": "f79048129a8fa60b7996a186f098f855ec4a6165f89e7ab7ef0c07a8f7799ab2",
+      "uncompressed_sha256": "f08147e3b4fa5e979befaacd6fb1d34339602b277221dd639c7857a28a08369c"
+    },
+    {
+      "path": "type221/maps-shards/0004.jsonl.gz",
+      "first_record": 4725,
+      "records": 1000,
+      "bytes": 90788,
+      "sha256": "548f8f87eb63a39cd7f0ceb72624e98a4e3e34d014fae263ec7bc4ffbeaac7ab",
+      "uncompressed_sha256": "771354bca0bcc3009240a6819a11df45fd27bac2f5d53ab6f487cc233bfd1adb"
+    },
+    {
+      "path": "type221/maps-shards/0005.jsonl.gz",
+      "first_record": 5725,
+      "records": 1000,
+      "bytes": 89175,
+      "sha256": "524f1cebdbb9b9bb9ba5fbbfa897bf13786eb18d69aec9ca5fbaa412e715f69f",
+      "uncompressed_sha256": "9d4c60428b53b74842a70647298efd4a80609091c1ff9b7f55cdd1fe64abe3d3"
+    },
+    {
+      "path": "type221/maps-shards/0006.jsonl.gz",
+      "first_record": 6725,
+      "records": 1000,
+      "bytes": 84132,
+      "sha256": "565d32eb7e242482abf894870444258772f1d140a4fcdbe90e2098a6f12a6f72",
+      "uncompressed_sha256": "f1ff7bbfc2e1ca80906bf0e170a66e9e9ef755f2d37af698e82439bcb2194887"
+    },
+    {
+      "path": "type221/maps-shards/0007.jsonl.gz",
+      "first_record": 7725,
+      "records": 1000,
+      "bytes": 85063,
+      "sha256": "98c79cc3f2ccb57b5e3e2eab5d95ac1d9da9bd89743a42d5c6919fae224a2656",
+      "uncompressed_sha256": "0a741474ebf43571611defe259192a914c8d8fd904bb31b15f42bdd7472f7b1e"
+    },
+    {
+      "path": "type221/maps-shards/0008.jsonl.gz",
+      "first_record": 8725,
+      "records": 1000,
+      "bytes": 89732,
+      "sha256": "3477f8cbedbfb8cdeabd7edbca7e6ef5d5bec576f9e7897d0559d46f44b4ebe7",
+      "uncompressed_sha256": "e1ba492cfbaf4293335f8082cb9cc6666359d97f2818401cb1c539583ab11e18"
+    },
+    {
+      "path": "type221/maps-shards/0009.jsonl.gz",
+      "first_record": 9725,
+      "records": 1000,
+      "bytes": 73417,
+      "sha256": "b7104d2de390f1c5a5f6f403c34c94029d85226b5091e26c39d3954e73c7ea50",
+      "uncompressed_sha256": "392493332a184a4f4df51ec444e45e83478a65b1ae726666c60083a7f6ac2638"
+    },
+    {
+      "path": "type221/maps-shards/0010.jsonl.gz",
+      "first_record": 10725,
+      "records": 1000,
+      "bytes": 82103,
+      "sha256": "bdae147abdf9f4c9acafe176f5e7a5ee27735db5caa6f37030c7078cd228306f",
+      "uncompressed_sha256": "f3872aa74cbc444e53689bcdd4457d374a1b6d7ff68d59e89175f27002390755"
+    },
+    {
+      "path": "type221/maps-shards/0011.jsonl.gz",
+      "first_record": 11725,
+      "records": 1000,
+      "bytes": 89872,
+      "sha256": "a189a6b85ec972af6ed31d05ba84627715dc17204bbfa2d98df1900d485977f3",
+      "uncompressed_sha256": "d38f89b451535f83dbe762baca5221c304d600f9bad5d80ecdc123fd7b58f8c7"
+    },
+    {
+      "path": "type221/maps-shards/0012.jsonl.gz",
+      "first_record": 12725,
+      "records": 1000,
+      "bytes": 81081,
+      "sha256": "051e65288c98a7774a28d68c43456e0d38df89f8d19a58434eb62c65f4dcfd8a",
+      "uncompressed_sha256": "6458532146f3fe893c4355c256b13efdfed42073c58399a9e9c31b913764e67f"
+    },
+    {
+      "path": "type221/maps-shards/0013.jsonl.gz",
+      "first_record": 13725,
+      "records": 1000,
+      "bytes": 68824,
+      "sha256": "969541ee07905dd44c479b86dead16d86a40d4234e40b7b7251f1306389a138b",
+      "uncompressed_sha256": "c97f39a39900aed78abcd1481b5927b896de8e31d43aa368d6a6a79370588691"
+    },
+    {
+      "path": "type221/maps-shards/0014.jsonl.gz",
+      "first_record": 14725,
+      "records": 1000,
+      "bytes": 89965,
+      "sha256": "91c9f1cdc660169b02c46200ff2f9eb5306d28f8fbfd6604fd057969da79c003",
+      "uncompressed_sha256": "392f86039adaf3e25ef432a32561f1e67b81e2fd078dc085b1ef207dce090b28"
+    },
+    {
+      "path": "type221/maps-shards/0015.jsonl.gz",
+      "first_record": 15725,
+      "records": 1000,
+      "bytes": 85318,
+      "sha256": "76db021bae8bdbd01bdc1cfda0e594d884492f6dc380fab1fb10a88a1859e08b",
+      "uncompressed_sha256": "6ebcf082cc1f75203c426cda64dbb8d7eeac6edb41e6c1a0b1526b76fadad3db"
+    },
+    {
+      "path": "type221/maps-shards/0016.jsonl.gz",
+      "first_record": 16725,
+      "records": 1000,
+      "bytes": 83635,
+      "sha256": "c59d1ea7a232d187b26f474a85f163f0473708a2776726208ed4e9ff9ff20f58",
+      "uncompressed_sha256": "70cacae4312eb0842324c890ac59c594cb4fcb3f6a1235d9fbd1569cf52ba893"
+    },
+    {
+      "path": "type221/maps-shards/0017.jsonl.gz",
+      "first_record": 17725,
+      "records": 1000,
+      "bytes": 77019,
+      "sha256": "40104ad0ceaedfc0cc892cc816b6f0a5e808fb87ba800a6f7cd8fa6bfb3fa413",
+      "uncompressed_sha256": "1d770f01c4256c9cd58ac1bcff0c6739b52731125164e5caebc908702fc731d9"
+    },
+    {
+      "path": "type221/maps-shards/0018.jsonl.gz",
+      "first_record": 18725,
+      "records": 1000,
+      "bytes": 76850,
+      "sha256": "171e6d30e80ffc589035c57c1dff460a07863fbef99fe49310ca2dc5cf332bc3",
+      "uncompressed_sha256": "dbdbadf9b9d1f0ac05a30cd807db54833a2b19b5f1dc65247fe69017b2017517"
+    },
+    {
+      "path": "type221/maps-shards/0019.jsonl.gz",
+      "first_record": 19725,
+      "records": 1000,
+      "bytes": 81921,
+      "sha256": "cdb185431e247edfa6788273e49be689ce46e2268790ca4ebe569360e3b233fe",
+      "uncompressed_sha256": "4102652f2e35d192c4c1abfe04e48df4a2dd7563913d4db2031b0a89bb33c3de"
+    },
+    {
+      "path": "type221/maps-shards/0020.jsonl.gz",
+      "first_record": 20725,
+      "records": 1000,
+      "bytes": 82301,
+      "sha256": "bcc69c54a731333ec1e4f00cf694d7027b65632692c26c1704dc08bc97f17fad",
+      "uncompressed_sha256": "78905801e793b9056daa78f1a82ca34db5711f3171252e3307926f49e656c9b8"
+    },
+    {
+      "path": "type221/maps-shards/0021.jsonl.gz",
+      "first_record": 21725,
+      "records": 1000,
+      "bytes": 80872,
+      "sha256": "0d0ec859d3433d296fb352498392d6e01e0d9c475481e92c6adf8115170a95e2",
+      "uncompressed_sha256": "2e8d53fe90f53b7c3adc22bbd68c8a3f2952999b63b5630ec9ee5331e623e6e6"
+    },
+    {
+      "path": "type221/maps-shards/0022.jsonl.gz",
+      "first_record": 22725,
+      "records": 1000,
+      "bytes": 86086,
+      "sha256": "22528eba2086b9a9b220f768ef28b76759646331e79e857c49dd01e1895ea8a0",
+      "uncompressed_sha256": "58a73f1f33edf8cf1e22e49b14153ea213dacdbdafc43157f208ce2815940f3a"
+    },
+    {
+      "path": "type221/maps-shards/0023.jsonl.gz",
+      "first_record": 23725,
+      "records": 1000,
+      "bytes": 59409,
+      "sha256": "08749cf821d4cde060ee3be5fc9e764aacb7fd48423f0984e32c00b151f14f48",
+      "uncompressed_sha256": "75030382eee8ebeb343de4d15a56f0568f93ba5cb89f2c90a1c93beee08c2b34"
+    },
+    {
+      "path": "type221/maps-shards/0024.jsonl.gz",
+      "first_record": 24725,
+      "records": 1000,
+      "bytes": 56390,
+      "sha256": "fc13622b50b0c83f04bf3cba136226b9a4dc0130a1126248bf3e193467758bfb",
+      "uncompressed_sha256": "a4c2129db76dee4e246fd5cfa64d42292bcd792694db532a2944910634fc0c33"
+    },
+    {
+      "path": "type221/maps-shards/0025.jsonl.gz",
+      "first_record": 25725,
+      "records": 1000,
+      "bytes": 67154,
+      "sha256": "1df5773e79e4207f29b5276f749dfee27cf6e8714b832dbe7d2c305cd47b4daa",
+      "uncompressed_sha256": "0d8eb5b75820eac983ab5faaca99c31b3c7d0f9c6dc2ec9f37bc57b90b558b40"
+    },
+    {
+      "path": "type221/maps-shards/0026.jsonl.gz",
+      "first_record": 26725,
+      "records": 1000,
+      "bytes": 59531,
+      "sha256": "d8f62be379233ef029b0ea9f10ff66a440554c623dac7089e35b308748ad8dce",
+      "uncompressed_sha256": "65f834b8b77c5ea5a8128133a52ac559d98336fd0aee9724d0fc47bffa7e71c5"
+    },
+    {
+      "path": "type221/maps-shards/0027.jsonl.gz",
+      "first_record": 27725,
+      "records": 1000,
+      "bytes": 70808,
+      "sha256": "f4bd1551cb649aa92ccbb241a3de03a91dd01224ff5a8ffd18469c76e801edd6",
+      "uncompressed_sha256": "ce5b6d25d2529f284bba0ddbbd9e45111db1214d416ed5f8dad9a617d44de1af"
+    },
+    {
+      "path": "type221/maps-shards/0028.jsonl.gz",
+      "first_record": 28725,
+      "records": 1000,
+      "bytes": 69596,
+      "sha256": "c71882d65f59079b02cc7d8ee37aee055705f5ac6f810befbba66a99c5a1e246",
+      "uncompressed_sha256": "7d71549018004194c5e2aea8c4744447500e96028cb4df9f5d233e370989ff62"
+    },
+    {
+      "path": "type221/maps-shards/0029.jsonl.gz",
+      "first_record": 29725,
+      "records": 1000,
+      "bytes": 70413,
+      "sha256": "00348f1f9950c28be090884f36a56511e47e8847f0367f71317fbc7ca27cd8f4",
+      "uncompressed_sha256": "52000ddbc0d994a4d48706410c197e77d30e608427fd2ee3cd30fe485fcd8835"
+    },
+    {
+      "path": "type221/maps-shards/0030.jsonl.gz",
+      "first_record": 30725,
+      "records": 1000,
+      "bytes": 68701,
+      "sha256": "6251dd0cd4e0293224e44698a9550401dba43b7273d66be1b1de4a688a6a11eb",
+      "uncompressed_sha256": "1e7a2092479e5c5c324ff546e6a2ef0ffefe809080f5c91c815563842ea33d0d"
+    },
+    {
+      "path": "type221/maps-shards/0031.jsonl.gz",
+      "first_record": 31725,
+      "records": 1000,
+      "bytes": 60289,
+      "sha256": "88cc0a8ed129032e14e9ba9d0a408ebd87dbf059d7a35e502d6f50e8005798a5",
+      "uncompressed_sha256": "bb4367409fcabbd8169981bc70145787468de8e0286560eae5feda996cce497b"
+    },
+    {
+      "path": "type221/maps-shards/0032.jsonl.gz",
+      "first_record": 32725,
+      "records": 1000,
+      "bytes": 75394,
+      "sha256": "2456f7bc3472d3fcca9b4e3f65ebf52f649f103bab3a3265527d0e427abbe2a7",
+      "uncompressed_sha256": "55ce18b3c9082caa0cd5c9f5572d2ddd6f86676e4e6e9d0a28a434c402adba66"
+    },
+    {
+      "path": "type221/maps-shards/0033.jsonl.gz",
+      "first_record": 33725,
+      "records": 1000,
+      "bytes": 43029,
+      "sha256": "585e81010d4877d974ea1b2be7a239d7ad027bba13e1f09feba1012faa1e6cfc",
+      "uncompressed_sha256": "1dcaf533ef806ab24b0fac9da857d8f50035b47a79b49f788b9a6e439ff55609"
+    },
+    {
+      "path": "type221/maps-shards/0034.jsonl.gz",
+      "first_record": 34725,
+      "records": 1000,
+      "bytes": 63846,
+      "sha256": "259f632f4083236321e9a8910135b56bfebaddb5746da075841bd0ce1b1c8e7b",
+      "uncompressed_sha256": "0b8fb80816b09ebacbcd5b945f34bf623c3adaa83826e0319e2bef6dee39f7c9"
+    },
+    {
+      "path": "type221/maps-shards/0035.jsonl.gz",
+      "first_record": 35725,
+      "records": 1000,
+      "bytes": 49236,
+      "sha256": "8a7f81760d6bd2f1c955fa1bb9868d1d2b057e6ed80381294c2f535c73edfedb",
+      "uncompressed_sha256": "14ba187a6a1789ae2c45b9bdfcb02630d18193ce7624ffab01b42d1924770770"
+    },
+    {
+      "path": "type221/maps-shards/0036.jsonl.gz",
+      "first_record": 36725,
+      "records": 1000,
+      "bytes": 49266,
+      "sha256": "b9e4b24a3543be81e4e2ebb72eb824dce83c46e4107b543f764236190ba2099d",
+      "uncompressed_sha256": "a49d9e66ef8f3bcba4adc6f581c66418c3e89406667ef7c1b43ac2167318e98c"
+    },
+    {
+      "path": "type221/maps-shards/0037.jsonl.gz",
+      "first_record": 37725,
+      "records": 1000,
+      "bytes": 70048,
+      "sha256": "ef50f08e4030ff302c9e1aa0dd93745bd25078848107a1452d9a704ce466aaeb",
+      "uncompressed_sha256": "32f5c7c5e0855061ac9ab7673cdf75e89278802aad52b5ff60cee9deca3c7721"
+    },
+    {
+      "path": "type221/maps-shards/0038.jsonl.gz",
+      "first_record": 38725,
+      "records": 1000,
+      "bytes": 39621,
+      "sha256": "34c7f10709bf184f3d95a12b10b5b08c85477ae4448b33da25d3dac9f4d9578d",
+      "uncompressed_sha256": "91da2851a4ee8c8293796e0d60efb511a5beb1208fc644ea55e7c37582eb4097"
+    },
+    {
+      "path": "type221/maps-shards/0039.jsonl.gz",
+      "first_record": 39725,
+      "records": 1000,
+      "bytes": 37120,
+      "sha256": "909dc2a90be1c1cd4f635fbd7f5f4fc0b029b4933ec29f03271714a2730c9d57",
+      "uncompressed_sha256": "6bd3f5605134ac0184efa8f13cff352f5412aa182124f430f2a0cccbf3a81ab4"
+    },
+    {
+      "path": "type221/maps-shards/0040.jsonl.gz",
+      "first_record": 40725,
+      "records": 1000,
+      "bytes": 63840,
+      "sha256": "b8d2ff3727e7d62b901b93430b822c3b72300e6eb1178ffae5ffe4ea3eb23b88",
+      "uncompressed_sha256": "ce5e5e1c27ca72551c07c1cf5caabe0842dd46e066c90c1f3532a82cc564b2a6"
+    },
+    {
+      "path": "type221/maps-shards/0041.jsonl.gz",
+      "first_record": 41725,
+      "records": 1000,
+      "bytes": 64942,
+      "sha256": "36f198e82efff5e3ec580ab8a93cb7cba05b37f6389b7eafd39abd8e042af9cb",
+      "uncompressed_sha256": "20928cb8959f84be4e26eb2c41eaf2413b8743bbd47c23d07eaf977fded22c01"
+    },
+    {
+      "path": "type221/maps-shards/0042.jsonl.gz",
+      "first_record": 42725,
+      "records": 1000,
+      "bytes": 64060,
+      "sha256": "2fd211ffda1bac4f22da2a7a9d32047ca7807a7428fcf04d8ee85cc785adddd5",
+      "uncompressed_sha256": "27233d0dd83787971f4158d60ec3a420f72642129e31ffd50526ebb1a5188a59"
+    },
+    {
+      "path": "type221/maps-shards/0043.jsonl.gz",
+      "first_record": 43725,
+      "records": 1000,
+      "bytes": 58994,
+      "sha256": "b4ab8a759a7d868843698a06da2696fd312da68da36c8d20e911c70e2758f069",
+      "uncompressed_sha256": "cbc6903ea024393b81415753c2353f828ee3f02c2468b4a78fd2dffa059c1f6c"
+    },
+    {
+      "path": "type221/maps-shards/0044.jsonl.gz",
+      "first_record": 44725,
+      "records": 1000,
+      "bytes": 58941,
+      "sha256": "a8626e7b09ac5891ac12b6f76e8247ea93dcc4cfa9719eebf330edab7a89ef85",
+      "uncompressed_sha256": "2d718a9045d632a221a07670a8ab60fdd79839b3de6191e5407fd1d799f07e33"
+    },
+    {
+      "path": "type221/maps-shards/0045.jsonl.gz",
+      "first_record": 45725,
+      "records": 1000,
+      "bytes": 54344,
+      "sha256": "fda749801c72a8a689be7717aad679a705858c2dd80fdb71a22dfd0d077c1113",
+      "uncompressed_sha256": "cfbe4b8bb09fe25a80f7d9efa2feb7259267f51560c12bd74f156c162b5d3add"
+    },
+    {
+      "path": "type221/maps-shards/0046.jsonl.gz",
+      "first_record": 46725,
+      "records": 1000,
+      "bytes": 38652,
+      "sha256": "f3a67501bb696b95b6ea2766f5a05a80cbb70ca7fbd2c61c1f1a61b88b761477",
+      "uncompressed_sha256": "1053abb4b80b15047170a2e5544f5f3e3912c7b3f2da921ad862fdf36090b251"
+    },
+    {
+      "path": "type221/maps-shards/0047.jsonl.gz",
+      "first_record": 47725,
+      "records": 1000,
+      "bytes": 39495,
+      "sha256": "70409afe86c998cbd41d2b90efb52d4a876aa95bf615d004da966eebf065cabd",
+      "uncompressed_sha256": "dc867f9de3dab86ca554ff3f2c636c4a1d5167e0333b37533960d1ac4ac801e6"
+    },
+    {
+      "path": "type221/maps-shards/0048.jsonl.gz",
+      "first_record": 48725,
+      "records": 1000,
+      "bytes": 40570,
+      "sha256": "f03a11c4808b38e7d8da7945e624581358b54e26f62e711ba17770bada41da53",
+      "uncompressed_sha256": "c6f94832b58c6f785e62a38a6c567aa5c4c84972479189ae4dfc049ff009bfbb"
+    },
+    {
+      "path": "type221/maps-shards/0049.jsonl.gz",
+      "first_record": 49725,
+      "records": 639,
+      "bytes": 22949,
+      "sha256": "b4ce654035e2bb1563d6cbd4a1368b55ce2ab19a4022961289df3af8ce00cdad",
+      "uncompressed_sha256": "2eefd4e808cbd4b7cf1db2fe45475b770db0d3a4a629b4d15b8ff071a8e69e97"
+    },
+    {
+      "path": "type1112/maps-shards/0000.jsonl.gz",
+      "first_record": 50364,
+      "records": 1000,
+      "bytes": 148183,
+      "sha256": "57cc13623ba2d204e5571f7d5d3e2bba65c449426efde4ae2de0f5d1fcbf00e7",
+      "uncompressed_sha256": "e80f3b6c26fcb66cd47284dc88d3b765e98539cab24b4615a058d1a05e56f96b"
+    },
+    {
+      "path": "type1112/maps-shards/0001.jsonl.gz",
+      "first_record": 51364,
+      "records": 1000,
+      "bytes": 144275,
+      "sha256": "fbc922d1611b50b52818956bbbaca47c3dd6f4ec7cfd8cb5d6c80fa3c7512eda",
+      "uncompressed_sha256": "3216addafa75161410484cf4783e1a52cbe43f5920c1d8d6b7d53f762092dda6"
+    },
+    {
+      "path": "type1112/maps-shards/0002.jsonl.gz",
+      "first_record": 52364,
+      "records": 1000,
+      "bytes": 148037,
+      "sha256": "288f1b4e060da14b4e10aef50c97b15e75684f248dda62285049bb62e208235f",
+      "uncompressed_sha256": "cb9cc8948ac7d3e11394bcfd82b490b6b2154ee8570adfe05502c2acefaee463"
+    },
+    {
+      "path": "type1112/maps-shards/0003.jsonl.gz",
+      "first_record": 53364,
+      "records": 1000,
+      "bytes": 147631,
+      "sha256": "8dc28408439bf6a908fa3d5dd891f07f3eceef67a7946fa0326b215d5399fefa",
+      "uncompressed_sha256": "a868a049e79463576b2334ccd42baf4db590109d4fecb4a4771cf7ab191fb157"
+    },
+    {
+      "path": "type1112/maps-shards/0004.jsonl.gz",
+      "first_record": 54364,
+      "records": 144,
+      "bytes": 22410,
+      "sha256": "dc0b9339a9233050bbfddbcb30ca049eac2fef259f997031f25a54a1429364d1",
+      "uncompressed_sha256": "d70636c0383899248ee75b1be250dde0f3165f54e2b5411eb6edc3d713818678"
+    },
+    {
+      "path": "others/maps-shards/0000.jsonl.gz",
+      "first_record": 54508,
+      "records": 1000,
+      "bytes": 525592,
+      "sha256": "4d2741a067e25a789428ffbdb6d80de3ad2b82e70eee87f7dbaa9f40018be3f9",
+      "uncompressed_sha256": "bec44f938a50c396fa7d180b09f167d6e12837ac796954b6d598505376436657"
+    },
+    {
+      "path": "others/maps-shards/0001.jsonl.gz",
+      "first_record": 55508,
+      "records": 1000,
+      "bytes": 552478,
+      "sha256": "9e964d77079b3b2709cb521ec1a20a9c573b88f9fc667e2779ed9a59df6161dc",
+      "uncompressed_sha256": "dcc0c193254ee55e565ee10a4c8573876f65cfeb5051bc68c38df50a831a343a"
+    },
+    {
+      "path": "others/maps-shards/0002.jsonl.gz",
+      "first_record": 56508,
+      "records": 1000,
+      "bytes": 543145,
+      "sha256": "1f92845fb868294f3482ef5a2f6ae4dd8a1520926d1a3a8e2731e7a93d2e624a",
+      "uncompressed_sha256": "32c9cb65929992038042095f53495251e86b128dbb1f98f3908aa929c93e4148"
+    },
+    {
+      "path": "others/maps-shards/0003.jsonl.gz",
+      "first_record": 57508,
+      "records": 1000,
+      "bytes": 550464,
+      "sha256": "4794a5d42a787da7c26d325cc0d613b9d867b75217724104cd3b54907838df95",
+      "uncompressed_sha256": "e1b02342f6e0558db381f91090586dd45a740cc99834e83d4f98d9c8e845e437"
+    },
+    {
+      "path": "others/maps-shards/0004.jsonl.gz",
+      "first_record": 58508,
+      "records": 1000,
+      "bytes": 556903,
+      "sha256": "755d3e37a8bf1c127a28ba592ddcd4c483759cb5688db8b64e10c2b7f82b4d49",
+      "uncompressed_sha256": "d97c5858488722ae7013fa5ef84b8141ba4c223334cc5e735da9ba3ee5f93832"
+    },
+    {
+      "path": "others/maps-shards/0005.jsonl.gz",
+      "first_record": 59508,
+      "records": 1000,
+      "bytes": 582438,
+      "sha256": "9ca03528a1051e22e92e14b6bf15f42eed2b111d34c2990da4f4fee5d9025e43",
+      "uncompressed_sha256": "e26327abce210f9fc827b1a761793bc16b4b89018852730b5c246af59d31fb1c"
+    },
+    {
+      "path": "others/maps-shards/0006.jsonl.gz",
+      "first_record": 60508,
+      "records": 835,
+      "bytes": 476813,
+      "sha256": "5d56a43d3a3d8e7d4eeabe3027e4f0c154e1e3a5eb66329efd7f5ce501b6f5e9",
+      "uncompressed_sha256": "eb32015da71c9d3d59c0c461e047ac62bbe9d0b3956fb2126dc5c50ab091c5a8"
+    }
+  ]
+}

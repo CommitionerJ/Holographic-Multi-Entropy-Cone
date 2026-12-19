@@ -1,0 +1,34 @@
+{
+  "original_sha256": "40e2e6c5d1f2b631fac012bc6ca2ce9f184508b5dc3de4ac9f31db8d0cde393a",
+  "transformation": "absolute workspace prefix replaced by $SOURCE_ROOT; historical receipt, not fresh replay",
+  "receipt": {
+    "version": 12,
+    "status": "PROJECTION_CLOSED_CLASSIFICATION_COMPLETE",
+    "projection_closure_proved": true,
+    "facet_classification_complete": true,
+    "added_rows_this_round": 8,
+    "previous_version_superseded": 11,
+    "exact_coefficient_vertex_count_independently_certified": false,
+    "formal_proof": false,
+    "theorem": "O91_EQUALS_PGRAPH",
+    "closure_receipt": "audit/o91_final_v2/final_acceptance/O91_EQUALS_PGRAPH.json",
+    "closure_receipt_sha256": "072755bf953d0fd16aae243521e040d978612488ba54390a153c43116f7072b0",
+    "closure_release_review": "audit/o91_release_review/RELEASE_REVIEW.json",
+    "closure_release_review_sha256": "512645459ae6a7b6449c7540a62509b3cca145be4415395e85f0f1155a3cdacd",
+    "closure_standard": "A: reviewed fixed exact engine and content-bound certificate checks",
+    "closure_published_utc": "2026-09-30T14:05:35.134413+00:00",
+    "classification_scope": "Already covered valid MIXED Bell-balanced strict two-positive fixed-sigma 221 representatives in the two existing banks",
+    "classification_completed_utc": "2026-10-02T01:51:15.312036+00:00",
+    "classification_receipt": "audit/last58_gptpro_import_20261002/CLASSIFICATION_COMPLETE.json",
+    "classification_receipt_sha256": "6b32dbae593125a9725576a356262f3d3dd257ea6bf68da6d65c73fa565c8660",
+    "classification_standard": "A: prior exact enumeration coverage plus independently accepted proof-ledger coverage",
+    "classification_counts": {
+      "facet": 49478,
+      "nonfacet": 4161041,
+      "attempted_unknown": 0,
+      "unattempted": 0,
+      "known": 161
+    },
+    "full_HMEC5_facet_enumeration_complete": false
+  }
+}

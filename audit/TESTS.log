@@ -1,0 +1,23 @@
+test_all_families_maps (test_certificates.DatabaseTests.test_all_families_maps) ... ok
+test_bad_mass_rejected (test_certificates.DatabaseTests.test_bad_mass_rejected) ... ok
+test_bad_pin_rejected (test_certificates.DatabaseTests.test_bad_pin_rejected) ... ok
+test_changed_normal_rejected (test_certificates.DatabaseTests.test_changed_normal_rejected) ... ok
+test_five_parallel_families (test_certificates.DatabaseTests.test_five_parallel_families) ... ok
+test_full_rank_reference (test_certificates.DatabaseTests.test_full_rank_reference) ... ok
+test_historical_claim_is_not_rank50 (test_certificates.DatabaseTests.test_historical_claim_is_not_rank50) ... ok
+test_missing_domain_point_rejected (test_certificates.DatabaseTests.test_missing_domain_point_rejected) ... ok
+test_native_rejects_dependent_witnesses (test_certificates.DatabaseTests.test_native_rejects_dependent_witnesses) ... ok
+test_shared_graph_references_resolve (test_certificates.DatabaseTests.test_shared_graph_references_resolve) ... ok
+test_bell_rank (test_certificates.ExactCoreTests.test_bell_rank) ... ok
+test_budget_is_not_a_value (test_certificates.ExactCoreTests.test_budget_is_not_a_value) ... ok
+test_dependent_rows (test_certificates.ExactCoreTests.test_dependent_rows) ... ok
+test_general_graph_elimination (test_certificates.ExactCoreTests.test_general_graph_elimination) ... ok
+test_isolated_bulk_vertex (test_certificates.ExactCoreTests.test_isolated_bulk_vertex) ... ok
+test_negative_weight_rejected (test_certificates.ExactCoreTests.test_negative_weight_rejected) ... ok
+test_partition_counts (test_certificates.ExactCoreTests.test_partition_counts) ... ok
+test_star_all_coordinates (test_certificates.ExactCoreTests.test_star_all_coordinates) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.553s
+
+OK

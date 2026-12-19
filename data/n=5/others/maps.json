@@ -1,0 +1,62 @@
+{
+  "format": "hmec-jsonl-gzip-v1",
+  "records": 6835,
+  "shards": [
+    {
+      "path": "maps-shards/0000.jsonl.gz",
+      "first_record": 54508,
+      "records": 1000,
+      "bytes": 525592,
+      "sha256": "4d2741a067e25a789428ffbdb6d80de3ad2b82e70eee87f7dbaa9f40018be3f9",
+      "uncompressed_sha256": "bec44f938a50c396fa7d180b09f167d6e12837ac796954b6d598505376436657"
+    },
+    {
+      "path": "maps-shards/0001.jsonl.gz",
+      "first_record": 55508,
+      "records": 1000,
+      "bytes": 552478,
+      "sha256": "9e964d77079b3b2709cb521ec1a20a9c573b88f9fc667e2779ed9a59df6161dc",
+      "uncompressed_sha256": "dcc0c193254ee55e565ee10a4c8573876f65cfeb5051bc68c38df50a831a343a"
+    },
+    {
+      "path": "maps-shards/0002.jsonl.gz",
+      "first_record": 56508,
+      "records": 1000,
+      "bytes": 543145,
+      "sha256": "1f92845fb868294f3482ef5a2f6ae4dd8a1520926d1a3a8e2731e7a93d2e624a",
+      "uncompressed_sha256": "32c9cb65929992038042095f53495251e86b128dbb1f98f3908aa929c93e4148"
+    },
+    {
+      "path": "maps-shards/0003.jsonl.gz",
+      "first_record": 57508,
+      "records": 1000,
+      "bytes": 550464,
+      "sha256": "4794a5d42a787da7c26d325cc0d613b9d867b75217724104cd3b54907838df95",
+      "uncompressed_sha256": "e1b02342f6e0558db381f91090586dd45a740cc99834e83d4f98d9c8e845e437"
+    },
+    {
+      "path": "maps-shards/0004.jsonl.gz",
+      "first_record": 58508,
+      "records": 1000,
+      "bytes": 556903,
+      "sha256": "755d3e37a8bf1c127a28ba592ddcd4c483759cb5688db8b64e10c2b7f82b4d49",
+      "uncompressed_sha256": "d97c5858488722ae7013fa5ef84b8141ba4c223334cc5e735da9ba3ee5f93832"
+    },
+    {
+      "path": "maps-shards/0005.jsonl.gz",
+      "first_record": 59508,
+      "records": 1000,
+      "bytes": 582438,
+      "sha256": "9ca03528a1051e22e92e14b6bf15f42eed2b111d34c2990da4f4fee5d9025e43",
+      "uncompressed_sha256": "e26327abce210f9fc827b1a761793bc16b4b89018852730b5c246af59d31fb1c"
+    },
+    {
+      "path": "maps-shards/0006.jsonl.gz",
+      "first_record": 60508,
+      "records": 835,
+      "bytes": 476813,
+      "sha256": "5d56a43d3a3d8e7d4eeabe3027e4f0c154e1e3a5eb66329efd7f5ce501b6f5e9",
+      "uncompressed_sha256": "eb32015da71c9d3d59c0c461e047ac62bbe9d0b3956fb2126dc5c50ab091c5a8"
+    }
+  ]
+}

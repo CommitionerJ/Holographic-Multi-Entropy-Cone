@@ -1,0 +1,74 @@
+{
+  "original_sha256": "6b32dbae593125a9725576a356262f3d3dd257ea6bf68da6d65c73fa565c8660",
+  "transformation": "absolute workspace prefix replaced by $SOURCE_ROOT; historical receipt, not fresh replay",
+  "receipt": {
+    "status": "COMPLETE_FIXED_BANK_CLASSIFICATION_COVERAGE_VERIFIED",
+    "updated_utc": "2026-10-02T01:49:37.777160+00:00",
+    "counts": {
+      "facet": 49478,
+      "nonfacet": 4161041,
+      "attempted_unknown": 0,
+      "unattempted": 0
+    },
+    "extras": {
+      "known": 161,
+      "valid_unique": 4210680,
+      "invalid_unique": 11,
+      "validity_unresolved": 0,
+      "facet_pending_audit": 0,
+      "nonfacet_pending_audit": 0,
+      "attempted_without_rank": 0
+    },
+    "facets_including_known": 49639,
+    "final70": {
+      "FULL_HMEC_NONFACET": 67,
+      "NEW_FULL_HMEC_FACET": 3
+    },
+    "queues": {
+      "leases": 0,
+      "pending_by_phase": [
+        [
+          "monotone_production",
+          "SKIPPED_ALREADY_ACCEPTED",
+          1828
+        ],
+        [
+          "monotone_production",
+          "pending",
+          1511
+        ],
+        [
+          "pilot",
+          "DEFERRED_CONTROL",
+          546
+        ],
+        [
+          "production",
+          "DEFERRED_NEW_ENGINE",
+          107858
+        ]
+      ],
+      "ready_by_lane": [],
+      "reservations": 0
+    },
+    "seconds": 509.9477657498792,
+    "sql_and_rowwise_same_snapshot": {
+      "status": "MATCH",
+      "seconds": 101.49368381500244
+    },
+    "incremental_matches_full": true,
+    "receipts": {
+      "FULL_CENSUS.json": "9ea8de3a0292add2d83aa5fe3e83a1f5b301331107ea35da9623ae7dff44dee4",
+      "INCREMENTAL_CENSUS.json": "48508b677bf1f03586de6e590e47248bfe0527d98c1a7a4ac209ac31220ab584",
+      "IMPORT_RECEIPT.json": "7fdc7b298edfc8fe741c715c0931927f460c5ad8a9b984f3b75e353fd01adaec",
+      "PRODUCTION_REPLAY.json": "322b164062550e913d4667c18a9072a240036fe40cf84057580bffb7a4455b58",
+      "PACKAGE_REPLAY.json": "1ce7b3fe18e0f5c1513ed8c9efd7475de88070c4644296d4f90cfffdb721331c"
+    },
+    "scope": "Already covered valid MIXED Bell-balanced strict two-positive fixed-sigma 221 representatives in the two existing banks",
+    "assumptions": [
+      "Prior O91 projection closure and enumeration coverage under accepted standard A are reused.",
+      "Older independently accepted proofs are joined to all source records, not recomputed in this final census.",
+      "No claim of a new engine-independent coefficient vertex count or all-HMEC5 facet enumeration."
+    ]
+  }
+}

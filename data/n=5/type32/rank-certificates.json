@@ -1,0 +1,14 @@
+{
+  "format": "hmec-jsonl-gzip-v1",
+  "records": 23,
+  "shards": [
+    {
+      "path": "rank-certificates-shards/0000.jsonl.gz",
+      "first_record": 702,
+      "records": 23,
+      "bytes": 6196,
+      "sha256": "26e99702fe9fef5bf5554f8af07a5c96ecee78227dc53eca29a48705cabd855a",
+      "uncompressed_sha256": "d2b6d079d97a916fd19a9a0c31143504e48f35d54b98af232a1bff2925cb90df"
+    }
+  ]
+}

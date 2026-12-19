@@ -1,0 +1,62 @@
+{
+  "format": "hmec-jsonl-gzip-v1",
+  "records": 6835,
+  "shards": [
+    {
+      "path": "facets-shards/0000.jsonl.gz",
+      "first_record": 54508,
+      "records": 1000,
+      "bytes": 138975,
+      "sha256": "1a6f63eef74ab83767eed00d1c184f1804cd0c51d140a0a30a4bbf541eb3523e",
+      "uncompressed_sha256": "c9787abbc76f20db33ce59f9abd53d35d7b78db8305b4c6f3f255c70f34361b1"
+    },
+    {
+      "path": "facets-shards/0001.jsonl.gz",
+      "first_record": 55508,
+      "records": 1000,
+      "bytes": 138133,
+      "sha256": "a7b7defc37795c61c34ff2b360ac832a5c39bec2c0757273e503bc88c1f92eac",
+      "uncompressed_sha256": "340a80f35a3ac19711c518059f5264879cfaf92bd62969260a498b4826047fd4"
+    },
+    {
+      "path": "facets-shards/0002.jsonl.gz",
+      "first_record": 56508,
+      "records": 1000,
+      "bytes": 139759,
+      "sha256": "8b8e7d4923973048abbe463660458715b25f5b1aa1a9d11454e3c52f4f0b4948",
+      "uncompressed_sha256": "50bfbd55ad68fb1e479af4dd85e9662525fcf6b86b2cb08abed236b93f5de6ad"
+    },
+    {
+      "path": "facets-shards/0003.jsonl.gz",
+      "first_record": 57508,
+      "records": 1000,
+      "bytes": 138443,
+      "sha256": "f148e0f4d290b45f126e65879564df4876e77f687fee56c05ef924ceab575cd0",
+      "uncompressed_sha256": "3113233ac547764f3af16689e6c5cddf2ec2cac394b811792624b2d20c259e82"
+    },
+    {
+      "path": "facets-shards/0004.jsonl.gz",
+      "first_record": 58508,
+      "records": 1000,
+      "bytes": 138240,
+      "sha256": "c7d026cdcd28c9f0b39cc30434cea94afc8d15533230e751a93040ba3eda164b",
+      "uncompressed_sha256": "58d62c2a502c7c877c78246fed687667296f8027bcc303087e3cb3783cb1b229"
+    },
+    {
+      "path": "facets-shards/0005.jsonl.gz",
+      "first_record": 59508,
+      "records": 1000,
+      "bytes": 138620,
+      "sha256": "0d1510eb53e3d58edc45b7e6d5fefaf8bbb93701ce6cd0440f6d798a277ed72c",
+      "uncompressed_sha256": "752e8c05d1541dd75144d0e2a7f0c3d1686628087668885c3801a8aad56d940a"
+    },
+    {
+      "path": "facets-shards/0006.jsonl.gz",
+      "first_record": 60508,
+      "records": 835,
+      "bytes": 115267,
+      "sha256": "a5e983b254a3aa6a859de9d4817fc605a77e568e65d3871d23e0ea42c61c42ec",
+      "uncompressed_sha256": "2efd4a88633c5205f424a27165839dea2364b0983964f44f1d91514c9c685857"
+    }
+  ]
+}

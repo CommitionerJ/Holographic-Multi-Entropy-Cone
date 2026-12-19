@@ -1,0 +1,934 @@
+{
+  "original_sha256": "072755bf953d0fd16aae243521e040d978612488ba54390a153c43116f7072b0",
+  "transformation": "absolute workspace prefix replaced by $SOURCE_ROOT; historical receipt, not fresh replay",
+  "receipt": {
+    "adopted_legacy_receipts": [
+      {
+        "receipt_sha256": "18909162f7084461a6ebe789cb973ebf3ae5e2660f11f5312dd32d0e286c66bd",
+        "source_checker_sha256": "374de28da3bed8086ea5f4215ed8acdf92c09fa0493a412b03c2615b8fb8c8a4",
+        "source_manifest_sha256": "34d0f477409fb4996f1eab3df1a39f9b48172261bb269f36c136ae192179c023"
+      }
+    ],
+    "all_audit_modules": {
+      "audit_guard.py": "653ab5ac1c9047b4c815906b3adc3039bf0b19d5a16b5f8a2183eee08dbac2d5",
+      "check_local_coverage.py": "eb72f40d88e8c093fdbe67ffe02c3dc0ae650f98a4f921226811cbd4d158b7f7",
+      "exact_model.py": "0b190c2bbc2e217378ca574a83e63b5dfabe302249209cdd03a5fec5cc0d68ef",
+      "finalize_certificate.py": "c8f6e1cf91c0d5a2b32d283607ac6caa8a35cb4731550cc9aedaaebbbc841d51"
+    },
+    "argument": "All finite vertices covered and valid; exact rec(O)=K0 is globally valid; nonempty pointed polyhedron gives O=conv(V)+K0; b=0 exact; necessary inclusion is independently certified.",
+    "engine_receipt_sha256": "d4917698e617c38cae1beb15c1b0d54a689fe0d816ecc69fb96cc9e116822c96",
+    "exact_coefficient_vertex_count_independently_certified": false,
+    "facet_classification_complete": false,
+    "finished_utc": "2026-09-30T14:02:26Z",
+    "finite_main_output_rows_covered": 33416313,
+    "formal_C_or_pivot_trace_verified": false,
+    "main_raw_plan_sha256": "90ce2ab54baaf8d50fcc487756868b2934bbb98e3e64067d3887b78759ff621b",
+    "main_stream_count": 91,
+    "model": {
+      "H91_sha256": "13e52a9134319be579ccb731c1bf9541a1f25271d98a05320e303fd4ea5193a7",
+      "K3_normal": [
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        -1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "coordinates_sha256": "122cdfd1a845e4d64933c82dfa35f3055c5c4c0102bf07a635e07aa0f562a1a4",
+      "finite_verifier_runs": [
+        {
+          "exit_code": 0,
+          "output_sha256": "df47a03da6d87c80d8409006d1a448cde907a4810c3970918840a28284a8d852",
+          "script": "verify_bundle.py",
+          "sha256": "6e7cf4853c1cbd9435347cc793d1944a988eb2ac6742f4ee3cdd7307ce129ca3"
+        }
+      ],
+      "input_sha256": "8b615efaa9ebcd5bda3f0c8bf4def6242e3ddc5f29a09f1426a7629486b074e4",
+      "projection_closure_proved": false,
+      "schema_sha256": "dbd441f2d7e266b7f3ce87c49240a1e78595d2dc0662142692974c351e8b39a9",
+      "state": "EXACT_FIXED_MODEL_AND_NECESSARY_RECESSION_EVIDENCE_ACCEPTED"
+    },
+    "pilot_files_used_to_fill_coverage": false,
+    "production_MODEL_STATUS_modified": false,
+    "projection_closure_proved": true,
+    "proof_manifest_receipt_sha256": "4b7175b018b700a55f1b1bbc8581171004bf057e6c2e5e1ad0cdf8291d01ce67",
+    "proof_manifest_sha256": "5ad1a2379899914fcbacea9d9bb8337cc85b7d453bd8284ed735069d462613fb",
+    "proof_verification_modes": [
+      [
+        "adopt-reviewed",
+        "374de28da3bed8086ea5f4215ed8acdf92c09fa0493a412b03c2615b8fb8c8a4"
+      ]
+    ],
+    "reused_hash_bound_stage_semantics": true,
+    "schema_sha256": "dbd441f2d7e266b7f3ce87c49240a1e78595d2dc0662142692974c351e8b39a9",
+    "scope": "All finite nonnegative weighted graphs; five-label Bell-balanced fixed Q+AB:CD:E sign pattern",
+    "standard": "A: reviewed fixed exact lrs/SAFE 64+128+GMP/MPI/compiler/OS and these audit programs",
+    "stream_rechecks": [
+      {
+        "finite": 38055,
+        "projection_closure_proved": false,
+        "rays": 201777,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "aa1a030951afe75c950260286139d353e9b6771ec940298916e9e44ece91f800",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 0
+      },
+      {
+        "finite": 227467,
+        "projection_closure_proved": false,
+        "rays": 316683,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "af2a1c395124f6eb49174d875b43ea39f348deb74abb64354be01815b4971c38",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 1
+      },
+      {
+        "finite": 283019,
+        "projection_closure_proved": false,
+        "rays": 809879,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "73680c58b3da5a7c55eb9f3c44d6ed90759b28e4e2b2668c20c03b6339a84eb9",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 2
+      },
+      {
+        "finite": 284095,
+        "projection_closure_proved": false,
+        "rays": 797602,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "990a0664a09762d2e1fa9ab8f754519e971429bf05983ebf30e2681fa5626d74",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 3
+      },
+      {
+        "finite": 255129,
+        "projection_closure_proved": false,
+        "rays": 682603,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "26c2d5c8d4f583db18e863dd0b7505bde25ae5455279147d819400a789d4f759",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 4
+      },
+      {
+        "finite": 321323,
+        "projection_closure_proved": false,
+        "rays": 849735,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "7ed98394c49d58f3edf8a21c43f79ceeebe9731aa187b962a7383a5178ec8fb6",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 5
+      },
+      {
+        "finite": 301969,
+        "projection_closure_proved": false,
+        "rays": 556293,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "cb2f3949895421cb968ce202a6217ac6ef47ef4e29a139994c3753ab3f787875",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 6
+      },
+      {
+        "finite": 229147,
+        "projection_closure_proved": false,
+        "rays": 609885,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "ae969f61b152c35c14b08c4faa3c2bf94c63bb9e9a2dd1c42b132679844f1a1c",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 7
+      },
+      {
+        "finite": 155324,
+        "projection_closure_proved": false,
+        "rays": 789973,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "0706111013168c6b52dc63e63bc5b9bddd46e5501c5467667ab42d3333cf097e",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 8
+      },
+      {
+        "finite": 240334,
+        "projection_closure_proved": false,
+        "rays": 799549,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "de8316e05947c5717b7990198fc2f6c03ec98f280d7755152381ae6afe45d57f",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 9
+      },
+      {
+        "finite": 178440,
+        "projection_closure_proved": false,
+        "rays": 632618,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "11c72cefaa3f64d086c170f930e2292b3351fe01459cd1691e01ba422d8dcd9c",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 10
+      },
+      {
+        "finite": 221053,
+        "projection_closure_proved": false,
+        "rays": 711466,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "52f731392324698e9df8d6319ad93f7b7242267183ed3e8a3f69489a11662696",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 11
+      },
+      {
+        "finite": 295769,
+        "projection_closure_proved": false,
+        "rays": 885888,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "cbdfc1f05aed121c0ecd3b2ee05dedd45feb6105a9020c5d5b1db30668f6bfaa",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 12
+      },
+      {
+        "finite": 231695,
+        "projection_closure_proved": false,
+        "rays": 865122,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "e396b1bb743faa4bf96f5fe3c81afefdb0801100b4807b448746c49848f50ce9",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 13
+      },
+      {
+        "finite": 201015,
+        "projection_closure_proved": false,
+        "rays": 579149,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "96590165c3a56d775291bb2df23fd3b695f1b6125e18df22b6b9bdb48cfc17b0",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 14
+      },
+      {
+        "finite": 259334,
+        "projection_closure_proved": false,
+        "rays": 650068,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "73be7c207614b86db8acd3a472278aa62a4cb4dfd3ffd097d10956cfa1a1bbe7",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 15
+      },
+      {
+        "finite": 306923,
+        "projection_closure_proved": false,
+        "rays": 834117,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "cc274829730caa48ac4dba78052da506229d235ff3cb31ec39f6744d7629dafd",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 16
+      },
+      {
+        "finite": 328323,
+        "projection_closure_proved": false,
+        "rays": 799054,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "1e6821d37521934f1a319c042af577bbd78aefcc23d1304d2dc0d3d9baacb875",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 17
+      },
+      {
+        "finite": 601193,
+        "projection_closure_proved": false,
+        "rays": 1098863,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "912a04aaf573faebebd5fe21b860bc18ba08d8fd7098ef62fe42b83fa941177e",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 18
+      },
+      {
+        "finite": 469634,
+        "projection_closure_proved": false,
+        "rays": 216371,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "c6c977b5537b4710d75c29d301485725276f5a8b1dfa8ebea4e825f51952795f",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 19
+      },
+      {
+        "finite": 457365,
+        "projection_closure_proved": false,
+        "rays": 626642,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "aef9b2f6ebff065d88ce285288840e4f12a256350fd66185544a9b5b7eeeb76d",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 20
+      },
+      {
+        "finite": 343315,
+        "projection_closure_proved": false,
+        "rays": 1579265,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "568be442c2c597d44e7e2a94740e457b151db7755fc211e0e8d69be1e2148ddc",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 21
+      },
+      {
+        "finite": 360476,
+        "projection_closure_proved": false,
+        "rays": 1460532,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "3a89835a4f7086b5d843f669022ba8293d5b118521216d7bf20779c52dc41be2",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 22
+      },
+      {
+        "finite": 393410,
+        "projection_closure_proved": false,
+        "rays": 741781,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "a7835626377bffa8ec4fa1c0a23415aad97d4a17575df32baaf17f00e450b4f0",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 23
+      },
+      {
+        "finite": 467073,
+        "projection_closure_proved": false,
+        "rays": 580474,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "32fae4928af4de7f1d5117fd5f9dc8716a4df274e169cef9c8aa2472215cbc48",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 24
+      },
+      {
+        "finite": 340985,
+        "projection_closure_proved": false,
+        "rays": 1883636,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "81f351df125b04d714c3ca171e03d1e98f77808264eb1381e97196bd89ff10a9",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 25
+      },
+      {
+        "finite": 319388,
+        "projection_closure_proved": false,
+        "rays": 853541,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "22557c3aecf3284044e88618b0eb410d16d2a3939622ca551e73ba272bfcddeb",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 26
+      },
+      {
+        "finite": 332934,
+        "projection_closure_proved": false,
+        "rays": 620268,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "b1bf785e4d0a76fda133dde9b5f019a5e763e75256fb69482afaf9fbe8a4f195",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 27
+      },
+      {
+        "finite": 400257,
+        "projection_closure_proved": false,
+        "rays": 407075,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "01506f9b64b6dbc8919047fbe3bed11579760249c194f296d9231708f64850b8",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 28
+      },
+      {
+        "finite": 218755,
+        "projection_closure_proved": false,
+        "rays": 86662,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "2f416cbf3cfff6b9e057e5f2a24c35b4caf6fde1c7eda99f1cf989258e50d43b",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 29
+      },
+      {
+        "finite": 245765,
+        "projection_closure_proved": false,
+        "rays": 699043,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "876475abd25517c006ff701263e25f22b562e0eb66528e08cd2a69b30519b2f3",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 30
+      },
+      {
+        "finite": 311264,
+        "projection_closure_proved": false,
+        "rays": 444992,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "495f8e969a4d43f5af2fbf546fe171d76743a2e37978e502a690e7f33d47a9f2",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 31
+      },
+      {
+        "finite": 504690,
+        "projection_closure_proved": false,
+        "rays": 1499076,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "3afdaea6f1c64a9b4a7bc6ffd3e9a377f2b53f4eea77c5a516d5f433ac4c4b8f",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 32
+      },
+      {
+        "finite": 577113,
+        "projection_closure_proved": false,
+        "rays": 1787809,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "be7f0e27d3aa91f40429b494faf123ffbd6a6b6b0154bc78e998e24a209b3c0f",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 33
+      },
+      {
+        "finite": 716161,
+        "projection_closure_proved": false,
+        "rays": 2124775,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "763cf9742c8cf4bd91a0ad286c53b84c37fe69b1f272b0a1332cffbe44ffadda",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 34
+      },
+      {
+        "finite": 611691,
+        "projection_closure_proved": false,
+        "rays": 1821927,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "0acdb2330311003438f27cfb99541e8387c650c7ab9b13dd08ae260a8339a7a5",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 35
+      },
+      {
+        "finite": 414175,
+        "projection_closure_proved": false,
+        "rays": 520265,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "ba7a0444dc90de8f82824d1cef2fcf5be80f6f6eb7f36fdea6bf5387936d3306",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 36
+      },
+      {
+        "finite": 538855,
+        "projection_closure_proved": false,
+        "rays": 1565604,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "d47a4060df9dc9218c7f8a43fb81d83689c01ee3f480e4c4142d18523468211e",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 37
+      },
+      {
+        "finite": 549704,
+        "projection_closure_proved": false,
+        "rays": 1404244,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "426989f53042471fd616b5c62f90ba17b659d78cb47321acf9b2e22513b5d135",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 38
+      },
+      {
+        "finite": 413439,
+        "projection_closure_proved": false,
+        "rays": 1543858,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "05431d13bf025277cf713f6b43e4234fbdd8736a84baf7b91486395dca99a1a7",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 39
+      },
+      {
+        "finite": 486653,
+        "projection_closure_proved": false,
+        "rays": 1443477,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "09fcbd8537bfe06bceb79872299a1791e173de39435a4de59272fdc52e3cbbf0",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 40
+      },
+      {
+        "finite": 347873,
+        "projection_closure_proved": false,
+        "rays": 593637,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "3f0c41e08eeb42416f79c9d7ca4f2b5f8c4ba4b934a3fc39f05689cd35c47681",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 41
+      },
+      {
+        "finite": 334329,
+        "projection_closure_proved": false,
+        "rays": 383456,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "0b3989c3899fd915722ff1b761a6669bec53b2000c70d527292f326e5e3898c5",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 42
+      },
+      {
+        "finite": 278295,
+        "projection_closure_proved": false,
+        "rays": 253801,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "00368f2d70dbf02f09051b561357d5a884230981f2fd9ea087171dead3553f41",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 43
+      },
+      {
+        "finite": 368455,
+        "projection_closure_proved": false,
+        "rays": 431975,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "a5f57ef619cc3ea4f27220d93fd3bfaf5dcee952c0a6b50ef443b48a917738e2",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 44
+      },
+      {
+        "finite": 308679,
+        "projection_closure_proved": false,
+        "rays": 254760,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "df6768ed4331ad1e8f2e68a07b48d68d9c445cfe43cc3daccc033b098f1eedf8",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 45
+      },
+      {
+        "finite": 511758,
+        "projection_closure_proved": false,
+        "rays": 900545,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "c497e0eae4219b4ced918a833973c20d0f65329ac48e609b3a0fde1e4c46c5f1",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 46
+      },
+      {
+        "finite": 470467,
+        "projection_closure_proved": false,
+        "rays": 281907,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "1eba40f889a6dedb380b073a443a2bff580eb7801c7786f1bc02156b33fd6792",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 47
+      },
+      {
+        "finite": 508805,
+        "projection_closure_proved": false,
+        "rays": 203504,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "6cb8c21cbff797022e6bba6641482a14151bb288d667907639751fc12c6efb79",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 48
+      },
+      {
+        "finite": 429156,
+        "projection_closure_proved": false,
+        "rays": 376734,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "60cef37c52d516ec738be849d763f5e353d39295955bbd6cc317b44785e90ec8",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 49
+      },
+      {
+        "finite": 449347,
+        "projection_closure_proved": false,
+        "rays": 364598,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "dcff0d399fa7e23e1b41fff80b935542ab1dc3a5b51d4a19bad56d1d9638649d",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 50
+      },
+      {
+        "finite": 367042,
+        "projection_closure_proved": false,
+        "rays": 286948,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "6ddb3e1be33bf183a15711de2a574db8668dab08e5d66aab6a305c2b88534727",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 51
+      },
+      {
+        "finite": 457041,
+        "projection_closure_proved": false,
+        "rays": 162922,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "cf31778d25063f9bef111611750a01673551bf89dc672d1f59def81bd3e42fad",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 52
+      },
+      {
+        "finite": 369483,
+        "projection_closure_proved": false,
+        "rays": 311929,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "16da8a3ae500082d9d3beca5bf111682d91b81150eda0003b88d98bfe6005d29",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 53
+      },
+      {
+        "finite": 471744,
+        "projection_closure_proved": false,
+        "rays": 763789,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "95eea0551dbbedcb053c44d946b49a68fa17f109294c54843a373837c66e36e9",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 54
+      },
+      {
+        "finite": 331668,
+        "projection_closure_proved": false,
+        "rays": 678298,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "c10d5014f3202a33c1d2a0cc7c68b23ebc0c666a967225a41ed56475df81f2d2",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 55
+      },
+      {
+        "finite": 435067,
+        "projection_closure_proved": false,
+        "rays": 364272,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "ee5ceb5764eb4fd7f92ac95113d57d4738fd35eaa4b99f1e9a07a2d9d92cc877",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 56
+      },
+      {
+        "finite": 454783,
+        "projection_closure_proved": false,
+        "rays": 150050,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "b8d12b4aa75d5c500cc9fb74516f6f7a19804feb08ac474007b9e52c86586bea",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 57
+      },
+      {
+        "finite": 486865,
+        "projection_closure_proved": false,
+        "rays": 392904,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "230b7fb0142846704f67914b6fe21a9a97e91480f20df754740f9e5c93156b19",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 58
+      },
+      {
+        "finite": 420523,
+        "projection_closure_proved": false,
+        "rays": 337597,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "20f25b2d223e52771600f806a8299a19f056d9acadd2be0f7df2a672744c9788",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 59
+      },
+      {
+        "finite": 387471,
+        "projection_closure_proved": false,
+        "rays": 145085,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "10ac888beea9491476e1fa3ca37c8a3b7aa386aa4bc005313ebcca3f3e334675",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 60
+      },
+      {
+        "finite": 169137,
+        "projection_closure_proved": false,
+        "rays": 59296,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "fb0f50bc44a191ccf324d5b44e1cd9ef4fe81240a6b2af6427a4969af95337be",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 61
+      },
+      {
+        "finite": 465725,
+        "projection_closure_proved": false,
+        "rays": 703151,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "54220ea77d085ba628dcab59ca4f431575ffa3bd18c4fff05c34ff7f31b89ee7",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 62
+      },
+      {
+        "finite": 570809,
+        "projection_closure_proved": false,
+        "rays": 408374,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "8ff2d7785400c4d9cd2123e8bc686f60565ef6c0c6f7048d35ffb70d06bc2e59",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 63
+      },
+      {
+        "finite": 585543,
+        "projection_closure_proved": false,
+        "rays": 176160,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "6c69865f4e618e84ca4d71b607305941c56cde01a0f92e15f5c95a2656e966fe",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 64
+      },
+      {
+        "finite": 321797,
+        "projection_closure_proved": false,
+        "rays": 458859,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "dc3c5441c6da338601c71709f2e9654a33c788a7f4d60520d0e87f986e7501af",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 65
+      },
+      {
+        "finite": 234323,
+        "projection_closure_proved": false,
+        "rays": 120327,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "6b93518f45ea6def48db1db4404921f198c55f895d5b8df84b6489ea21d669b1",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 66
+      },
+      {
+        "finite": 323374,
+        "projection_closure_proved": false,
+        "rays": 120419,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "a72fe927f4f8c915f34346727d54eb45e738b98316b00261145689de5448bdb1",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 67
+      },
+      {
+        "finite": 404677,
+        "projection_closure_proved": false,
+        "rays": 190231,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "85dff471a30a0fcef1076dc891a8b7b6a8b439c5a455e0899491404928f2e2f6",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 68
+      },
+      {
+        "finite": 411020,
+        "projection_closure_proved": false,
+        "rays": 271370,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "3309f81abcbc880c2585b6c6ce1cff7749474f511b3fcdeb86d875fdaf6c148d",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 69
+      },
+      {
+        "finite": 311055,
+        "projection_closure_proved": false,
+        "rays": 129117,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "9722762af50cd24eda7d0354638476230a90dc83f8573372d3d519af03f24f01",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 70
+      },
+      {
+        "finite": 289771,
+        "projection_closure_proved": false,
+        "rays": 309845,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "b8911c9a558aa6e8f6d16f57e5045684f32529761b49c523d8a165a918e96d13",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 71
+      },
+      {
+        "finite": 488366,
+        "projection_closure_proved": false,
+        "rays": 1056351,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "c5de786fc7963f42f7e9fd405596a72684a22b7be1ef78a1f5c831b4624fc2aa",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 72
+      },
+      {
+        "finite": 378295,
+        "projection_closure_proved": false,
+        "rays": 230463,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "5f44dddecb4a7cd03ded0892f947d8e7812e333631419e0d5ce763bba3c27c04",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 73
+      },
+      {
+        "finite": 532057,
+        "projection_closure_proved": false,
+        "rays": 332564,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "2d11b9626dc3e048515d761ee9c474b00cde7ca12c51a1501906bf7a3cbc2f7f",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 74
+      },
+      {
+        "finite": 413867,
+        "projection_closure_proved": false,
+        "rays": 1029199,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "e4593cc6aa5e5153fd6a4cef70a881f4f027563a16042fdb032dab6e20b5f144",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 75
+      },
+      {
+        "finite": 293111,
+        "projection_closure_proved": false,
+        "rays": 933364,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "8d0f6bdf7da7285f77aca20858e92f56fa7e005f7a976011a06cc4251d7a712d",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 76
+      },
+      {
+        "finite": 209574,
+        "projection_closure_proved": false,
+        "rays": 716142,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "c047e63130aff5a3407a96c6ff892f984ecf977f644107752dd59bd375276f8a",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 77
+      },
+      {
+        "finite": 193453,
+        "projection_closure_proved": false,
+        "rays": 1097830,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "7e8c9fcfb909ab3a16c2b6946f5fe08f85d41c6425267906536bc937143807b9",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 78
+      },
+      {
+        "finite": 115302,
+        "projection_closure_proved": false,
+        "rays": 456773,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "328b53b1f4afa45e5a925ac6c337a70868684b9e372f03b78b214b9c1e0604db",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 79
+      },
+      {
+        "finite": 380011,
+        "projection_closure_proved": false,
+        "rays": 766509,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "a1559a125fa0fd4999da657d912ee95022db1bae8400bc52a37991427a717f00",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 80
+      },
+      {
+        "finite": 401665,
+        "projection_closure_proved": false,
+        "rays": 984956,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "fee4e1ad4d7621bc3b466d61469055b9fd843c6081453e3797b8d5ed066e610c",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 81
+      },
+      {
+        "finite": 429090,
+        "projection_closure_proved": false,
+        "rays": 1218217,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "d5c1fb7072a5bf51c7b1012445a35ab3f3cd99fb76ee517f0331ab33e9d40f14",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 82
+      },
+      {
+        "finite": 402595,
+        "projection_closure_proved": false,
+        "rays": 1228644,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "f20053d09a79210f73d3ed4ec6b3e8087322db7da1b1743a22ce22eac8685bf9",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 83
+      },
+      {
+        "finite": 509619,
+        "projection_closure_proved": false,
+        "rays": 450971,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "6c9847a3e2b373ff8232a01adfe3a59264b3b3caf8ba5ec85a765597dc9df195",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 84
+      },
+      {
+        "finite": 430127,
+        "projection_closure_proved": false,
+        "rays": 354177,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "780c4bd53274eacd94d288c0ec58458759e48cc61b9f6291a253b80c51ff0d74",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 85
+      },
+      {
+        "finite": 419221,
+        "projection_closure_proved": false,
+        "rays": 1581087,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "a5c6acce203046ebcb6f81a972d22058b47142f36646abf781ed945ff8b6da7a",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 86
+      },
+      {
+        "finite": 538249,
+        "projection_closure_proved": false,
+        "rays": 1294687,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "70fc1c467fab82317ebcff8593f6a1db9a660031427d2020af736d05830a9c69",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 87
+      },
+      {
+        "finite": 279432,
+        "projection_closure_proved": false,
+        "rays": 1381697,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "f68f5b5c18b629e2d10011cdcc76225ced89195c4d627fb45d0a7396d1ac709d",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 88
+      },
+      {
+        "finite": 183004,
+        "projection_closure_proved": false,
+        "rays": 505309,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "00ca4c395c9552a54288f600e39d7af106f354351f9032e1035d69c2218fffb0",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 89
+      },
+      {
+        "finite": 110484,
+        "projection_closure_proved": false,
+        "rays": 295995,
+        "semantic_row_check": "prior immutable audit_guard run, same code and bytes",
+        "sha256": "8112c06497edc7122db402c70846b78b3ebc2c3e254bee60b67caff6a4e69f41",
+        "state": "HASH_BOUND_STAGE_AUDIT_REUSED",
+        "stream_id": 90
+      }
+    ],
+    "theorem": "O91_EQUALS_PGRAPH"
+  }
+}

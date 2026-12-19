@@ -1,0 +1,13 @@
+{
+  "original_sha256": "7a9cf481cdad1e143595ed2879c248826176548ec2758b487fe45b25ab65cd25",
+  "transformation": "absolute workspace prefix replaced by $SOURCE_ROOT; historical receipt, not fresh replay",
+  "receipt": {
+    "status": "ALL_SNAPSHOT_CLASSIFIED_CERTIFICATES_REPLAYED_EXACTLY",
+    "new_facets": 10,
+    "nonfacets": 52129,
+    "graphs_recomputed": 123,
+    "rank_prime": 1000081,
+    "elapsed_seconds": 27.875330791808665,
+    "inherited_sources": "886 previously certified balanced orbits; old HMEC4 source maps replayed here; release sample maps replayed on use"
+  }
+}

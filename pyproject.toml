@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hmec-facet-database"
+version = "0.1.0"
+description = "Exact facet inequalities, graph witnesses, and multicontraction maps for HMEC"
+requires-python = ">=3.11"
+authors = [{name = "Xin-Xiang Ju", email = "juxinxiang21@mails.ucas.ac.cn"}]
+license = {file = "LICENSE"}
+
+[project.optional-dependencies]
+verify = ["numpy>=1.24"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

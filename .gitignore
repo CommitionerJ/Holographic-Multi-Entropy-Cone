@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+*.egg-info/
+build/
+dist/
+audit/native_rank
+audit/*.tmp
+audit/additional_import/

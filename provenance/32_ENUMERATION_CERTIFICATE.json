@@ -1,0 +1,19 @@
+{
+  "original_sha256": "d64fb8d4bb39658f6883152d0b441115cd879bd9c528b8f3a760866e2ef73dc7",
+  "transformation": "absolute workspace prefix replaced by $SOURCE_ROOT; historical receipt, not fresh replay",
+  "receipt": {
+    "status": "COMPLETE_32_COEFFICIENT_VERTEX_ENUMERATION_VERIFIED",
+    "all_labeled_vertices": 4764744,
+    "boundary_t0_vertices": 4155292,
+    "positive_t_labeled_vertices_fixed_sigma": 609452,
+    "positive_t_facet_candidates_S5_orbits": 52152,
+    "reverse_search_bases": 68698233,
+    "unbounded_rays": 0,
+    "stabilizer_order": 12,
+    "ambient_S5_order": 120,
+    "constraints": "original 66 rows equal reduced 62 rows by explicit rational Farkas sums",
+    "arithmetic": "exact hybrid integer/GMP reverse search; exact rational ingestion",
+    "raw_output_sha256": "7f38f806c2f8a9d1c9e5db324ccc343bbefcfc64aa5da065b62cfd845839f7e7",
+    "completion_scope": "COEFFICIENT VERTICES ONLY; full HMEC facet classification still requires zero UNKNOWN"
+  }
+}

@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "When citing or using this database, please consider also citing Xin-Xiang Ju and Yang Zhao, The Holographic Multi-Entropy Cone, arXiv:2606.15173, JHEP 09 (2026) 253. Please also cite the forthcoming facet-classification paper once available."
+type: dataset
+license: MIT
+title: "Holographic Multi-Entropy Cone Database"
+version: "0.1.0"
+authors:
+  - family-names: Ju
+    given-names: Xin-Xiang
+    email: juxinxiang21@mails.ucas.ac.cn
+    affiliation: "Chen-Ning Yang Institute for Advanced Study, Tsinghua University, Beijing, China; School of Physical Sciences, University of Chinese Academy of Sciences, Beijing, China"
+keywords:
+  - holographic multi-entropy cone
+  - facet inequalities
+  - multicontraction maps
+  - graph realizations
+  - computational certificates
+abstract: "Complete Bell-balanced five-label single-Q, type32, and type221 facet families, plus growing type1112 and other facet collections, with explicit inequalities, graph realizations, multicontraction maps, and explicit evidence qualifications for historical theorem records. No extreme-ray catalogue is included."
+references:
+  - type: article
+    title: "The Holographic Multi-Entropy Cone"
+    authors:
+      - family-names: Ju
+        given-names: Xin-Xiang
+      - family-names: Zhao
+        given-names: Yang
+    journal: "Journal of High Energy Physics"
+    volume: "2026"
+    issue: "09"
+    start: "253"
+    year: 2026
+    doi: "10.1007/JHEP09(2026)253"
+    url: "https://arxiv.org/abs/2606.15173"

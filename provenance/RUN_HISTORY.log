@@ -1,0 +1,30 @@
+702 / 32type / 221type recovery: concise historical run record
+Archive verification UTC: 2026-11-19T05:18:24.567549+00:00
+
+32type (fixed ABC:DE, Bell-balanced, strict two-positive family):
+Complete enumeration: 4,764,744 labeled coefficient vertices; t=0: 4,155,292; t>0: 609,452.
+Candidates classified modulo symmetry: 52,152.
+New facets: 10; previously known facets: 13; all facet orbits: 23.
+Strict nonfacet orbits: 52,129; unresolved: 0.
+Complete reverse search: 68,698,233 bases; normal exit; 430.33 seconds.
+Final historical acceptance UTC: 2026-09-28T13:23:31.934242+00:00
+Evidence: provenance/32_STATUS.json, 32_ENUMERATION_CERTIFICATE.json, 32_independent_replay.json.
+
+221type (fixed AB:CD:E, Bell-balanced, strict two-positive covered family):
+Valid symmetry-reduced candidates classified: 4,210,680.
+New facets: 49,478; previously known facets: 161; all facet entries: 49,639.
+Strict nonfacets: 4,161,041; attempted UNKNOWN: 0; unattempted: 0.
+Known invalid candidates outside the valid census: 11.
+91-row sufficiency: O91 = P_graph, accepted under Standard A trusted exact computation.
+Projection closure accepted UTC: 2026-09-30T14:05:35.134413+00:00
+Classification accepted UTC: 2026-10-02T01:51:15.312036+00:00
+Evidence: provenance/221_MODEL_STATUS.json, 221_CLASSIFICATION_COMPLETE.json,
+          221_O91_EQUALS_PGRAPH.json, 221_RELEASE_REVIEW.json.
+Not a formal proof; exact coefficient-vertex count was not independently certified.
+Neither result enumerates all HMEC5 facets outside its stated sign family.
+
+Recovery replay performed now:
+702 single-Q maps: 10 pairs each; 23 type32 maps: 45 pairs each;
+49,639 type221 maps: 105 pairs each; all rational masses, boundary pins and pair bounds checked.
+Maps and expressions are self-contained. Original rank/completeness receipts are historical evidence.
+The 4,210,680-candidate enumeration was not rerun during storage cleanup.

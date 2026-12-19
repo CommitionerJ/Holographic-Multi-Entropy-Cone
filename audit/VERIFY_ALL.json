@@ -1,0 +1,55 @@
+{
+  "stage": "all",
+  "status": "PASS",
+  "python": "3.12.14",
+  "full_completeness_search_replayed": false,
+  "input_index_sha256": {
+    "facets": "4b09602bf8f3a604f173b552c3b4c36af901db8b4d6cbc48399d2d921dbc746b",
+    "maps": "e1e21aa82ae4feb32058d22f17bae61d4951ff39a90e3312dfff795428aef795",
+    "graphs": "360d0ea7b7878f1bc6bee105b1e4c393367b1eeaf0c7db627b549569bcd6144a",
+    "rank-certificates": "6d704c4156db92412c05dc6bb92335a76f4096f75fbf4cef2699ae2a10284802",
+    "type1112/historical-certificates": "2576df4049480283ad82073d4f16c61cf73c32a22aef76067ab75b8cf7aeb919"
+  },
+  "catalogue_sha256": "5dfe850be3ac784c7e2d0daba6ea2db5f6208b5628d20defa9d4b07fa58c81a9",
+  "facethood_scope": {
+    "source_accepted_records": 61343,
+    "portable_rank50_certificates": 61068,
+    "historical_theorems_not_replayed": 275,
+    "all_catalogued_facethood_replayed": false
+  },
+  "coefficient_constraints": {
+    "type32": {
+      "rows": 5,
+      "sha256": "68cdd480a28b7721fe0721cd85ca2317da0e9a675bba668d66573bd2c403e514"
+    },
+    "type221": {
+      "rows": 91,
+      "sha256": "d6897300c854b05fd64b895eaeb92ecb81eee66b4c7fe8a8920a2bb9c08a22e8"
+    }
+  },
+  "maps": {
+    "passed": 61343,
+    "pair_checks": 12236046
+  },
+  "graphs": {
+    "passed": 4328,
+    "exact_coordinates": 220728,
+    "reference_brute_force_coordinates": 10047,
+    "method": "integer min-sum variable elimination on the original edge list"
+  },
+  "ranks": {
+    "passed": 61068,
+    "rank": 50,
+    "ambient_rank": 51,
+    "prime": 1000003,
+    "partial_bases_checked_not_facet_proofs": 275,
+    "method": "exact integer saturation and nonzero 50x50 modular minors",
+    "minors_sha256": "c4359a1d6cd35a1ac2f4e4abaf95e3c101dbe66ae831df1a1c0f13d62509ccd6",
+    "compiler": "/usr/bin/clang++",
+    "source_sha256": "389cb21af25b730457fda1cfc0e343cc9f733b04a4753f93b6380c24efd7f003",
+    "exit_code": 0
+  },
+  "seconds": 54.01914954232052,
+  "verifier_sha256": "f58e723991afb704b7261433318e64fc75126811e80870bba9e5fb18a0ca41c2",
+  "core_sha256": "9cb69c89104b356e8311cf95268d809ffbf115d45b5f3f53fa7078f628f2da84"
+}
