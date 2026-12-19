@@ -3,15 +3,7 @@
   "maintainer": "Xin-Xiang Ju",
   "email": "juxinxiang21@mails.ucas.ac.cn",
   "affiliations": [
-    "Chen-Ning Yang Institute for Advanced Study, Tsinghua University, Beijing, China",
-    "School of Physical Sciences, University of Chinese Academy of Sciences, Beijing, China"
+    "Chen-Ning Yang Institute for Advanced Study, Tsinghua University, Beijing, China"
   ],
-  "source_checked_date": "2026-12-19",
-  "affiliation_status": "as printed in the cited recent joint papers; not an independent employment verification",
-  "sources": [
-    {"url": "https://arxiv.org/html/2610.27098v2", "section": "author block", "version_date": "2026-10-21"},
-    {"url": "https://arxiv.org/html/2610.26814v1", "section": "author block", "version_date": "2026-10-19"}
-  ],
-  "forthcoming_paper": {"status": "forthcoming", "title": null, "authors": null, "identifier": null},
-  "other_paper_coauthors_are_not_database_authors": true
+  "forthcoming_paper": {"status": "forthcoming", "title": null, "authors": null, "identifier": null}
 }

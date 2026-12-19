@@ -1,6 +1,8 @@
 {
   "status": "LOCAL_RELEASE_WITH_EXPLICIT_HISTORICAL_THEOREM_QUALIFICATIONS",
   "generated_utc": "2026-12-19T09:27:14.430340+00:00",
+  "content_updated_utc": "2026-12-19T09:35:03.829542+00:00",
+  "content_update_scope": "Contact documentation and metadata only; mathematical data and certificates unchanged. Publication fields retain the original pre-upload snapshot.",
   "author": "Xin-Xiang Ju",
   "facet_orbits": {
     "single_Q_702": 702,
@@ -32,7 +34,7 @@
   "publication_pending": [
     "GitHub owner and repository name"
   ],
-  "total_payload_bytes_excluding_this_inventory_and_local_native_binary": 47502365,
+  "total_payload_bytes_excluding_this_inventory_and_local_native_binary": 47500195,
   "largest_file": {
     "path": "data/n=5/type221/expressions.tex",
     "bytes": 15228245,
@@ -41,14 +43,14 @@
   "bytes_by_section": {
     ".gitignore": 116,
     "CITATION.bib": 605,
-    "CITATION.cff": 1512,
+    "CITATION.cff": 1424,
     "LICENSE": 1069,
     "LICENSE_STATUS.md": 591,
-    "README.md": 8530,
+    "README.md": 8030,
     "audit": 4888261,
     "data": 42423810,
-    "docs": 19664,
-    "metadata": 873,
+    "docs": 18625,
+    "metadata": 330,
     "provenance": 60913,
     "pyproject.toml": 477,
     "schemas": 5188,
@@ -69,8 +71,8 @@
     },
     {
       "path": "CITATION.cff",
-      "bytes": 1512,
-      "sha256": "cc8b8fe34700acb30aac3699fc8be3c25029b63058c73ed86f229030050c1971"
+      "bytes": 1424,
+      "sha256": "832585d0d99f18e28efcd6b9805d9bae9b73891ba391a0b935593735eb8f2fae"
     },
     {
       "path": "LICENSE",
@@ -84,8 +86,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 8530,
-      "sha256": "ec946cfb61098e37214f64b414baf77b219a9df0f3828334977ff2c88f3c199d"
+      "bytes": 8030,
+      "sha256": "910f7ff9d32c65a1e9db7b9a985bcfa29d89b4f31d6829b9ac8243450291c05a"
     },
     {
       "path": "audit/ADDITIONAL_IMPORT.json",
@@ -1349,8 +1351,8 @@
     },
     {
       "path": "docs/contact.md",
-      "bytes": 1286,
-      "sha256": "d5a3cbf5caeefc5b8207bac8e9534c6c56e130556ee76b75a9139223e314dabd"
+      "bytes": 247,
+      "sha256": "d6f3fd2ac2f912308c001274b66bf542ae56388fd2c83974bd7f0a02455d9e49"
     },
     {
       "path": "docs/data-format.md",
@@ -1369,8 +1371,8 @@
     },
     {
       "path": "metadata/contact.json",
-      "bytes": 873,
-      "sha256": "9a74caf0743054b0cb2924680a2ffec621c08e60c1782a1c9d36c09b277ecc3a"
+      "bytes": 330,
+      "sha256": "90f5b252cd99225e7e2567603d7d1c7f897a4e59cfda9f7a7881d18031efd343"
     },
     {
       "path": "provenance/221_CLASSIFICATION_COMPLETE.json",

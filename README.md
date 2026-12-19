@@ -122,14 +122,6 @@ are deliberately not duplicated in this compact facet release.
 Email: [juxinxiang21@mails.ucas.ac.cn](mailto:juxinxiang21@mails.ucas.ac.cn)
 
 - Chen-Ning Yang Institute for Advanced Study, Tsinghua University, Beijing, China
-- School of Physical Sciences, University of Chinese Academy of Sciences, Beijing, China
-
-These are the public email and affiliations listed in the recent joint paper with
-Bartek (Bartlomiej) Czech and collaborators,
-[arXiv:2610.27098v2](https://arxiv.org/html/2610.27098v2), cross-checked against
-[arXiv:2610.26814v1](https://arxiv.org/html/2610.26814v1).
-This source attribution does not designate the other paper authors as database
-authors or contacts. See [Contact Provenance](docs/contact.md).
 
 ## Citation and Release Status
 
