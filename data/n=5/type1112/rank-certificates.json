@@ -1,46 +1,143 @@
 {
   "format": "hmec-jsonl-gzip-v1",
-  "records": 4144,
+  "records": 16087,
   "shards": [
     {
       "path": "rank-certificates-shards/0000.jsonl.gz",
       "first_record": 50364,
       "records": 1000,
-      "bytes": 180790,
-      "sha256": "090a94c65415c37ef74453ab3b484fa0d02061f7395ba9388c29b7c995e62ce3",
-      "uncompressed_sha256": "01852f85bbe8b1029494e3319b00ef20613d00ec794b950d6c9cd5e588e93bec"
+      "bytes": 65690,
+      "sha256": "e7c418563cf027149bb6e6ee53e12c9628f16b7f3f38d34e37bc462675c95cb8",
+      "uncompressed_sha256": "b7db6c43334eb084d9c77320bc09e1e10ea841fa946fad89ef7e2eb57501c56f"
     },
     {
       "path": "rank-certificates-shards/0001.jsonl.gz",
       "first_record": 51364,
       "records": 1000,
-      "bytes": 179014,
-      "sha256": "f2abbe93d51af33b7c475367acf438980c01353d92a951af18c2d9c674c05679",
-      "uncompressed_sha256": "f5c1b5e3e7e60775612a484d14334392ead1f0f2725d115181b8fbb7e5fa27a8"
+      "bytes": 65754,
+      "sha256": "f2b1da7ea427dbc36a5012b0b2185f3d3259bdca013f61f74f391f74e01ec1ef",
+      "uncompressed_sha256": "742de98815f8b0476cd7f78fc8c2830c5990e9ccb5e79ffdc5a41a714052bcfc"
     },
     {
       "path": "rank-certificates-shards/0002.jsonl.gz",
       "first_record": 52364,
       "records": 1000,
-      "bytes": 182786,
-      "sha256": "103648acbd6467aeca7a866bba834643fd1b2741f429f885b47bb263011215f0",
-      "uncompressed_sha256": "4a868d6c45f692898e4bdefe99ee7a34a7c5ca368c53dd4d0a16c4cca7cf3e0b"
+      "bytes": 66417,
+      "sha256": "e524a1776d5438de78414f861edf50c82c1c7beac8c40edda2a56252863003e5",
+      "uncompressed_sha256": "f3d4907cc168d66ded55c7997f6156b39d8646a13246ba60574477ac87d28f87"
     },
     {
       "path": "rank-certificates-shards/0003.jsonl.gz",
       "first_record": 53364,
       "records": 1000,
-      "bytes": 181393,
-      "sha256": "448ef18caeb376b0a40f1c3720530a01e6efd51663bb4f0b3322378756a2d4ca",
-      "uncompressed_sha256": "8ec7861c7063dd1c3fca726efaf96869369e0a5921b7530bea005abd7e23ab4f"
+      "bytes": 67153,
+      "sha256": "6103db08fe002a1e5dc5b02232a3c1a58681f53a5e71fec842143dc5bbd5c154",
+      "uncompressed_sha256": "5fdbd7be7404534b4744dd108a80993411c8030261d2768083dda9cb04873498"
     },
     {
       "path": "rank-certificates-shards/0004.jsonl.gz",
       "first_record": 54364,
       "records": 144,
-      "bytes": 26611,
-      "sha256": "a64e7309c1834e1b60139399d6f474ccfff90f26ae5fb9479739f7d28b278580",
-      "uncompressed_sha256": "4d9c2badf0db98580b4a91f5a50ee4d489e16d0aa2970390c7e1d276ad90d291"
+      "bytes": 9997,
+      "sha256": "dbf0269d36d6c5f4e95732935eab75751e6457e15d2ffe79e68107e351fe837a",
+      "uncompressed_sha256": "bccc3731ba0d331665dc3364b4de0678ca64fd282c9751c67d07c8bcb6e63681"
+    },
+    {
+      "path": "rank-certificates-shards/0005.jsonl.gz",
+      "first_record": 61343,
+      "records": 1000,
+      "bytes": 77381,
+      "sha256": "6332537ac3ce800544715cdc06055037dea8cc3f89f09cfdd63943727cda8d15",
+      "uncompressed_sha256": "0c1f2536c8c8c49c365f905cc4c923f14049627b566da107df5d308caaa0388d"
+    },
+    {
+      "path": "rank-certificates-shards/0006.jsonl.gz",
+      "first_record": 62343,
+      "records": 1000,
+      "bytes": 76872,
+      "sha256": "2929319cef77fe514994cc2d52c7424478fb0051f0c3c2ac4f83d7f4d636550f",
+      "uncompressed_sha256": "1f7dc3e52f1bd96f972f7cee285fab9b85190c6b4b5f854222986188978fc573"
+    },
+    {
+      "path": "rank-certificates-shards/0007.jsonl.gz",
+      "first_record": 63343,
+      "records": 1000,
+      "bytes": 77953,
+      "sha256": "d4e33e7b134a7164d0343eccb76662928523ee792d7698154ab93f1fa0f6c954",
+      "uncompressed_sha256": "e24bec705f08137851ed7e0e6d8003500de855710ac27ce7f8a82a6969e9c108"
+    },
+    {
+      "path": "rank-certificates-shards/0008.jsonl.gz",
+      "first_record": 64343,
+      "records": 1000,
+      "bytes": 77039,
+      "sha256": "7a4c958af4865f7f60f4060fbdc4d47bc824cb44340919807fc9aa8c8f71d5ba",
+      "uncompressed_sha256": "6ddb6ca2c430818e4dd283af690b2002d578699a070569cc29b2062e624cfc87"
+    },
+    {
+      "path": "rank-certificates-shards/0009.jsonl.gz",
+      "first_record": 65343,
+      "records": 1000,
+      "bytes": 77737,
+      "sha256": "f40a08013b88f824af1dcec1d7c647155150830ea7bfca226336079f8288f5cb",
+      "uncompressed_sha256": "a8678c1125d4875c199f5f5f05ce203b1b40b9e23385782d23a3235d0c909eb0"
+    },
+    {
+      "path": "rank-certificates-shards/0010.jsonl.gz",
+      "first_record": 66343,
+      "records": 1000,
+      "bytes": 76855,
+      "sha256": "7b51f9972c3f056ff358d3394ce062f190640593ceb0533dadec6ddda89d3986",
+      "uncompressed_sha256": "f424658c5fb5ab92da251147675ac24b34c13b0405c9ef9f31591e39df5bff03"
+    },
+    {
+      "path": "rank-certificates-shards/0011.jsonl.gz",
+      "first_record": 67343,
+      "records": 1000,
+      "bytes": 76803,
+      "sha256": "bcece953812561dced6f7e8485b2322b14780d0221cb4930eeff646860342ba7",
+      "uncompressed_sha256": "15681538f3ce0b51351f8695330a755a731b84ec19bc21ac1f3da47a76200236"
+    },
+    {
+      "path": "rank-certificates-shards/0012.jsonl.gz",
+      "first_record": 68343,
+      "records": 1000,
+      "bytes": 77965,
+      "sha256": "9877c54fbd91718d4ae8c2665cb869c23aba6a9d7cb823942b23fb7b0d159540",
+      "uncompressed_sha256": "e28cfae9d1ab8e9492519fdac809e3edfe0bbe10f49780e26fdc5f968ec55dcb"
+    },
+    {
+      "path": "rank-certificates-shards/0013.jsonl.gz",
+      "first_record": 69343,
+      "records": 1000,
+      "bytes": 77718,
+      "sha256": "f7f0c7122dba9f4e5c3a41dc7520e9570e0232fd470ad2944669945c11ae8db5",
+      "uncompressed_sha256": "6671192a9bee2c8706d4800e1f0fd50aedeccc520f219578e77829a664f34a04"
+    },
+    {
+      "path": "rank-certificates-shards/0014.jsonl.gz",
+      "first_record": 70343,
+      "records": 1000,
+      "bytes": 78307,
+      "sha256": "725382dfb94d8e2e0e491fc4ba619fbe4ad980cc363da1c3b37732c916eaa672",
+      "uncompressed_sha256": "16a35abdf3db910c905ba6d7d4a86643baf1975861e9ac651c963285a97106d5"
+    },
+    {
+      "path": "rank-certificates-shards/0015.jsonl.gz",
+      "first_record": 71343,
+      "records": 1000,
+      "bytes": 77285,
+      "sha256": "e07f3c27b553383b87c54afc9063983a6a3f82f52f92367d0e739a7ee8ea7f00",
+      "uncompressed_sha256": "a14792b55ba2c9aa7d82fd5f8584e16128b7e412af25195b2c3326a0b7655562"
+    },
+    {
+      "path": "rank-certificates-shards/0016.jsonl.gz",
+      "first_record": 72343,
+      "records": 943,
+      "bytes": 72767,
+      "sha256": "671a135143983e49bcf13eb4e1fa7f9104eb6e2f43e453c40a107376a902ea4b",
+      "uncompressed_sha256": "81be4d0bfa34ce94676c796e2617db79f9190cc47146f826ea468143383999e2"
     }
-  ]
+  ],
+  "reference_encoding": "hmec-ray-first-v2"
 }

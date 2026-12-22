@@ -1,25 +1,82 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:hmec:database:v1",
+  "$id": "urn:hmec:database:v2",
   "title": "HMEC portable database record",
   "oneOf": [
     {"$ref": "#/$defs/facet"},
     {"$ref": "#/$defs/graph"},
     {"$ref": "#/$defs/map"},
     {"$ref": "#/$defs/rank"},
-    {"$ref": "#/$defs/partialRank"},
+    {"$ref": "#/$defs/ray"},
+    {"$ref": "#/$defs/rayGraph"},
+    {"$ref": "#/$defs/raySeed"},
+    {"$ref": "#/$defs/rayLink"},
     {"$ref": "#/$defs/index"}
   ],
   "$defs": {
     "vector": {"type": "array", "minItems": 51, "maxItems": 51, "items": {"type": "integer"}},
     "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "rayId": {"type": "string", "pattern": "^[0-9a-f]{20}$"},
+    "ray": {
+      "type": "object",
+      "required": ["id", "vector", "orbit_size", "graph_record", "hmeis", "source", "model"],
+      "properties": {
+        "id": {"$ref": "#/$defs/rayId"},
+        "vector": {"$ref": "#/$defs/vector", "items": {"type": "integer", "minimum": 0}},
+        "orbit_size": {"type": "integer", "minimum": 1, "maximum": 120},
+        "source": {"enum": ["both", "F385_only", "F702_only", "facet_pool", "star_pool"]},
+        "model": {"enum": ["bell", "simple_tree", "non_simple_tree", "bulk_cycle", "forest", "general"]},
+        "graph_record": {"type": "integer", "minimum": 0},
+        "hmeis": {"type": "array", "minItems": 50, "maxItems": 50, "uniqueItems": true,
+                  "items": {"type": "integer", "minimum": 0}},
+        "f385_id": {"type": "string"},
+        "loop_id": {"type": "string"},
+        "simple_tree_set": {"enum": ["T52", "T53_only"]},
+        "star": {"const": true}
+      }
+    },
+    "rayGraph": {
+      "type": "object",
+      "required": ["id", "bulk_vertices", "edges", "edge_weight_denominator"],
+      "properties": {
+        "id": {"$ref": "#/$defs/rayId"},
+        "bulk_vertices": {"type": "integer", "minimum": 0},
+        "edges": {"$ref": "#/$defs/graph/properties/edges", "minItems": 1},
+        "edge_weight_denominator": {"type": "integer", "minimum": 1}
+      }
+    },
+    "raySeed": {
+      "type": "object",
+      "required": ["kind", "normal"],
+      "properties": {
+        "kind": {"enum": ["facet", "HMEC4_lift", "coarsening", "nonnegative", "isolating_upper", "cut_union", "small_2x2"]},
+        "normal": {"$ref": "#/$defs/vector"},
+        "certificate": {"$ref": "#/$defs/mapBody"},
+        "facet_id": {"type": "string", "pattern": "^HMEC5-"},
+        "map_record": {"type": "integer", "minimum": 0}
+      },
+      "if": {"properties": {"kind": {"const": "facet"}}},
+      "then": {"required": ["facet_id", "map_record"]},
+      "else": {"required": ["certificate"]}
+    },
+    "rayLink": {
+      "type": "object",
+      "required": ["id", "ray_id", "ray_record", "permutation", "scale"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^G-[0-9a-f]{24}$"},
+        "ray_id": {"$ref": "#/$defs/rayId"},
+        "ray_record": {"type": "integer", "minimum": 0},
+        "permutation": {"type": "integer", "minimum": 0, "maximum": 119},
+        "scale": {"type": "integer", "minimum": 1}
+      }
+    },
     "facet": {
       "type": "object",
-      "required": ["id", "normal", "family", "latex", "source_id", "number", "map_record", "rank_record", "normal_sha256", "S5_orbit_size", "S5_stabilizer_order"],
+      "required": ["id", "normal", "family", "latex", "source_id", "number", "map_record", "rank_record", "evidence_status", "normal_sha256", "S5_orbit_size", "S5_stabilizer_order"],
       "properties": {
         "id": {"type": "string", "pattern": "^HMEC5-"},
         "family": {"enum": ["single_Q_702", "type32", "type221", "type1112", "others"]},
-        "evidence_status": {"enum": ["PORTABLE_RANK50_CERTIFICATE", "SOURCE_ACCEPTED_THEOREM_NOT_REPLAYED"]},
+        "evidence_status": {"enum": ["PORTABLE_RANK50_CERTIFICATE"]},
         "normal": {"$ref": "#/$defs/vector"},
         "latex": {"type": "string"},
         "number": {"type": "integer", "minimum": 0},
@@ -44,10 +101,14 @@
       }
     },
     "map": {
+      "$ref": "#/$defs/mapBody",
+      "required": ["id"],
+      "properties": {"id": {"type": "string", "pattern": "^HMEC5-"}}
+    },
+    "mapBody": {
       "type": "object",
-      "required": ["id", "left", "domain", "maps"],
+      "required": ["left", "domain", "maps"],
       "properties": {
-        "id": {"type": "string", "pattern": "^HMEC5-"},
         "left": {"type": "array", "uniqueItems": true, "items": {"type": "integer", "minimum": 0, "maximum": 50}},
         "domain": {"type": "array", "items": {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 4}}},
         "maps": {"type": "array", "items": {
@@ -62,34 +123,26 @@
     },
     "rank": {
       "type": "object",
-      "required": ["id", "saturated_graph_ids", "outside_graph_id", "rank_prime", "required_rank"],
+      "required": ["id", "saturated_refs", "outside_ref", "rank_prime", "required_rank"],
       "properties": {
         "id": {"type": "string", "pattern": "^HMEC5-"},
-        "saturated_graph_ids": {"type": "array", "minItems": 50, "maxItems": 50, "uniqueItems": true, "items": {"type": "string", "pattern": "^G-"}},
-        "outside_graph_id": {"type": "string", "pattern": "^G-"},
+        "saturated_refs": {"type": "array", "minItems": 50, "maxItems": 50, "uniqueItems": true,
+                           "items": {"$ref": "#/$defs/witnessRef"}},
+        "outside_ref": {"$ref": "#/$defs/witnessRef"},
         "rank_prime": {"const": 1000003},
         "required_rank": {"const": 50}
       }
     },
-    "partialRank": {
-      "type": "object",
-      "required": ["id", "saturated_graph_ids", "outside_graph_id", "rank_prime", "required_rank", "rank_lower_bound", "evidence_status", "historical_certificate_record"],
-      "properties": {
-        "id": {"type": "string", "pattern": "^HMEC5-type1112-"},
-        "saturated_graph_ids": {"type": "array", "minItems": 1, "maxItems": 49, "uniqueItems": true, "items": {"type": "string", "pattern": "^G-"}},
-        "outside_graph_id": {"type": "null"},
-        "rank_prime": {"const": 1000003},
-        "required_rank": {"const": 50},
-        "rank_lower_bound": {"type": "integer", "minimum": 1, "maximum": 49},
-        "historical_certificate_record": {"type": "integer", "minimum": 0},
-        "evidence_status": {"const": "SOURCE_ACCEPTED_THEOREM_NOT_REPLAYED"}
-      }
+    "witnessRef": {
+      "type": "integer",
+      "description": "Nonnegative: row of graph-ray-links (oriented ray). Negative: graphs row -1-ref, only for unlinked models."
     },
     "index": {
       "type": "object",
       "required": ["format", "records", "shards"],
       "properties": {
         "format": {"const": "hmec-jsonl-gzip-v1"},
+        "reference_encoding": {"const": "hmec-ray-first-v2"},
         "records": {"type": "integer", "minimum": 0},
         "shards": {"type": "array", "items": {
           "type": "object", "required": ["path", "first_record", "records", "bytes", "sha256", "uncompressed_sha256"],

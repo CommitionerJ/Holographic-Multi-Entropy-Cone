@@ -13,21 +13,27 @@
 4. **Facethood:** integer dot products give saturation; a nonzero 50x50 minor
    modulo the prime 1,000,003 gives rank at least 50; the nonzero normal gives
    rank at most 50. A positive-slack graph provides ambient rank 51.
-5. **Completeness:** historical coefficient-model closure, exhaustive enumeration,
-   and full classification coverage. These are separate from per-facet replay;
-   this script does not rerun the large historical completeness campaign.
+5. **Extremality:** [ray replay](extreme-rays.md) checks all orbit and graph
+   bindings, validity maps, exact saturations, 50-row dual minors, and witness
+   substitutions. Full replay uses the substituted vectors in the facet checker.
+6. **Bounded completeness:** re-enumerate type1112 through ten RHS terms
+   using [the independent procedure](type1112-proof.md). The older full
+   single-Q, type32 and type221 campaigns are not rerun.
 
-Run all layers 1-4 with `python3 scripts/verify_database.py`. Use `--stage maps`,
-`--stage graphs`, or `--stage ranks` for separate checks. A stage-specific PASS
+Run all six layers with `python3 scripts/verify_database.py`. The explicit
+`--stage through10` also includes all underlying certificate layers.
+Use `--stage maps`,
+`--stage graphs`, `--stage ranks`, or `--stage rays` for separate checks. A stage-specific PASS
 must not be advertised as a PASS of all layers. Output includes input hashes,
 code hashes, interpreter/compiler details, measured elapsed time, and failures.
 
-The full replay covers 61,343 maps and 61,068 portable rank-50 certificates. For
-275 imported type1112 theorem records, it checks only the available independent
-saturated graph basis; it does not replay the structural theorem. The report's
-`facethood_scope.all_catalogued_facethood_replayed` is therefore false. A PASS
-means all declared portable checks succeeded, not that these 275 historical
-facet claims have been independently re-established.
+The full replay covers 73,286 maps and as many rank-50 certificates. For
+the 275 repairs, it checks the original ordered basis prefix and the archival
+normal. It verifies the 12,218 supplied residues via the proportionality of
+signed maximal minors to the primitive kernel vector, and checks the original
+outside slacks. Their earlier structural theorem proofs are not required.
+The full replay also verifies 13,709 extreme-ray orbits. A PASS does not
+imply either unrestricted catalogue is complete.
 
 Integer costs are bounded before NumPy operations to avoid overflow. Native
 saturation uses 128-bit integers and modular products use bounded 64-bit values.

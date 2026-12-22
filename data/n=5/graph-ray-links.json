@@ -1,0 +1,22 @@
+{
+  "format": "hmec-jsonl-gzip-v1",
+  "records": 1902,
+  "shards": [
+    {
+      "path": "graph-ray-links-shards/0000.jsonl.gz",
+      "first_record": 0,
+      "records": 1000,
+      "bytes": 22356,
+      "sha256": "13994b423333cf8bc683b1b4e8ddf88b197474ad4ff3c79460ae9818b48c7fcc",
+      "uncompressed_sha256": "63717fe1b0d3c74af70422208b9396020f88dc7e51054766937891a67e5426c2"
+    },
+    {
+      "path": "graph-ray-links-shards/0001.jsonl.gz",
+      "first_record": 1000,
+      "records": 902,
+      "bytes": 20325,
+      "sha256": "f6c13b0f99e60252806db25849b27c0150cc81c94c6f922faa473b28a05eb75e",
+      "uncompressed_sha256": "d89d40a1e60f5680d8546e8888b1616f65d57673836faaa25595bbeba8138228"
+    }
+  ]
+}

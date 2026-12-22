@@ -72,7 +72,7 @@ def expression(normal):
     return side(1) + " \\ge " + side(-1)
 
 
-def verify_map(normal, certificate):
+def verify_map(normal, certificate, *, balanced=True):
     require(len(normal) == 51 and all(type(x) is int for x in normal), "integer normal")
     require(math.gcd(*normal) == 1, "primitive normal")
     left = certificate["left"]
@@ -102,8 +102,9 @@ def verify_map(normal, certificate):
         lhs = denominator * sum(normal[j] * (domain[a][k] != domain[b][k]) for k, j in enumerate(left))
         rhs = sum(w for w, image in weighted if image[a] != image[b])
         require(rhs <= lhs, f"contraction fails on domain pair {a},{b}: {rhs}>{lhs}")
-    for a, b in itertools.combinations(range(5), 2):
-        require(sum(c * (p[a] != p[b]) for c, p in zip(normal, PARTITIONS)) == 0, "Bell balance")
+    if balanced:
+        for a, b in itertools.combinations(range(5), 2):
+            require(sum(c * (p[a] != p[b]) for c, p in zip(normal, PARTITIONS)) == 0, "Bell balance")
     return len(domain) * (len(domain) - 1) // 2
 
 
@@ -179,7 +180,9 @@ def exact_cut(graph, partition, max_entries=2000000):
 
 def iter_records(root, collection):
     base = Path(root) / "data" / "n=5"
-    index = read_json(base / (collection + ".json"))
+    path = base / (collection + ".json")
+    index = read_json(path)
+    base = path.parent
     for shard in index["shards"]:
         path = base / shard["path"]
         with gzip.open(path, "rt") as stream:
@@ -196,9 +199,12 @@ def find_facet(root, identifier):
 
 def get_record(root, collection, number):
     base = Path(root) / "data" / "n=5"
-    index = read_json(base / (collection + ".json"))
-    shard = next(s for s in index["shards"] if s["first_record"] <= number < s["first_record"] + s["records"])
-    with gzip.open(base / shard["path"], "rt") as stream:
+    path = base / (collection + ".json")
+    index = read_json(path)
+    shard = next((s for s in index["shards"] if s["first_record"] <= number < s["first_record"] + s["records"]), None)
+    if not shard:
+        raise KeyError(number)
+    with gzip.open(path.parent / shard["path"], "rt") as stream:
         for i, line in enumerate(stream, shard["first_record"]):
             if i == number:
                 return json.loads(line)

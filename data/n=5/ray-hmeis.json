@@ -1,0 +1,14 @@
+{
+  "format": "hmec-jsonl-gzip-v1",
+  "records": 227,
+  "shards": [
+    {
+      "path": "ray-hmeis-shards/0000.jsonl.gz",
+      "first_record": 0,
+      "records": 227,
+      "bytes": 7634,
+      "sha256": "fd4836d4e51f2d9f9d3b40c6b41dc7f0d5bb1cbc4daa17741661b4b414ace004",
+      "uncompressed_sha256": "263b2f871e85b9180e7f1c5294edc7eb1d527e830da68c77fb9726ca1256b11f"
+    }
+  ]
+}

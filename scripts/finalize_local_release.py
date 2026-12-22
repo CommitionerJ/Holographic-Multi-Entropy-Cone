@@ -20,7 +20,18 @@ def main():
     require(file_hash(ROOT / "data/n=5/catalogue.json") == verification["catalogue_sha256"], "catalogue changed")
     require(verification["maps"]["passed"] == catalogue["total_source_accepted_orbits"], "map count")
     require(verification["ranks"]["passed"] == sum(catalogue["portable_rank50_certificates"].values()), "portable rank count")
-    require(verification["ranks"]["partial_bases_checked_not_facet_proofs"] == sum(catalogue["historical_theorems_not_replayed"].values()), "partial rank count")
+    require(verification["facethood_scope"]["all_catalogued_facethood_replayed"] and
+            verification["ranks"]["repaired_bases"] == 275 and
+            verification["ranks"]["submitted_minors_matched"] == 12218, "submission replay incomplete")
+    short = verification["type1112_through10"]
+    require(short["enumeration"]["surviving_facets"] == 371, "short-support proof incomplete")
+    for name, sha in {**verification["family_sha256"], **short["sha256"]}.items():
+        require(file_hash(ROOT / name) == sha, "verified dependency changed: " + name)
+    require(file_hash(ROOT / "audit/TYPE1112_IMPORT.json") == verification["type1112_import_sha256"],
+            "migration receipt changed")
+    submission = read_json(ROOT / "audit/TYPE1112_IMPORT.json")
+    require(file_hash(ROOT / "scripts/integrate_type1112.py") == submission["importer_sha256"],
+            "submission importer changed")
     for name, sha in verification["input_index_sha256"].items():
         path = ROOT / "data/n=5" / (name + ".json")
         require(file_hash(path) == sha, "data changed since verification")
@@ -33,6 +44,17 @@ def main():
     require(file_hash(ROOT / "src/hmec/core.py") == verification["core_sha256"], "core changed")
     require(file_hash(ROOT / "scripts/rank_check.cpp") == verification["ranks"]["source_sha256"], "rank checker changed")
     require(file_hash(ROOT / "audit/rank_minors.csv") == verification["ranks"]["minors_sha256"], "rank residues changed")
+    rays = verification["rays"]
+    require(rays["passed"] == catalogue["extreme_rays"]["orbits"] and
+            rays["integer_saturations"] == 50*rays["passed"], "ray coverage")
+    require(file_hash(ROOT / "audit/ray_minors.csv.gz") == rays["minors_sha256"], "ray residues changed")
+    for path, sha in rays["code_sha256"].items():
+        require(file_hash(ROOT / path) == sha, "ray replay dependency changed: " + path)
+    provenance = read_json(ROOT / "audit/RAY_IMPORT.json")
+    require({**provenance["certified"], "facet_graph_links": submission["ray_instance_count"]} ==
+            catalogue["extreme_rays"], "ray import scope changed")
+    require(provenance["importer_sha256"] == file_hash(ROOT / "scripts/import_rays.py") and
+            provenance["selector_sha256"] == file_hash(ROOT / "scripts/select_bases.cpp"), "ray importer changed")
     started = time.monotonic()
     test = subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-v"],
                           cwd=ROOT, text=True, capture_output=True)
@@ -40,6 +62,7 @@ def main():
     write_json(ROOT / "audit/TESTS.json", {"exit_code": test.returncode,
                "status": "PASS" if test.returncode == 0 else "FAIL", "seconds": time.monotonic() - started,
                "test_code_sha256": file_hash(ROOT / "tests/test_certificates.py"),
+               "ray_test_code_sha256": file_hash(ROOT / "tests/test_rays.py"),
                "log_sha256": file_hash(ROOT / "audit/TESTS.log")})
     require(test.returncode == 0, "unit/negative tests failed")
     records = list(iter_records(ROOT, "facets"))
@@ -61,16 +84,18 @@ def main():
     by_section = collections.Counter()
     for item in inventory:
         by_section[item["path"].split("/")[0]] += item["bytes"]
-    result = {"status": "LOCAL_RELEASE_WITH_EXPLICIT_HISTORICAL_THEOREM_QUALIFICATIONS",
+    result = {"status": "VERIFIED_RELEASE_INVENTORY", "version": "0.2.0",
               "generated_utc": datetime.now(timezone.utc).isoformat(),
-              "author": "Xin-Xiang Ju", "facet_orbits": dict(family_counts),
+              "author": "Xin-Xiang Ju", "contributors": ["Xin-Xiang Ju", "Eli Root"],
+              "facet_orbits": dict(family_counts),
               "labeled_facets": dict(labeled_counts), "total_orbits": len(records),
               "unique_graphs": verification["graphs"]["passed"],
               "certificate_replay": "PASS", "completeness_reenumerated_in_this_export": False,
+              "type1112_through_10_reenumerated": True,
+              "type1112_complete_subclass": catalogue["type1112_complete_subclass"],
               "facethood_scope": verification["facethood_scope"],
-              "extreme_ray_catalogue_included": False, "github_uploaded": False,
-              "license": "MIT",
-              "publication_pending": ["GitHub owner and repository name"],
+              "extreme_ray_catalogue_included": True, "extreme_rays": catalogue["extreme_rays"],
+              "license": "See LICENSE_STATUS.md for external submission scope",
               "total_payload_bytes_excluding_this_inventory_and_local_native_binary": sum(x["bytes"] for x in inventory),
               "largest_file": max(inventory, key=lambda x: x["bytes"]),
               "bytes_by_section": dict(by_section), "files": inventory}

@@ -26,8 +26,10 @@ IDs bind the given terminal frame, and historical IDs remain searchable aliases.
 `fixed_sigma_orbit_size` describes the stabilizer of the selected second LHS
 partition (order 12 for type32 and 8 for type221).
 The corresponding order for type1112 is 12. `others` has no fixed second partition.
-`evidence_status` distinguishes portable rank-50 certificates from imported
-historical theorem claims not independently replayed in this export.
+`evidence_status` is `PORTABLE_RANK50_CERTIFICATE` for every current record.
+Type1112 spans two global ranges (50,364-54,507 and 61,343-73,285 inclusive);
+all other original records keep their global offsets too. Read `first_record`
+per shard. Family-local file suffixes are not global row numbers.
 
 `map_record` and `rank_record` are zero-based record numbers in the corresponding
 collections. The referenced records must have the same facet ID. Shared graph
@@ -49,23 +51,40 @@ coercing them to an incorrectly assumed single deterministic map.
 
 Terminals are vertices `0,...,4` in A,...,E order. Internal vertices start at 5.
 `edges` contains undirected triples `[u,v,w]` with `u<v`; the actual edge weight
-is `w/edge_weight_denominator`. This release uses integer weights (denominator 1).
+is `w/edge_weight_denominator`. The original facet graph pool uses denominator 1.
+Normalized ray realizations can have a larger denominator.
 Zero edges and isolated internal vertices are omitted. No terminal is deleted.
-`vector_numerators/vector_denominator` gives all 51 exact cut costs; the current
-release also uses vector denominator 1.
+`vector_numerators/vector_denominator` gives all 51 exact cut costs of a facet
+witness, with vector denominator 1. See [Extreme Rays](extreme-rays.md) for the
+aligned `rays` and `ray-graphs` collections, `ray-hmeis`, and `graph-ray-links`.
 
-Complete rank records contain fifty `saturated_graph_ids`, `outside_graph_id`, and a rank
-prime. They are in the **same terminal frame as the facet normal**. Fresh replay
-selects a nonzero normal coordinate, deletes that matrix column, computes the
+The rank indices declare `reference_encoding: hmec-ray-first-v2`. Each rank
+row stores **50 signed integers** in `saturated_refs` and one in `outside_ref`.
+They are in the **same terminal frame as the facet normal**:
+
+- If `ref >= 0`, read row `ref` of `graph-ray-links`. This is an oriented
+  ray instance: use its `ray_record` in both `rays` and `ray-graphs`, verify
+  `ray_id`, then apply `permutation` and multiply by the positive `scale`.
+  Its `id` is the original graph ID; reading that model is optional for use.
+- If `ref < 0`, read row `-1-ref` in `graphs`. This is allowed only for
+  witnesses without a certified ray match. Zero is a valid ray index.
+
+Family `graph-realizations.json` files list distinct `ray_instances` and
+`fallback_graphs` as **unsigned row numbers** in their respective tables.
+The shared dictionary distinguishes original graph models even when their
+cut vectors agree. This preserves original witness IDs and proof order.
+Use [WitnessIndex](../src/hmec/witnesses.py) or `show --certificates` for
+the expanded v1 ID fields `saturated_graph_ids` and `outside_graph_id`.
+Use `show --original-graphs` to retrieve the exact archived topologies.
+
+Fresh replay selects a nonzero normal coordinate, deletes that column, computes the
 50x50 determinant modulo 1,000,003, checks exact saturation, and checks strictly
 positive outside slack. The residues and deleted columns are in
 `audit/rank_minors.csv`. One nonzero modular minor is a deterministic certificate.
 
-Qualified historical-theorem records instead contain `rank_lower_bound`, that
-many independent `saturated_graph_ids`, `outside_graph_id=null`, and a
-`historical_certificate_record` offset. Their `required_rank=50` is a target,
-not an achieved rank. The linked primary proof objects are in the type1112
-`historical-certificates` collection, which does not claim to bundle every dependency.
+The separate `type1112/historical-certificates` collection is archival.
+All 275 previously partial bases now have fifty rows and an outside witness.
+The index of their earlier prefixes is in `audit/TYPE1112_IMPORT.json`.
 
 ## Provenance
 

@@ -1,0 +1,48 @@
+{
+  "status": "PUBLIC_EVENT_EVIDENCE_CAPTURED",
+  "receipts": [
+    {
+      "file": "repository.json",
+      "url": "https://api.github.com/repos/CommitionerJ/Holographic-Multi-Entropy-Cone",
+      "retrieved_utc": "2026-12-22T05:51:00.693489+00:00",
+      "http_status": 200,
+      "server_date": "Tue, 22 Dec 2026 05:51:00 GMT",
+      "etag": "W/\"558cdacf726550d96301725aba767ddae974efe25016c951cf809593d493167c\"",
+      "sha256": "49d82f23a3b32641ae7d7d6e6a461c2e0d6a62c395d5a0b904a92780ea84202a",
+      "bytes": 6382
+    },
+    {
+      "file": "events.json",
+      "url": "https://api.github.com/repos/CommitionerJ/Holographic-Multi-Entropy-Cone/events?per_page=100",
+      "retrieved_utc": "2026-12-22T05:51:02.222360+00:00",
+      "http_status": 200,
+      "server_date": "Tue, 22 Dec 2026 05:51:02 GMT",
+      "etag": "W/\"fad5155d10b325bb6cc62034ade227fbbea848a66d484ebe9df1c4f4297a410c\"",
+      "sha256": "7901cf18eaea0197696be4b27566ba92f7006f8db29c686c9a75fd24028055dd",
+      "bytes": 1840
+    },
+    {
+      "file": "initial-commit.json",
+      "url": "https://api.github.com/repos/CommitionerJ/Holographic-Multi-Entropy-Cone/commits/22f95c0c529818b722b2cfe4667f19ba9fd4194d",
+      "retrieved_utc": "2026-12-22T05:51:06.231002+00:00",
+      "http_status": 200,
+      "server_date": "Tue, 22 Dec 2026 05:51:04 GMT",
+      "etag": "W/\"ee55ac6b468f013e20c3566e60774577fc2a90728a4739e0997caa3522f60705\"",
+      "sha256": "a34392d9be991f191dac3fd46c700182bd229988b931af8ec7f0377e0bcc8544",
+      "bytes": 908462
+    },
+    {
+      "file": "baseline-commit.json",
+      "url": "https://api.github.com/repos/CommitionerJ/Holographic-Multi-Entropy-Cone/commits/d6927c81245bb82e7b3c2f2de631d83f472dc49e",
+      "retrieved_utc": "2026-12-22T05:51:07.803225+00:00",
+      "http_status": 200,
+      "server_date": "Tue, 22 Dec 2026 05:51:07 GMT",
+      "etag": "W/\"ddcb993fb8013d8ecf9eabe987a92437f47e812618a8183d156aa9ba3fab4287\"",
+      "sha256": "a2308ff7d41e991eb476f67fe47c250f82a4bbdde06c92307dcefa21b91a124a",
+      "bytes": 13289
+    }
+  ],
+  "earliest_public_repository_event_utc": "2026-12-19T09:29:57Z",
+  "explicit_baseline_commit_public_push_utc": "2026-12-19T09:36:17Z",
+  "qualification": "Earliest public repository event verified here; not proof that no earlier disclosure exists. Git author dates are not server publication dates."
+}

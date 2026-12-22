@@ -1,0 +1,118 @@
+{
+  "format": "hmec-jsonl-gzip-v1",
+  "records": 13709,
+  "shards": [
+    {
+      "path": "rays-shards/0000.jsonl.gz",
+      "first_record": 0,
+      "records": 1000,
+      "bytes": 41217,
+      "sha256": "5a07e5e8fc5204098860bdfb87b010ffbd9750692f164ee8daea7db11e3d95e1",
+      "uncompressed_sha256": "7548bfede6a19331c21115e95e2bc6e889061d63c6e671365978e5a814ec7e24"
+    },
+    {
+      "path": "rays-shards/0001.jsonl.gz",
+      "first_record": 1000,
+      "records": 1000,
+      "bytes": 42248,
+      "sha256": "8d5826183d7dd2cc4f1e44aa9236fc6f926379a59bee451fbd95f43ca1ab27dd",
+      "uncompressed_sha256": "608ceb0568205b1b195f9735379955718888aa5d82795a9c314da124179d08d3"
+    },
+    {
+      "path": "rays-shards/0002.jsonl.gz",
+      "first_record": 2000,
+      "records": 1000,
+      "bytes": 43079,
+      "sha256": "dde223edd340e96d6ad960dea39f5dcd82229980449ca1e1a127d7a1400b5b92",
+      "uncompressed_sha256": "2393310aaabdc762d5cafaab344de1f542f9b49810ec8e5dae4c0a1231fbdbd1"
+    },
+    {
+      "path": "rays-shards/0003.jsonl.gz",
+      "first_record": 3000,
+      "records": 1000,
+      "bytes": 41270,
+      "sha256": "c2d1e9f5521e26fd1089b65d4189bec4dd40628ff52611ad206eb950395f645c",
+      "uncompressed_sha256": "27338476fff694c1d4934c6cbdf59e3d88f672b0b8e17725d3f9a051accfe1ea"
+    },
+    {
+      "path": "rays-shards/0004.jsonl.gz",
+      "first_record": 4000,
+      "records": 1000,
+      "bytes": 44222,
+      "sha256": "a0a6216623e338d835f4c97c7cb28be4b374773d621d8d14388553cfbc658f16",
+      "uncompressed_sha256": "9116863d31f476b100afc73e2b938a9752fb4c8500bb8e479022f1d5d73dce6c"
+    },
+    {
+      "path": "rays-shards/0005.jsonl.gz",
+      "first_record": 5000,
+      "records": 1000,
+      "bytes": 49911,
+      "sha256": "03d4536a797e60fb1bfb1433d95198ad4c714864bef61f508378c7ccf0128221",
+      "uncompressed_sha256": "beb529761424eba27292b63f3f95ff4d0814fa32028ade1366346e7734a55cf7"
+    },
+    {
+      "path": "rays-shards/0006.jsonl.gz",
+      "first_record": 6000,
+      "records": 1000,
+      "bytes": 46408,
+      "sha256": "f3ef9f63f9fc17f2bb4becc070a72646ab6871ab07df479d3ac89a1562e1e1f8",
+      "uncompressed_sha256": "5d232eb086b9e075844ed2dc2b1a3f609f0f14c557950f8c383953ef6b2d7b9d"
+    },
+    {
+      "path": "rays-shards/0007.jsonl.gz",
+      "first_record": 7000,
+      "records": 1000,
+      "bytes": 49897,
+      "sha256": "1ccf23994c78b9b9362df52988076f3dc5b3d6156596d321983213c9abfd70c0",
+      "uncompressed_sha256": "83085eb16212133441485cc41587f18317e337321e787580940314e120351d66"
+    },
+    {
+      "path": "rays-shards/0008.jsonl.gz",
+      "first_record": 8000,
+      "records": 1000,
+      "bytes": 51999,
+      "sha256": "74394b6c0e123de3d8491fafeef570a57db03f0b401324754602ebc45dc5cc3e",
+      "uncompressed_sha256": "df5d85d4393ecbbbd97db5cc9d0193703bf124aed3632f276f6b49c442a090a6"
+    },
+    {
+      "path": "rays-shards/0009.jsonl.gz",
+      "first_record": 9000,
+      "records": 1000,
+      "bytes": 51477,
+      "sha256": "b392521743775dea005fad4cc65c9ccbfa85c2176cd193556b1c5f790d8ff04d",
+      "uncompressed_sha256": "17d9565f2b587519401cf8cc06123cfbfe1b1895cf833710ddcd96fc3861f5fb"
+    },
+    {
+      "path": "rays-shards/0010.jsonl.gz",
+      "first_record": 10000,
+      "records": 1000,
+      "bytes": 52136,
+      "sha256": "045eaea560b32dcd7c8314f789e6eeef0f221f60604c775655508197b86f1cf3",
+      "uncompressed_sha256": "98e8f3650fe57252fcd12b4b0e6f227da9126be1e2740199eb2906bae48b9b66"
+    },
+    {
+      "path": "rays-shards/0011.jsonl.gz",
+      "first_record": 11000,
+      "records": 1000,
+      "bytes": 58313,
+      "sha256": "fe6595cc37d1a8192b96502bb192d89cb38b9bfb5cb6d4cf9ef69c78c8b19403",
+      "uncompressed_sha256": "0598fe35b33b8cba0aaa6cc3c4d7bf2068486174720166b61ca4a454ff20a393"
+    },
+    {
+      "path": "rays-shards/0012.jsonl.gz",
+      "first_record": 12000,
+      "records": 1000,
+      "bytes": 59861,
+      "sha256": "649dd679e8a1da4857e9692de8c932c6228dd053dd7ae80ceb0426f7fde2c227",
+      "uncompressed_sha256": "a26e78d7dccff967d24c28870a0e87049864eba4b210abedc6cb43e3d7c6df8f"
+    },
+    {
+      "path": "rays-shards/0013.jsonl.gz",
+      "first_record": 13000,
+      "records": 709,
+      "bytes": 51595,
+      "sha256": "3fb156077af74929d285e81ecf0c60ba5764cca420c6747f3dc812eb959db504",
+      "uncompressed_sha256": "24ba3e14656726b033c4afaad6b6208fd32c8b1ff11e17b0d8ae75d11c0e351f"
+    }
+  ]
+}

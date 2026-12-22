@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hmec-facet-database"
-version = "0.1.0"
-description = "Exact facet inequalities, graph witnesses, and multicontraction maps for HMEC"
+version = "0.2.0"
+description = "Exact facets, extreme rays, graph witnesses, and multicontraction maps for HMEC"
 requires-python = ">=3.11"
 authors = [{name = "Xin-Xiang Ju", email = "juxinxiang21@mails.ucas.ac.cn"}]
 license = {file = "LICENSE"}

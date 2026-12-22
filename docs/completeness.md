@@ -59,12 +59,12 @@ with positive slack establishes the extra ambient dimension. These finite
 certificates recheck **individual facethood**, independently of the completeness
 claim. They do not, by themselves, exclude undiscovered facets of other types.
 
-The added type1112 and others collections have no completeness claim. Of their
-10,979 source-accepted records, 10,704 have the same portable rank-50 evidence.
-The remaining 275 type1112 records retain historical structural theorem proofs
-that this export has not independently replayed. See [evidence states](additional-families.md).
+The 16,087 type1112 and 6,835 other records also have complete portable proofs.
+The [bounded type1112 theorem](type1112-proof.md) proves completeness for at
+most ten distinct RHS terms, with 371 orbits. It does not cover longer
+inequalities. There is no completeness claim for the others collection.
 
-The historical receipts support the completeness statements but are not a
+For the first three families, historical receipts support completeness but are not a
 replacement for the full enumeration streams and millions of nonfacet proofs.
 Those large research artifacts are not included in the core Git repository.
 The forthcoming paper and any separately published archival proof bundle should

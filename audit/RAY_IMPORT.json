@@ -1,0 +1,42 @@
+{
+  "source_sha256": {
+    "HMEC5_F385_ANALYSIS/data/coordinate_order.json": "24f970d522c9fa4359b2d8c315f3a6218100f9ac785075b6ec1b2ebe76daab3f",
+    "HMEC5_F702_RAYS/audit/merged/HMEC5_CERTIFIED_RAY_UNION.json.gz": "ed8dd0ee6f5e3de048bcc36387f9210fd2c295520b1b74471795803ac22a0e38",
+    "HMEC5_TREE_LOOP_EXPANSION/data/extreme_rays.json": "0549c753c21acaca15f76fc9b981e0d641334fcc953b6c13ae5cab997aa23ab4",
+    "star_multientropy_codex/n5/extreme_ray_orbits.json": "3be3dc10b8b51d9a3e124a36b47b4acabbdb50bbd49262c284d6dce8e6895bf6",
+    "HMEC5_F702_RAYS/data/Hbase.npy": "156fc9dbf44116b02760f7e0659e4e3ec251680a7ece84a8ef306d664e0ceaec",
+    "HMEC5_F702_RAYS/data/base_metadata.json": "8fff075ea26f05a9f7a54204e44e6611a5cda842ad274bf7d41d0c7f8a2bda69",
+    "HMEC5_F702_RAYS/input702/certificates/HMEC4_source_maps.json": "6838077d2b0f27fe5734fecc8fc78b153da9df1a5a484bcf632c95fe2985439a",
+    "HMEC5_F702_RAYS/input702/certificates/small_2x2_maps.json": "8652ec1269df24ab0b04d818097c6c56543b6f28acd7dd9541a3bdaed6b08ded"
+  },
+  "selector_sha256": "460f581938d92728dc13a768430c9187082d9ab04ea5172e8c598f7cd1b3ff77",
+  "importer_sha256": "712396d8eff8a688548aa466f6e49b269160ce78ae7e597ce8a0d9f4c24910a7",
+  "certified": {
+    "orbits": 13709,
+    "labeled": 1568473,
+    "by_source": {
+      "both": 5473,
+      "F385_only": 788,
+      "F702_only": 7415,
+      "facet_pool": 33
+    },
+    "by_model": {
+      "bell": 1,
+      "simple_tree": 317,
+      "non_simple_tree": 12335,
+      "bulk_cycle": 1056
+    },
+    "simple_tree_crosswalk": {
+      "T52": 230,
+      "T53_only": 88
+    },
+    "loop_crosswalk": 101,
+    "star_crosswalk": 52,
+    "hmei_seeds": 227,
+    "facet_graph_links": 1884,
+    "complete": false
+  },
+  "historical_union": 13676,
+  "total_candidate_orbits": 14995,
+  "not_certified_not_a_nonextremality_result": 1286
+}

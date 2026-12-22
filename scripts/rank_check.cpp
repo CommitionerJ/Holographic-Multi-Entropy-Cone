@@ -39,7 +39,9 @@ I determinant(std::array<std::array<I, 50>, 50> a) {
     return result;
 }
 
-int main() {
+int main(int argc, char **argv) {
+    const bool dual = argc == 2 && std::string(argv[1]) == "--rays";
+    if (argc != 1 && !dual) return 2;
     try {
         std::ios::sync_with_stdio(false);
         std::cin.tie(nullptr);
@@ -48,12 +50,13 @@ int main() {
             throw std::runtime_error("invalid header");
         std::vector<Row> graphs(graph_count);
         for (auto &g : graphs) for (auto &x : g)
-            if (!(std::cin >> x) || x < 0 || x >= (I(1) << 50)) throw std::runtime_error("invalid graph vector");
+            if (!(std::cin >> x) || (!dual && x < 0) || x <= -(I(1) << 50) || x >= (I(1) << 50))
+                throw std::runtime_error("invalid witness vector");
         for (int f = 0; f < facet_count; ++f) {
             std::string id;
             Row h;
             if (!(std::cin >> id)) throw std::runtime_error("missing facet");
-            for (auto &x : h) if (!(std::cin >> x) || x <= -(I(1) << 50) || x >= (I(1) << 50))
+            for (auto &x : h) if (!(std::cin >> x) || (dual && x < 0) || x <= -(I(1) << 50) || x >= (I(1) << 50))
                 throw std::runtime_error("invalid normal");
             int deleted = 0;
             while (deleted < 51 && h[deleted] == 0) ++deleted;
@@ -66,15 +69,17 @@ int main() {
                 int column = 0;
                 for (int j = 0; j < 51; ++j) {
                     dot += __int128(h[j]) * graphs[graph][j];
-                    if (j != deleted) matrix[r][column++] = graphs[graph][j] % P;
+                    if (j != deleted) matrix[r][column++] = (graphs[graph][j] % P + P) % P;
                 }
                 if (dot != 0) throw std::runtime_error(id + ": saturation failure");
             }
-            int outside;
-            if (!(std::cin >> outside) || outside < 0 || outside >= graph_count) throw std::runtime_error("invalid outside reference");
-            __int128 dot = 0;
-            for (int j = 0; j < 51; ++j) dot += __int128(h[j]) * graphs[outside][j];
-            if (dot <= 0) throw std::runtime_error(id + ": nonpositive outside slack");
+            if (!dual) {
+                int outside;
+                if (!(std::cin >> outside) || outside < 0 || outside >= graph_count) throw std::runtime_error("invalid outside reference");
+                __int128 dot = 0;
+                for (int j = 0; j < 51; ++j) dot += __int128(h[j]) * graphs[outside][j];
+                if (dot <= 0) throw std::runtime_error(id + ": nonpositive outside slack");
+            }
             I residue = determinant(matrix);
             if (!residue) throw std::runtime_error(id + ": minor zero modulo 1000003 (not proof of rank deficiency)");
             std::cout << id << ',' << deleted << ',' << residue << '\n';

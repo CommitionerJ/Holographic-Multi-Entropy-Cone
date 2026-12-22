@@ -1,6 +1,5 @@
 import copy
 import itertools
-import gzip
 import json
 from pathlib import Path
 import random
@@ -10,6 +9,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from hmec.witnesses import ENCODING, WitnessIndex
 from hmec.core import (PARTITIONS, brute_cut, exact_cut, expression, get_record,
                        iter_records, modular_rank, verify_map)
 
@@ -66,8 +66,7 @@ class DatabaseTests(unittest.TestCase):
             if f['family'] not in families and f['evidence_status'] == 'PORTABLE_RANK50_CERTIFICATE':
                 cls.samples.append(f)
                 families.add(f['family'])
-        cls.historical = next(f for f in iter_records(ROOT, 'facets')
-                              if f['evidence_status'] == 'SOURCE_ACCEPTED_THEOREM_NOT_REPLAYED')
+        cls.index = WitnessIndex(ROOT)
 
     def test_five_parallel_families(self):
         self.assertEqual({f['family'] for f in self.samples}, {'single_Q_702', 'type32', 'type221', 'type1112', 'others'})
@@ -83,24 +82,53 @@ class DatabaseTests(unittest.TestCase):
             self.assertEqual(summary['source_accepted_orbits'], count)
             self.assertEqual(summary['completeness_claimed'], family in ('single_Q_702', 'type32', 'type221'))
 
-    def test_historical_claim_is_not_rank50(self):
-        f = self.historical
-        c = get_record(ROOT, 'rank-certificates', f['rank_record'])
-        self.assertLess(c['rank_lower_bound'], 50)
-        self.assertIsNone(c['outside_graph_id'])
-        base = ROOT / 'data/n=5/type1112'
-        index = json.loads((base / 'historical-certificates.json').read_text())
-        records = [json.loads(line) for s in index['shards'] for line in gzip.open(base / s['path'], 'rt')]
-        record = records[c['historical_certificate_record']]
-        self.assertEqual(record['id'], f['id'])
-        self.assertFalse(record['theorem_replayed_in_export'])
-        verify_map(f['normal'], get_record(ROOT, 'maps', f['map_record']))
+    def test_repaired_certificate(self):
+        f = get_record(ROOT, "facets", 50367)
+        r = get_record(ROOT, "rank-certificates", 50367)
+        self.assertEqual(f["id"], "HMEC5-type1112-001f9d9b367af626cf4fb5bd")
+        self.assertEqual(r["source"], "repairs-275")
+        self.assertEqual(len(r["saturated_refs"]), 50)
+        self.assertNotIn("rank_lower_bound", r)
+        self.assertEqual(get_record(ROOT, "type1112/historical-certificates", 0)["id"], f["id"])
+
+    def test_old_offsets_and_new_shards(self):
+        for i, family in [(50364, "type1112"), (54507, "type1112"), (54508, "others"),
+                          (61342, "others"), (61343, "type1112"), (73285, "type1112")]:
+            f = get_record(ROOT, "facets", i)
+            self.assertEqual(f["number"], i)
+            self.assertEqual(f["family"], family)
+            for collection in ("facets", "maps", "rank-certificates"):
+                self.assertEqual(get_record(ROOT, family+"/"+collection, i)["id"], f["id"])
+        with self.assertRaises(KeyError):
+            get_record(ROOT, "type1112/facets", 54508)
 
     def test_shared_graph_references_resolve(self):
-        graphs = {g['id'] for g in iter_records(ROOT, 'graphs')}
         for f in self.samples:
             links = json.loads((ROOT / 'data/n=5' / f['family'] / 'graph-realizations.json').read_text())
-            self.assertTrue(set(links['graph_ids']) <= graphs)
+            self.assertEqual(links["reference_encoding"], ENCODING)
+            self.assertTrue(links["ray_instances"])
+            for i in links["ray_instances"]:
+                self.assertEqual(self.index.graph(i)["id"], self.index.links[i]["id"])
+            for j in links["fallback_graphs"]:
+                self.assertEqual(self.index.graph(-1-j), self.index.graphs[j])
+
+    def test_invalid_or_bypassed_ray_reference(self):
+        for ref in (True, 1.0, len(self.index.links), -len(self.index.graphs)-1):
+            with self.assertRaises(ValueError):
+                self.index.graph(ref)
+        for i, g in enumerate(self.index.graphs):
+            if self.index.by_id[g["id"]] >= 0:
+                with self.assertRaises(ValueError):
+                    self.index.graph(-1-i)
+                return
+        self.fail("no linked graph")
+
+    def test_through_ten_census(self):
+        rows = [f for f in iter_records(ROOT,"type1112/facets") if sum(x<0 for x in f["normal"])<=10]
+        self.assertEqual([sum(sum(x<0 for x in f["normal"])==i for f in rows) for i in range(7,11)],
+                         [1,8,52,310])
+        self.assertEqual(len(rows),371)
+        self.assertEqual(sum(f["number"]>=61343 for f in rows),212)
 
     def test_all_families_maps(self):
         for f in self.samples:
@@ -135,13 +163,13 @@ class DatabaseTests(unittest.TestCase):
             verify_map(f["normal"], get_record(ROOT, "maps", f["map_record"]))
 
     def test_full_rank_reference(self):
-        graphs = {g["id"]: g for g in iter_records(ROOT, "graphs")}
+        vectors = self.index.vectors()
         for f in self.samples:
             c = get_record(ROOT, "rank-certificates", f["rank_record"])
-            rows = [graphs[g]["vector_numerators"] for g in c["saturated_graph_ids"]]
+            rows = [vectors[i] for i in c["saturated_refs"]]
             self.assertEqual(modular_rank(rows), 50)
             self.assertEqual(modular_rank(rows[:-1] + [rows[0]]), 49)
-            self.assertEqual(modular_rank(rows + [graphs[c["outside_graph_id"]]["vector_numerators"]]), 51)
+            self.assertEqual(modular_rank(rows + [vectors[c["outside_ref"]]]), 51)
 
     def test_native_rejects_dependent_witnesses(self):
         exe = ROOT / "audit/native_rank"
