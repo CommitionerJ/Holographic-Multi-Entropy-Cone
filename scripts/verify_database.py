@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay the database and type1112 through ten terms; earlier family enumerations remain historical."""
+"""Replay all certificates and bounded type1112 completeness through eleven terms."""
 import argparse
 import collections
 import gzip
@@ -55,8 +55,10 @@ def verify_family_files(catalogue):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--stage", choices=("maps", "graphs", "ranks", "rays", "through10", "all"), default="all")
+    parser.add_argument("--stage", choices=("maps", "graphs", "ranks", "rays", "through10", "through11", "all"), default="all")
     args = parser.parse_args()
+    through11 = args.stage in ("through11", "all")
+    through10 = through11 or args.stage == "through10"
     start = time.monotonic()
     audit = ROOT / "audit"
     audit.mkdir(exist_ok=True)
@@ -100,7 +102,8 @@ def main():
                 {k: v for k, v in catalogue["portable_rank50_certificates"].items() if v}, "portable census")
         require(historical_count == sum(catalogue["historical_theorems_not_replayed"].values()) == 0,
                 "partial certificates are not accepted in v2")
-        require(counts["type1112"] == 16087 and counts["others"] == 6835, "additional families")
+        require(counts["type1112"] == 16469 and counts["others"] == 6835 and
+                sum(f["S5_orbit_size"] for f in facets) == 8615219, "additional families")
         report["facethood_scope"] = {"source_accepted_records": len(facets), "portable_rank50_certificates": len(portable),
             "historical_theorems_not_replayed": historical_count, "all_catalogued_facethood_replayed": False}
         seen = set()
@@ -153,7 +156,14 @@ def main():
         repairs = read_json(receipt)["repairs"]
         require(len(history) == len(repairs) == 275 and {h["id"] for h in history} == set(repairs),
                 "archival records for repaired facets")
-        if args.stage in ("maps", "through10", "all"):
+        migration = audit / "V03_IMPORT.json"
+        report["v03_import_sha256"] = file_hash(migration)
+        delta = read_json(migration)
+        require(delta["saturated_ray_counts"] == catalogue["saturated_ray_counts"] ==
+                {"47":7, "48":50, "49":1090, "50":72521} and delta["added_facets"] == 382 and
+                delta["added_rays"] == 14183 and catalogue["extreme_rays"]["orbits"] == 27892 and
+                delta["importer_sha256"] == file_hash(ROOT / "scripts/integrate_v03.py"), "v0.3 delta")
+        if through10 or args.stage == "maps":
             pairs, checked = 0, 0
             for facet, certificate in itertools.zip_longest(facets, iter_records(ROOT, "maps")):
                 require(facet is not None and certificate is not None and facet["id"] == certificate["id"], "map binding/count")
@@ -162,17 +172,18 @@ def main():
                 if checked % 10000 == 0:
                     print(f"Maps: {checked}; all product-space pairs checked", flush=True)
             report["maps"] = {"passed": checked, "pair_checks": pairs}
-        if args.stage in ("graphs", "ranks", "rays", "through10", "all"):
+        if through10 or args.stage in ("graphs", "ranks", "rays"):
             witnesses = WitnessIndex(ROOT)
             graph_list = witnesses.graphs
-            require(len(graph_list) == catalogue["unique_graphs"], "graph census")
+            require(len(graph_list) == catalogue["unique_graphs"] and len(witnesses.links) == delta["ray_instances"]
+                    and len(graph_list)-len(witnesses.links) == delta["distinct_fallback_graphs"], "graph census")
             require(len({g["id"] for g in graph_list}) == len(graph_list), "graph IDs unique")
             for g in graph_list:
                 model = {k: g[k] for k in ("bulk_vertices", "edge_weight_denominator", "edges")}
                 require(g["model_sha256"] == digest(model) and g["id"] == "G-" + digest(model)[:24], "graph content ID")
                 require(g["edge_weight_denominator"] == g["vector_denominator"] == 1, "integer graph convention")
                 require(len(g["vector_numerators"]) == 51 and all(type(v) is int and v >= 0 for v in g["vector_numerators"]), "graph vector shape")
-        if args.stage in ("graphs", "through10", "all"):
+        if through10 or args.stage == "graphs":
             checked, cross = 0, 0
             for g in graph_list:
                 computed = [exact_cut(g, p) for p in PARTITIONS]
@@ -186,17 +197,17 @@ def main():
             report["graphs"] = {"passed": checked, "exact_coordinates": checked * 51,
                                 "reference_brute_force_coordinates": cross,
                                 "method": "integer min-sum variable elimination on the original edge list"}
-        if args.stage in ("ranks", "rays", "through10", "all"):
+        if through10 or args.stage in ("ranks", "rays"):
             compiler = shutil.which("clang++") or shutil.which("g++")
             require(compiler is not None, "a C++17 compiler is required for batch rank replay")
             executable = audit / "native_rank"
             subprocess.run([compiler, "-O3", "-std=c++17", str(ROOT / "scripts/rank_check.cpp"), "-o", str(executable)], check=True, capture_output=True, text=True)
-        if args.stage in ("rays", "through10", "all"):
+        if through10 or args.stage == "rays":
             report["rays"] = verify_rays(facets, witnesses, catalogue, executable)
-        if args.stage in ("ranks", "through10", "all"):
+        if through10 or args.stage == "ranks":
             vectors = witnesses.vectors()
             offsets = {ref: i for i, ref in enumerate(vectors)}
-            supplied, repaired = {}, set()
+            distribution, repaired = collections.Counter(), set()
             temp = audit / "rank_input.tmp"
             with temp.open("w") as output:
                 output.write(f"{len(graph_list)} {len(portable)}\n")
@@ -209,16 +220,12 @@ def main():
                     require(all(type(i) is int and i in offsets for i in [*ids, outside]) and outside not in ids,
                             "invalid or nonpreferred reference")
                     if f["id"] in repairs:
-                        i, size, sha = repairs[f["id"]]
+                        i, size, _ = repairs[f["id"]]
                         require(history[i]["id"] == f["id"] and history[i]["certificate"]["h"] == f["normal"]
-                                and c["source"] == "repairs-275" and 0 < size < 50 and
-                                digest([witnesses.graph(j)["id"] for j in ids[:size]]) == sha, "old basis mismatch")
+                                and 0 < size < 50, "historical repair binding")
                         repaired.add(f["id"])
-                    if f["number"] >= 61343 or f["id"] in repairs:
-                        slack = sum(a*b for a,b in zip(f["normal"], vectors[outside]))
-                        require(f["family"] == "type1112" and c["outside_slack"] == [slack,1]
-                                and c["deleted_column"] == 50, "submitted rank fields")
-                        supplied[f["id"]] = c["determinant_mod_prime"]
+                    require(outside >= 0 and ids == sorted(ids, key=lambda j:j < 0), "ray-first order")
+                    distribution[str(sum(j >= 0 for j in ids))] += 1
                     require(len(ids) == len(set(ids)) == 50 and c["required_rank"] == 50 and c["rank_prime"] == 1000003, "rank witness count/prime")
                     output.write(f["id"] + " " + " ".join(map(str, f["normal"])) + " "
                                  + " ".join(str(offsets[g]) for g in ids) + " "
@@ -236,23 +243,25 @@ def main():
                 require(next(stream) == header, "minor header")
                 for f, line in zip(facets, stream, strict=True):
                     key, col, residue = line.strip().split(",")
-                    require(key == f["id"], "minor order")
-                    if key in supplied:
-                        # Signed maximal minors are proportional to the primitive kernel vector.
-                        j, h, p = int(col), f["normal"], 1000003
-                        det_q = (-1)**j * int(residue) * h[50] * pow(h[j], -1, p) % p
-                        require(det_q != 0 and det_q == supplied[key], "submitted minor: " + key)
-            require(repaired == repairs.keys() and len(supplied) == 12218, "repair/submission coverage")
+                    require(key == f["id"] and int(col) == next(j for j,x in enumerate(f["normal"]) if x)
+                            and 0 < int(residue) < 1000003, "new basis minor")
+            require(repaired == repairs.keys() and distribution == catalogue["saturated_ray_counts"],
+                    "repair and ray coverage")
             pending.replace(residues)
             temp.unlink()
             report["ranks"] = {"passed": count, "rank": 50, "ambient_rank": 51, "prime": 1000003,
-                               "repaired_bases": len(repaired), "submitted_minors_matched": len(supplied),
+                               "historical_repairs_recertified": len(repaired), "saturated_ray_counts": dict(distribution),
+                               "ray_slots": sum(int(k)*v for k,v in distribution.items()), "ray_outside": count,
                                "method": "exact integer saturation and nonzero 50x50 modular minors",
                                "minors_sha256": file_hash(residues), "compiler": compiler,
                                "source_sha256": file_hash(ROOT / "scripts/rank_check.cpp"), "exit_code": run.returncode}
-        if args.stage in ("through10", "all"):
+        if through10:
             report["type1112_through10"] = verify_through10(facets, compiler, catalogue)
             report["facethood_scope"]["all_catalogued_facethood_replayed"] = True
+        if through11:
+            from verify_through11 import verify_through11
+            report["type1112_through11"] = verify_through11(facets, compiler, catalogue, report["type1112_through10"])
+            print("TYPE1112_RHS_LE_11_COMPLETE_1922", flush=True)
         report["status"] = "PASS"
     except Exception as error:
         report["status"], report["error"] = "FAIL", str(error)

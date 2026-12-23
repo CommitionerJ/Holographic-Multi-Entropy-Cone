@@ -6,7 +6,7 @@ old environments, repeated graphs, and the multi-gigabyte historical archive.
 Shared graphs plus gzip JSONL shards keep the release small and readable without
 Git LFS. Actual sizes are recorded in `audit/RELEASE_INVENTORY.json`.
 
-See the [v0.2.0 release notes](release-v0.2.0.md) and
+See the [v0.3.0 release notes](release-v0.3.0.md) and
 [licensing scope](../LICENSE_STATUS.md). Before each public GitHub release:
 
 1. Confirm the intended GitHub owner/repository name. Preserve the author-approved

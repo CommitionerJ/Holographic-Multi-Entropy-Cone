@@ -1,6 +1,6 @@
 {
   "format": "hmec-jsonl-gzip-v1",
-  "records": 73286,
+  "records": 73668,
   "shards": [
     {
       "path": "single_Q_702/facets-shards/0000.jsonl.gz",
@@ -609,6 +609,14 @@
       "bytes": 141167,
       "sha256": "c20caf2fbd0128f06547503a2fdc717bef93d5285a7a43fbdedc2cc723a99c74",
       "uncompressed_sha256": "d71dc60ad84387fd6a4759084faa9c65e694c5aa439966da91f18246ffd8cdf3"
+    },
+    {
+      "path": "type1112/facets-shards/0017.jsonl.gz",
+      "first_record": 73286,
+      "records": 382,
+      "bytes": 33380,
+      "sha256": "7f4058f149a2581df40f11eec72f9e98e16024fcd1f081bd302e4e887eb5fc2f",
+      "uncompressed_sha256": "ee20ff6fe59547e46a02d99d6ecc6147c08b7130793202e9955048abb89036f6"
     }
   ]
 }

@@ -1,22 +1,54 @@
 {
   "format": "hmec-jsonl-gzip-v1",
-  "records": 1902,
+  "records": 5235,
   "shards": [
     {
       "path": "graph-ray-links-shards/0000.jsonl.gz",
       "first_record": 0,
       "records": 1000,
-      "bytes": 22356,
-      "sha256": "13994b423333cf8bc683b1b4e8ddf88b197474ad4ff3c79460ae9818b48c7fcc",
-      "uncompressed_sha256": "63717fe1b0d3c74af70422208b9396020f88dc7e51054766937891a67e5426c2"
+      "bytes": 20287,
+      "sha256": "957982290c82bd4a72ac8ab787689b4ee9a5debb325854784847e15f592b5378",
+      "uncompressed_sha256": "41915ac2ddfe595abfae30f0602a410c6604409c5d3fd7a0a40e90d0095b6b2d"
     },
     {
       "path": "graph-ray-links-shards/0001.jsonl.gz",
       "first_record": 1000,
-      "records": 902,
-      "bytes": 20325,
-      "sha256": "f6c13b0f99e60252806db25849b27c0150cc81c94c6f922faa473b28a05eb75e",
-      "uncompressed_sha256": "d89d40a1e60f5680d8546e8888b1616f65d57673836faaa25595bbeba8138228"
+      "records": 1000,
+      "bytes": 20444,
+      "sha256": "32a052b089587693bce0ddc141cbbd1c3453be6cd21799f06f176e99a34e6718",
+      "uncompressed_sha256": "87d2ee40d0fb30562096f82ab614c08cbd52c3842bd612ca3f0c6eab1f5a3ef3"
+    },
+    {
+      "path": "graph-ray-links-shards/0002.jsonl.gz",
+      "first_record": 2000,
+      "records": 1000,
+      "bytes": 20734,
+      "sha256": "6874763c70e06fdef1ba96a50e174f501965190a476dec67c3f90f07d7da6803",
+      "uncompressed_sha256": "112381ef0842475063e9cef777b2a26af0d3c8c1f7a8f9a614d8455b5d4ef502"
+    },
+    {
+      "path": "graph-ray-links-shards/0003.jsonl.gz",
+      "first_record": 3000,
+      "records": 1000,
+      "bytes": 22214,
+      "sha256": "f84414c185e5e6fcf7416f48aef1742ed91902a027ed6783bf5031c286ffda36",
+      "uncompressed_sha256": "8aeee626820e7e6cc47318f03a197755b31433803e155d3cdc4dd67ab658539b"
+    },
+    {
+      "path": "graph-ray-links-shards/0004.jsonl.gz",
+      "first_record": 4000,
+      "records": 1000,
+      "bytes": 24358,
+      "sha256": "ac0807a784e7887f7a9cf9ed299e5aa991d73b4db26623fcfb30698a9e8f4301",
+      "uncompressed_sha256": "470c302a04c82219ab2b902df5f840fbfa5566e704cc1a8e8f705bfb8cf8a524"
+    },
+    {
+      "path": "graph-ray-links-shards/0005.jsonl.gz",
+      "first_record": 5000,
+      "records": 235,
+      "bytes": 6757,
+      "sha256": "f3cefdd0c74e46a68eee6dda5381a8192f93fc77b03205c5d9d96f4310cd1898",
+      "uncompressed_sha256": "9494abe154ea6dedc9b7bd7f1dd5f2a9c783697dea8d5f6b63cd619d5583945a"
     }
   ]
 }

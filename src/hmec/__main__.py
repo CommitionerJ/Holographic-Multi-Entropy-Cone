@@ -25,7 +25,9 @@ def main():
     listing = sub.add_parser("list")
     listing.add_argument("--family", choices=("single_Q_702", "type32", "type221", "type1112", "others"))
     listing.add_argument("--limit", type=int, default=20)
-    listing.add_argument("--rhs-max", type=int, help="maximum number of distinct negative coordinates")
+    rhs = listing.add_mutually_exclusive_group()
+    rhs.add_argument("--rhs-max", type=int, help="maximum number of distinct negative coordinates")
+    rhs.add_argument("--rhs-exact", type=int, help="exact number of distinct negative coordinates")
     args = parser.parse_args()
     if args.command == "stats":
         from pathlib import Path
@@ -51,7 +53,10 @@ def main():
         for facet in iter_records(args.root, "facets"):
             if args.family and facet["family"] != args.family:
                 continue
-            if args.rhs_max is not None and sum(x < 0 for x in facet["normal"]) > args.rhs_max:
+            terms = sum(x < 0 for x in facet["normal"])
+            if args.rhs_max is not None and terms > args.rhs_max:
+                continue
+            if args.rhs_exact is not None and terms != args.rhs_exact:
                 continue
             print(facet["id"] + "  " + facet["latex"] + "  [" + facet.get("evidence_status", "UNSPECIFIED") + "]")
             count += 1

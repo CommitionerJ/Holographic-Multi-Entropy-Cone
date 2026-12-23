@@ -1,11 +1,36 @@
-# Type1112: the bound of ten distinct RHS terms
+# Type1112: completeness through eleven distinct RHS terms
 
 In the five-label nonnegative weighted graph model, fix the two strictly
 positive terms to be $S^5$ and $S^4(C:D:E:AB)$ by relabeling. Impose all ten
 Bell equations. Count the **distinct negative coordinates** after combining
 and cancelling terms, not the sum of their coefficients or the number of
 scalar maps. Up to positive scaling and terminal permutations, there are
-**exactly 371 facet orbits** with at most ten such coordinates.
+**exactly 1,922 facet orbits** with at most eleven such coordinates,
+representing 222,930 labeled facets.
+
+| Distinct RHS terms | In v0.2.0 | Added in v0.3.0 | Total |
+| --- | ---: | ---: | ---: |
+| At most 10 | 371 | 0 | 371 |
+| Exactly 11 | 1,169 | 382 | 1,551 |
+| **At most 11** | **1,540** | **382** | **1,922** |
+
+## Eleven-term extension
+
+The [proof and replay format](../data/n=5/type1112/through-11/PROOF.md)
+use Eli Root's support argument and an independently reconstructed graph
+bank, integer sweep and decomposition ledger. The [driver](../scripts/verify_through11.py)
+recomputes 18,727 test rows and the [enumerator](../scripts/through11/dd11.cpp)
+visits 201,024 sections. The 645,446 strict directions include 99,223
+verified in the earlier sweep and 39,312 additional short directions
+whose global validity must also be checked.
+
+Of 506,911 directions at exactly eleven terms, 502,234 are excluded by
+direct splits, 3,052 by three-input splits and 74 by two-sided rotations.
+All 1,551 remaining directions match certified facets. These are **181,050**
+labeled facets. No result above eleven terms follows from this theorem.
+List them with `python3 scripts/hmec.py list --family type1112 --rhs-exact 11 --limit 1551`.
+
+## The ten-term base case
 
 | Distinct RHS terms | Previously listed | Added | Total |
 | --- | ---: | ---: | ---: |
@@ -16,11 +41,11 @@ scalar maps. Up to positive scaling and terminal permutations, there are
 | 10 | 117 | 193 | 310 |
 | **All** | **159** | **212** | **371** |
 
-These are 41,880 labeled facets. The 212 are included in the 11,943 new
+These are 41,880 labeled facets. The 212 are included in the 11,943 v0.2.0
 orbits. Repairs to graph bases do not create new inequalities. No upper
 bound on the number of longer facets follows from this result.
 
-## How the upper and lower bounds meet
+### How the ten-term bounds meet
 
 The [submitted proof](../data/n=5/type1112/through-10/PROOF.md) and its
 [sweep argument](../data/n=5/type1112/through-10/evidence/SWEEPS.md) give
@@ -68,10 +93,11 @@ provenance. It is **not** the input set of directions to enumerate.
 
 ## Reproduction and scope
 
-Run `python3 scripts/verify_database.py --stage through10` in the repository
-root, or run the default full replay. Use Python 3.11+, NumPy and a C++17
+Run `python3 scripts/verify_database.py --stage through11` in the repository
+root, or run the default full replay. The `through10` stage stops after
+the base case. Use Python 3.11+, NumPy and a C++17
 compiler with 128-bit integer support. The [full receipt](../audit/VERIFY_ALL.json)
-contains `type1112_through10` with input and checker hashes, stage counts
+contains `type1112_through10` and `type1112_through11` with input and checker hashes, stage counts
 and the digest of the enumerated normals. [Import evidence](../audit/TYPE1112_IMPORT.json)
 binds the original external submission and the repaired prefixes. No original
 ZIP, external research directory or solver is required to replay.

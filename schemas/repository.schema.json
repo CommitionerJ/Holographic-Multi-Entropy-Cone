@@ -24,7 +24,8 @@
         "id": {"$ref": "#/$defs/rayId"},
         "vector": {"$ref": "#/$defs/vector", "items": {"type": "integer", "minimum": 0}},
         "orbit_size": {"type": "integer", "minimum": 1, "maximum": 120},
-        "source": {"enum": ["both", "F385_only", "F702_only", "facet_pool", "star_pool"]},
+        "source": {"enum": ["both", "F385_only", "F702_only", "facet_pool", "star_pool",
+                            "corner_search_2026_12", "graph_cut_audit", "HMEC5_cut_search"]},
         "model": {"enum": ["bell", "simple_tree", "non_simple_tree", "bulk_cycle", "forest", "general"]},
         "graph_record": {"type": "integer", "minimum": 0},
         "hmeis": {"type": "array", "minItems": 50, "maxItems": 50, "uniqueItems": true,
@@ -49,7 +50,7 @@
       "type": "object",
       "required": ["kind", "normal"],
       "properties": {
-        "kind": {"enum": ["facet", "HMEC4_lift", "coarsening", "nonnegative", "isolating_upper", "cut_union", "small_2x2"]},
+        "kind": {"enum": ["facet", "HMEC4_lift", "coarsening", "nonnegative", "isolating_upper", "cut_union", "small_2x2", "HMEC5"]},
         "normal": {"$ref": "#/$defs/vector"},
         "certificate": {"$ref": "#/$defs/mapBody"},
         "facet_id": {"type": "string", "pattern": "^HMEC5-"},

@@ -1,20 +1,21 @@
 {
   "family": "type1112",
-  "source_accepted_orbits": 16087,
-  "portable_rank50_certificates": 16087,
+  "source_accepted_orbits": 16469,
+  "portable_rank50_certificates": 16469,
   "historical_theorems_not_replayed": 0,
   "completeness_claimed": false,
   "first_global_record": 50364,
   "complete_subclass": {
-    "max_distinct_rhs_terms": 10,
-    "orbits": 371,
+    "max_distinct_rhs_terms": 11,
+    "orbits": 1922,
     "by_rhs": {
       "7": 1,
       "8": 8,
       "9": 52,
-      "10": 310
+      "10": 310,
+      "11": 1551
     },
-    "proof": "type1112/through-10/PROOF.md"
+    "proof": "type1112/through-11/PROOF.md"
   },
   "global_ranges_inclusive": [
     [
@@ -23,7 +24,7 @@
     ],
     [
       61343,
-      73285
+      73667
     ]
   ]
 }

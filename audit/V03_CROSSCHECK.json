@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "baseline_commit": "aab40ed0b9dfcffedce48fa91ac03b2b1f252b57",
+  "unchanged_prefix_rows": {
+    "facets": 73286,
+    "maps": 73286,
+    "rays": 13709,
+    "ray-graphs": 13709,
+    "ray-hmeis": 227
+  },
+  "archive_sha256": {
+    "HMEC5-new-rays-combined.zip": "aa4db55dd6e550796b35d0eb8287e2bd6c3e902b2e1a9565c02fcb06b5fce7bb",
+    "HMEC5-type1112-eleven.zip": "8222ef6dbe484d643db98dfcdb303c68b7f3cf891f65e938b6b7fa70db2e1e5f"
+  },
+  "compared_facets": 73668,
+  "ray_rank_sha256": {
+    "baseline": "e77226ea71dce89554b5619d26d53e21d0f876ac105d3e6bfe2bb295db8d28eb",
+    "additions": "8a8655cab437cd4142fe18461b498945f40d0d9a82bc98ad86629139f5289551"
+  },
+  "meaning": "Per-facet tight ray count equals the independently scanned rank over all 27892 ray orbits and terminal permutations. SHA-256 of decimal ranks with LF after each row, split at 73286. Regression references, not a proof of completeness of the ray catalogue.",
+  "current_rank_index_sha256": "f18a6cb0bed3c04b6fdf5e0def6c25175cd0850a2afe2e3e2b42bc17b8d97966"
+}

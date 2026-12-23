@@ -16,23 +16,24 @@
 5. **Extremality:** [ray replay](extreme-rays.md) checks all orbit and graph
    bindings, validity maps, exact saturations, 50-row dual minors, and witness
    substitutions. Full replay uses the substituted vectors in the facet checker.
-6. **Bounded completeness:** re-enumerate type1112 through ten RHS terms
+6. **Bounded completeness:** re-enumerate type1112 through eleven RHS terms
    using [the independent procedure](type1112-proof.md). The older full
    single-Q, type32 and type221 campaigns are not rerun.
 
 Run all six layers with `python3 scripts/verify_database.py`. The explicit
-`--stage through10` also includes all underlying certificate layers.
+`--stage through11` includes all underlying certificate layers and the
+ten-term base case. Use `--stage through10` to stop before the extension.
 Use `--stage maps`,
 `--stage graphs`, `--stage ranks`, or `--stage rays` for separate checks. A stage-specific PASS
 must not be advertised as a PASS of all layers. Output includes input hashes,
 code hashes, interpreter/compiler details, measured elapsed time, and failures.
 
-The full replay covers 73,286 maps and as many rank-50 certificates. For
-the 275 repairs, it checks the original ordered basis prefix and the archival
-normal. It verifies the 12,218 supplied residues via the proportionality of
-signed maximal minors to the primitive kernel vector, and checks the original
-outside slacks. Their earlier structural theorem proofs are not required.
-The full replay also verifies 13,709 extreme-ray orbits. A PASS does not
+The full replay covers 73,668 maps and as many rank-50 certificates.
+All bases have been reselected. The v0.2.0 prefix and submitted-minor
+comparisons refer to the former bases; use that tag for historical replay.
+Current checks bind the 275 archival normals and IDs, recompute all new
+minors and positive outside slacks, and verify the entire ray-use histogram.
+The full replay also verifies 27,892 extreme-ray orbits. A PASS does not
 imply either unrestricted catalogue is complete.
 
 Integer costs are bounded before NumPy operations to avoid overflow. Native

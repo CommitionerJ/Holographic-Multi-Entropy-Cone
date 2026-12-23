@@ -4,64 +4,53 @@
 
 Maintainer: Xin-Xiang Ju
 
-## Original 702-Facet Contribution and Public Record
-
-**Xin-Xiang Ju is credited with the discovery, multicontraction validity
-proofs, exact graph-based facet certification, and completeness proof of the
-702 single-Q Bell-balanced HMEC5 facet orbits.** Their derivation and the
-class-completeness argument will be presented in the forthcoming paper.
-This attribution is distinct from credit for later collaborators' contributions.
-It does not assert completeness of all HMEC5 facets.
-
-The earliest public repository event verified here is **19 December 2026,
-09:29:57 UTC (17:29:57 China Standard Time)**. GitHub's public event feed
-also explicitly records the original baseline commit as public at
-09:36:17 UTC that day. See [attribution, timestamp evidence, and limitations](docs/702-attribution-and-public-record.md).
-Git author dates and local research dates are not treated as publication dates.
-The finite certificates for all 702 facets are replayable; the compact archive
-does not independently rerun the original full completeness enumeration.
-
 ## Overview
 
-Five boundary labels including the purifier. **73,286 certified facet orbits**
-and **13,709 certified extreme-ray orbits**, with exact graph and
-multicontraction certificates. See the [v0.2.0 changes](docs/release-v0.2.0.md)
-and [rank format migration](docs/data-format.md#graphs-and-ranks).
+For five boundary labels including the purifier, this database contains
+**73,668 certified facet orbits** and **27,892 certified extreme-ray orbits**.
+The [bounded classification](data/n=5/type1112/through-11/PROOF.md) proves
+that exactly **1,922 Bell-balanced type1112 facet orbits** have at most
+eleven distinct RHS terms. See the [v0.3.0 changes](docs/release-v0.3.0.md)
+and [rank reference format](docs/data-format.md#graphs-and-ranks).
 
 ## Extreme Rays
 
-The [ray catalogue](data/n=5/rays.json) contains **13,709 certified orbits**
-(1,568,473 labeled rays). Each has one [graph](data/n=5/ray-graphs.json) and
+The [ray catalogue](data/n=5/rays.json) contains **27,892 certified orbits**
+(3,215,223 labeled rays). Each has one [graph](data/n=5/ray-graphs.json) and
 50 linearly independent, globally valid HMEIs that vanish on the ray.
 The graph and dual proofs are checked in all 51 coordinates. This is a lower
 bound, **not** an enumeration of all extreme rays.
 
-The [graph-to-ray index](data/n=5/graph-ray-links.json) resolves 1,902 shared
-facet witnesses to ray representatives with a permutation and positive scale.
+The [graph-to-ray index](data/n=5/graph-ray-links.json) resolves 5,235 shared
+instances to 786 ray representatives with a permutation and positive scale.
+**72,521 facets use rays for all 50 tight witnesses.** The other 1,147
+use 47 to 49 rays and complete their bases with ordinary graphs.
+Every outside witness is a certified ray.
 See [Extreme Rays](docs/extreme-rays.md) for provenance, graph types, compressed
 proofs, and the precise scope of this reuse.
 
 ## Facet Statistics
 
 Counts refer to primitive representatives modulo positive scale and S5.
-All 73,286 records have a verified validity map, 50 independent tight graphs
-and an outside graph. There are 8,570,999 labeled facets in the catalogue.
+All 73,668 records have a verified validity map, 50 independent tight graphs
+and an outside graph. There are 8,615,219 labeled facets in the catalogue.
 
 | Class | Facet orbits | Scope of completeness |
 | --- | ---: | --- |
 | [702 / Single-Q](data/n=5/single_Q_702) | 702 | Complete within this Bell-balanced class |
 | [32](data/n=5/type32) | 23 | Complete within this Bell-balanced class |
 | [221](data/n=5/type221) | 49,639 | Complete within this Bell-balanced class |
-| [1112](data/n=5/type1112) | 16,087 | Complete only through ten distinct RHS terms |
+| [1112](data/n=5/type1112) | 16,469 | Complete through eleven distinct RHS terms |
 | [Others](data/n=5/others) | 6,835 | Not established |
-| **Total** | **73,286** | **Not a complete enumeration of HMEC5** |
+| **Total** | **73,668** | **Not a complete enumeration of HMEC5** |
 
-The [type1112 update](docs/type1112-proof.md) adds 11,943 orbits and completes
-the 275 previously partial graph bases without counting them twice. Its
-[computer-assisted proof](data/n=5/type1112/through-10/PROOF.md) finds exactly
-**371 orbits** with at most ten distinct RHS terms: 159 original and 212 new.
-The shared graph pool has 4,866 exact models. Ray references cover 85.18% of
-all tight witness slots, with explicit graph fallbacks for the rest.
+The [type1112 proof](docs/type1112-proof.md) combines the previous 371 orbits
+through ten terms with **1,551 at exactly eleven**. Of those, 1,169 were
+already catalogued and **382 are new**. The count refers to distinct negative
+coordinates after cancellation, not the sum of coefficients.
+
+Ray references fill **3,682,189 of 3,683,400** tight slots (99.9671%).
+The remaining 1,211 slots reuse 226 explicit graph models.
 
 **We prove completeness of the facet classifications in the first three specified
 families.** The classification, the construction of the facets, and the proofs of
@@ -109,7 +98,8 @@ From the repository directory, Python 3.11 or later is sufficient to read data:
 
 ```bash
 python3 scripts/hmec.py list --family type32 --limit 23
-python3 scripts/hmec.py list --family type1112 --rhs-max 10 --limit 371
+python3 scripts/hmec.py list --family type1112 --rhs-max 11 --limit 1922
+python3 scripts/hmec.py list --family type1112 --rhs-exact 11 --limit 1551
 python3 scripts/hmec.py list --family others --limit 10
 python3 scripts/hmec.py show 0119aa6f45742cc1a182 --certificates
 python3 scripts/hmec.py rays --model non_simple_tree --limit 5
@@ -120,7 +110,8 @@ python3 scripts/hmec.py stats
 
 The `show --certificates` output includes the inequality, its contraction map,
 rank witness references, and explicit graphs, preferring certified ray models.
-Use `--original-graphs` to request the exact original topologies. All LaTeX lists
+Use `--original-graphs` for the stored models of the current bases. The
+v0.2.0 tag retains the previous bases and graph indices. All LaTeX lists
 are also directly available in [data/n=5/expressions](data/n=5/expressions).
 The five family directories are parallel. Each contains normal, map, graph-reference,
 and rank indices plus an English README. Exact graph models are stored once in
@@ -139,8 +130,9 @@ integer min-sum elimination, with exhaustive reference checks on small graphs.
 The batch rank verifier needs a C++17 compiler (`clang++` or `g++`) and uses exact
 integer saturation and nonzero modular minors. There is no floating-point rank,
 MILP tolerance, or randomized acceptance criterion. See [Verification](docs/verification.md).
-Full replay checks 73,286 facet certificates, 13,709 extreme-ray certificates
-and regenerates the bounded type1112 classification. It does not re-enumerate
+Full replay checks 73,668 facet certificates, 27,892 extreme-ray certificates
+and regenerates the bounded type1112 classification through eleven terms.
+It does not re-enumerate
 the three older complete families.
 
 Fresh results are in [audit](audit). Historical completeness receipts are in
@@ -153,6 +145,23 @@ are deliberately not duplicated in this compact facet release.
 Email: [juxinxiang21@mails.ucas.ac.cn](mailto:juxinxiang21@mails.ucas.ac.cn)
 
 - Chen-Ning Yang Institute for Advanced Study, Tsinghua University, Beijing, China
+
+## Original 702-Facet Contribution and Public Record
+
+**Xin-Xiang Ju is credited with the discovery, multicontraction validity
+proofs, exact graph-based facet certification, and completeness proof of the
+702 single-Q Bell-balanced HMEC5 facet orbits.** Their derivation and the
+class-completeness argument will be presented in the forthcoming paper.
+This attribution is distinct from credit for later collaborators' contributions.
+It does not assert completeness of all HMEC5 facets.
+
+The earliest public repository event verified here is **19 December 2026,
+09:29:57 UTC (17:29:57 China Standard Time)**. GitHub's public event feed
+also explicitly records the original baseline commit as public at
+09:36:17 UTC that day. See [attribution, timestamp evidence, and limitations](docs/702-attribution-and-public-record.md).
+Git author dates and local research dates are not treated as publication dates.
+The finite certificates for all 702 facets are replayable; the compact archive
+does not independently rerun the original full completeness enumeration.
 
 ## Citation and Release Status
 

@@ -21,11 +21,15 @@ def main():
     require(verification["maps"]["passed"] == catalogue["total_source_accepted_orbits"], "map count")
     require(verification["ranks"]["passed"] == sum(catalogue["portable_rank50_certificates"].values()), "portable rank count")
     require(verification["facethood_scope"]["all_catalogued_facethood_replayed"] and
-            verification["ranks"]["repaired_bases"] == 275 and
-            verification["ranks"]["submitted_minors_matched"] == 12218, "submission replay incomplete")
+            verification["ranks"]["historical_repairs_recertified"] == 275 and
+            verification["ranks"]["ray_slots"] == 3682189 and verification["ranks"]["ray_outside"] == 73668,
+            "rank replay incomplete")
     short = verification["type1112_through10"]
     require(short["enumeration"]["surviving_facets"] == 371, "short-support proof incomplete")
-    for name, sha in {**verification["family_sha256"], **short["sha256"]}.items():
+    eleven = verification["type1112_through11"]
+    require(eleven["exact_facets_through11"] == 1922 and eleven["pending_11"] == 0 and
+            eleven["nonfacets_11"] == 505360 and eleven["facets_11"] == 1551, "eleven-term proof incomplete")
+    for name, sha in {**verification["family_sha256"], **short["sha256"], **eleven["sha256"]}.items():
         require(file_hash(ROOT / name) == sha, "verified dependency changed: " + name)
     require(file_hash(ROOT / "audit/TYPE1112_IMPORT.json") == verification["type1112_import_sha256"],
             "migration receipt changed")
@@ -51,8 +55,12 @@ def main():
     for path, sha in rays["code_sha256"].items():
         require(file_hash(ROOT / path) == sha, "ray replay dependency changed: " + path)
     provenance = read_json(ROOT / "audit/RAY_IMPORT.json")
-    require({**provenance["certified"], "facet_graph_links": submission["ray_instance_count"]} ==
-            catalogue["extreme_rays"], "ray import scope changed")
+    delta = read_json(ROOT / "audit/V03_IMPORT.json")
+    require(file_hash(ROOT / "audit/V03_IMPORT.json") == verification["v03_import_sha256"] and
+            file_hash(ROOT / "scripts/integrate_v03.py") == delta["importer_sha256"] and
+            provenance["certified"]["orbits"] + delta["added_rays"] == rays["passed"] and
+            delta["ray_instances"] == rays["facet_graph_links"] and
+            delta["saturated_ray_counts"] == verification["ranks"]["saturated_ray_counts"], "v0.3 import")
     require(provenance["importer_sha256"] == file_hash(ROOT / "scripts/import_rays.py") and
             provenance["selector_sha256"] == file_hash(ROOT / "scripts/select_bases.cpp"), "ray importer changed")
     started = time.monotonic()
@@ -84,7 +92,7 @@ def main():
     by_section = collections.Counter()
     for item in inventory:
         by_section[item["path"].split("/")[0]] += item["bytes"]
-    result = {"status": "VERIFIED_RELEASE_INVENTORY", "version": "0.2.0",
+    result = {"status": "VERIFIED_RELEASE_INVENTORY", "version": "0.3.0",
               "generated_utc": datetime.now(timezone.utc).isoformat(),
               "author": "Xin-Xiang Ju", "contributors": ["Xin-Xiang Ju", "Eli Root"],
               "facet_orbits": dict(family_counts),
@@ -92,6 +100,8 @@ def main():
               "unique_graphs": verification["graphs"]["passed"],
               "certificate_replay": "PASS", "completeness_reenumerated_in_this_export": False,
               "type1112_through_10_reenumerated": True,
+              "type1112_through_11_reenumerated": True,
+              "saturated_ray_counts": delta["saturated_ray_counts"],
               "type1112_complete_subclass": catalogue["type1112_complete_subclass"],
               "facethood_scope": verification["facethood_scope"],
               "extreme_ray_catalogue_included": True, "extreme_rays": catalogue["extreme_rays"],

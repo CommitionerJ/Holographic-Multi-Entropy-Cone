@@ -7,4 +7,5 @@
 - [Others](../others/expressions.tex)
 
 Each expression includes its stable ID and evidence status. All current records
-have full graph bases. See also the [371 short type1112 facets](../type1112/through-10/list-371.csv).
+have full graph bases. See also the [bounded type1112 classification](../type1112/README.md)
+and [its eleven-term proof](../type1112/through-11/PROOF.md).

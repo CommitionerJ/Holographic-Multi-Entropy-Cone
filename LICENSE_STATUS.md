@@ -21,3 +21,12 @@ These materials are included in v0.2.0 under their existing terms.
 Their inclusion does not extend the original MIT License to third-party
 material. See the
 [migration receipt](audit/TYPE1112_IMPORT.json).
+
+## Additional contributions in v0.3.0
+
+Eli Root supplied the additional eleven-term facets and maps, the support
+argument, the new extreme-ray certificates and the ray selection table.
+Third-party contributions retain their existing terms. The bounded proof
+uses an independent reconstruction of the eleven-term enumeration and
+its computational evidence. See [the new import receipt](audit/V03_IMPORT.json)
+and [proof](data/n=5/type1112/through-11/PROOF.md).

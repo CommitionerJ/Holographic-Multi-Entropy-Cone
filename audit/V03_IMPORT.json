@@ -1,0 +1,23 @@
+{
+  "baseline": "v0.2.0",
+  "added_facets": 382,
+  "added_rays": 14183,
+  "table_sha256": "836a4838bab6119eb74e8a3013f0935f25f7db8f3efea651242672867dc484de",
+  "first_new_facet": 73286,
+  "first_new_ray": 13709,
+  "distinct_fallback_graphs": 226,
+  "saturated_ray_counts": {
+    "47": 7,
+    "48": 50,
+    "49": 1090,
+    "50": 72521
+  },
+  "ray_instances": 5235,
+  "importer_sha256": "4fd5708623f05d8bcf35877ad8c4c618b8b4574e82b9e165b0d38fff5e7abfc5",
+  "inputs": {
+    "facets.jsonl": "2d8b9f6efee94b10726df44b715ecff48bf6e196dcf0aa2abfd460448ea0c6e2",
+    "graphs.jsonl": "86ab87c56803f6b18b0d62c56594c909e16eeb006eb0c15e77980f058263a506",
+    "maps.jsonl": "0402d25fcdb90237665043643df4f985c0bca1b76bcf7e7487fec9e855d43ff3",
+    "ranks.jsonl": "1d11a0128cf73283520321d9a7012d450bb7bc1375288c8a17ef6800d6cb94d6"
+  }
+}

@@ -1,6 +1,6 @@
 # Certified HMEC5 Extreme Rays
 
-There are **13,709 distinct S5 orbits** (1,568,473 labeled rays) in this
+There are **27,892 distinct S5 orbits** (3,215,223 labeled rays) in this
 snapshot. This is a certified lower bound for the five-label graph cone,
 not a completeness or graph-minimality claim. All coordinates use the same
 [51 partitions](../data/n=5/coordinates.json) as the facet records.
@@ -30,7 +30,10 @@ all fifty independent witnesses and the outside witness.
 | F385 only | 788 | 89,057 |
 | F702 only | 7,415 | 869,760 |
 | Additional facet-pool directions certified here | 33 | 3,390 |
-| Total | 13,709 | 1,568,473 |
+| New: `corner_search_2026_12` | 12,926 | 1,498,760 |
+| New: `graph_cut_audit` | 842 | 98,850 |
+| New: `HMEC5_cut_search` | 415 | 49,140 |
+| Total | 27,892 | 3,215,223 |
 
 The previous 6,261 and 12,888 orbit registries have a union of 13,676.
 Their incompatible normal indices were **not** concatenated. The importer
@@ -51,8 +54,8 @@ these tags overlap the rows above and are **not** extra rays.
 | --- | ---: |
 | `bell`, direct terminal edge | 1 |
 | `simple_tree`, other simple trees | 317 |
-| `non_simple_tree`, tree with repeated terminal colors | 12,335 |
-| `bulk_cycle`, cycle among internal vertices | 1,056 |
+| `non_simple_tree`, tree with repeated terminal colors | 22,780 |
+| `bulk_cycle`, cycle among internal vertices | 4,794 |
 
 The model describes **one witness**, not a necessary topology. For tree
 classification split repeated copies of a terminal into leaves of the same
@@ -67,7 +70,7 @@ Following the representative and aligned-graph layout of the
 [HEC database](https://github.com/SergioHC95/Holographic-Entropy-Cone),
 the four gzip JSONL collections use zero-based indices, up to 1,000 rows
 per shard and a 16 MiB cap. Their indices include compressed and uncompressed
-hashes. The combined size of the four indices and their shards is 1,062,054
+hashes. The combined size of the four indices and their shards is 2,988,142
 bytes, excluding pre-existing facet maps, code and audit receipts.
 
 - [rays.json](../data/n=5/rays.json): one primitive `vector`, orbit size,
@@ -82,12 +85,14 @@ bytes, excluding pre-existing facet maps, code and audit receipts.
   a common positive scale makes the realized vector exactly primitive.
   The verifier compares integer cut numerators to the vector times that
   denominator; it does not round normalized edge weights.
-- [ray-hmeis.json](../data/n=5/ray-hmeis.json): 227 shared seeds. Of these,
-  208 reference a normal and proof in the existing facet/map collections,
-  and 19 include their own full-product maps. No historical theorem about
+- [ray-hmeis.json](../data/n=5/ray-hmeis.json): 1,957 shared seeds. Of these,
+  1,613 reference a normal and proof in the existing facet/map collections,
+  and 344 include their own full-product maps. Of the latter, 325 are new
+  HMEC5 support inequalities used by 1,257 rays. They are **not** added
+  to the facet count on this basis. No historical theorem about
   facethood is needed to verify a seed's **validity**. For a support code
-  `t` use `seed, k = divmod(t, 120)`. The 685,450 reference slots use just
-  1,292 distinct images. Only selected seeds are stored.
+  `t` use `seed, k = divmod(t, 120)`. The 1,394,600 reference slots use
+  6,811 distinct codes. Only selected seeds are stored.
 - [graph-ray-links.json](../data/n=5/graph-ray-links.json): keyed by original
   `G-` graph ID, with `ray_record`, `ray_id`, `permutation` and `scale`.
   A linked facet witness is exactly `scale` times the relabeled primitive ray
@@ -103,21 +108,24 @@ these transformations. No sign reversal is allowed.
 
 ## Facet graph reuse
 
-All 73,286 facets have at least one ray witness. Of 4,866 archived graph
-models, 1,902 match 147 certified ray orbits. The remaining 2,964 are kept
-as graph fallbacks: no match is not a proof of non-extremality. There are
-3,121,288 tight references to rays (85.18%) and 73,274 more for outside
-witnesses. This migration matched 18 more models without adding any
-uncertified directions to the ray catalogue.
+All 73,668 facets have at least 47 independent ray witnesses. There are
+5,235 shared instances drawn from 786 orbits, plus 226 ordinary graphs.
+The latter fill only 1,211 tight slots; absence of a match is not a
+non-extremality proof. All 73,668 outside witnesses reference rays.
+For the 73,286 earlier facets the import starts with the supplied ray
+table, retaining its independent partial bases too. For the 382 additions
+it tries shared instances first and scans further relabelings as needed.
+Only rank-increasing graphs complete a partial basis. Every selected
+basis and outside witness is checked again from the current indices.
 
 | Family | Linked saturated slots | All saturated slots | All 50 from rays |
 | --- | ---: | ---: | ---: |
-| Single-Q | 34,895 | 35,100 | 516 |
-| 32 | 1,120 | 1,150 | 9 |
-| 221 | 2,190,421 | 2,481,950 | 475 |
-| 1112 | 601,000 | 804,350 | 129 |
-| Others | 293,852 | 341,750 | 14 |
-| Total | 3,121,288 | 3,664,300 | 1,143 |
+| Single-Q | 35,100 | 35,100 | 702 |
+| 32 | 1,149 | 1,150 | 22 |
+| 221 | 2,481,227 | 2,481,950 | 48,948 |
+| 1112 | 823,204 | 823,450 | 16,248 |
+| Others | 341,509 | 341,750 | 6,601 |
+| Total | 3,682,189 | 3,683,400 | 72,521 |
 
 The [v2 rank format](data-format.md#graphs-and-ranks) stores signed integer
 indices directly in every family. A nonnegative index addresses the shared
@@ -126,7 +134,7 @@ instance table, not a bare orbit. Its permutation and scale matter.
 original `witness_id` on substitutions and computes the resulting model's
 own `id`. Join with the expanded rank certificate by
 `g.get("witness_id", g["id"])`. Unmatched witnesses stay unchanged.
-Use `show --original-graphs` for original topologies. The previous
+Use `show --original-graphs` for the stored topologies of this release. The previous
 `--prefer-rays` option remains an alias.
 
 ## Why the proof works
@@ -159,4 +167,6 @@ preparation of the catalogue on the previous facet snapshot. The
 instance table and encoded all rank records. Neither `import_rays.py`
 nor `integrate_type1112.py` is a replay command. Do not run the historical
 importers on the migrated database: the rank tables depend on the exact
-ordering of the new instance index.
+ordering of the new instance index. The [v0.3.0 migration](../scripts/integrate_v03.py)
+builds a separate delta from a v0.2.0 tree and the two extracted submissions.
+It is not needed for verification. See the [import receipt](../audit/V03_IMPORT.json).

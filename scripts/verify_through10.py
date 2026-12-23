@@ -59,9 +59,9 @@ def verify_through10(facets, compiler, catalogue):
     require(structure["triple_splits"] == 571 and structure["tables"] == 57 and
             result["supports"] == 1947792 and result["sections"] == 22680 and
             result["strict_orbits"] == 99223 and result["nontrivial_splits"] == 98852 and
-            result["surviving_facets"] == scope["orbits"] == 371 and
-            result["survivors_by_rhs"] == scope["by_rhs"] == {"7":1,"8":8,"9":52,"10":310} and
-            scope["max_distinct_rhs_terms"] == 10, "type1112 coverage")
+            result["surviving_facets"] == 371 and
+            result["survivors_by_rhs"] == {k:v for k,v in scope["by_rhs"].items() if int(k)<=10}
+            == {"7":1,"8":8,"9":52,"10":310}, "type1112 coverage")
     files = inputs + [Path(__file__), *SOURCE.glob("*.py"), SOURCE / "cones.cpp"]
     return {"structure":structure, "enumeration":result, "original":159, "additional":212,
             "unrestricted_type1112_complete":False,

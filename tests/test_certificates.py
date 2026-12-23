@@ -1,4 +1,5 @@
 import copy
+import hashlib
 import itertools
 import json
 from pathlib import Path
@@ -86,14 +87,16 @@ class DatabaseTests(unittest.TestCase):
         f = get_record(ROOT, "facets", 50367)
         r = get_record(ROOT, "rank-certificates", 50367)
         self.assertEqual(f["id"], "HMEC5-type1112-001f9d9b367af626cf4fb5bd")
-        self.assertEqual(r["source"], "repairs-275")
+        self.assertEqual(r["id"], f["id"])
+        self.assertIn(f["id"], json.loads((ROOT / "audit/TYPE1112_IMPORT.json").read_text())["repairs"])
         self.assertEqual(len(r["saturated_refs"]), 50)
         self.assertNotIn("rank_lower_bound", r)
         self.assertEqual(get_record(ROOT, "type1112/historical-certificates", 0)["id"], f["id"])
 
     def test_old_offsets_and_new_shards(self):
         for i, family in [(50364, "type1112"), (54507, "type1112"), (54508, "others"),
-                          (61342, "others"), (61343, "type1112"), (73285, "type1112")]:
+                          (61342, "others"), (61343, "type1112"), (73285, "type1112"),
+                          (73286, "type1112"), (73667, "type1112")]:
             f = get_record(ROOT, "facets", i)
             self.assertEqual(f["number"], i)
             self.assertEqual(f["family"], family)
@@ -129,6 +132,52 @@ class DatabaseTests(unittest.TestCase):
                          [1,8,52,310])
         self.assertEqual(len(rows),371)
         self.assertEqual(sum(f["number"]>=61343 for f in rows),212)
+
+    def test_eleven_term_extension(self):
+        rows = [f for f in iter_records(ROOT, "type1112/facets") if sum(x<0 for x in f["normal"]) == 11]
+        self.assertEqual(len(rows), 1551)
+        self.assertEqual(sum(f["S5_orbit_size"] for f in rows), 181050)
+        self.assertEqual([f["number"] for f in rows if f["number"] >= 73286], list(range(73286, 73668)))
+        for i, expected in [(73286, 50), (73377, 49)]:
+            f = get_record(ROOT, "facets", i)
+            r = get_record(ROOT, "rank-certificates", i)
+            self.assertEqual(sum(t >= 0 for t in r["saturated_refs"]), expected)
+            self.assertGreaterEqual(r["outside_ref"], 0)
+            verify_map(f["normal"], get_record(ROOT, "maps", i))
+            v = [self.index.graph(t)["vector_numerators"] for t in r["saturated_refs"]]
+            self.assertEqual(modular_rank(v, 1000033), 50)
+            self.assertTrue(all(sum(a*b for a,b in zip(f["normal"], x)) == 0 for x in v))
+
+    def test_cli_eleven(self):
+        result = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/hmec.py"), "list",
+                                 "--family", "type1112", "--rhs-exact", "11", "--limit", "2000"],
+                                check=True, capture_output=True, text=True)
+        ids = [line.split()[0] for line in result.stdout.splitlines()]
+        self.assertEqual(ids, [f["id"] for f in iter_records(ROOT, "type1112/facets")
+                               if sum(x<0 for x in f["normal"]) == 11])
+
+    def test_ray_use_per_facet(self):
+        # Independent saturation-span scan, in original and appended facet order.
+        reference = json.loads((ROOT / "audit/V03_CROSSCHECK.json").read_text())
+        counts = [sum(t >= 0 for t in r["saturated_refs"]) for r in iter_records(ROOT, "rank-certificates")]
+        for part, filename in [(counts[:73286], "baseline"), (counts[73286:], "additions")]:
+            payload = "".join(str(n) + "\n" for n in part).encode("ascii")
+            self.assertEqual(hashlib.sha256(payload).hexdigest(), reference["ray_rank_sha256"][filename])
+
+    def test_rotation_rejects_bad_side(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import verify_through11 as proof
+        i, direction, minus, plus = proof.read("rotations")[0]
+        self.assertEqual(i, 1360)
+        # Primitive target from row 1360 of the independently sorted sweep.
+        h = [-60, 0, -39, 0, 0, -29, 0, -9, 0, 0, -70, 0, -50, 148, 0, 0, -10,
+             0, 0, 0, 0, 0, 0, 0, 0, -10, 0, 0, 0, 0, 0, 0, 0, 0,
+             0, 0, 0, 0, 0, -20, 0, 0, -30, 0, 0, 0, 0, 0, -70, 0, 140]
+        proof.rotation(h, direction, minus, plus)
+        bad = copy.deepcopy(plus)
+        bad[3][0] += 1
+        with self.assertRaises(ValueError):
+            proof.rotation(h, direction, minus, bad)
 
     def test_all_families_maps(self):
         for f in self.samples:

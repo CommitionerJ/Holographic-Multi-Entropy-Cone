@@ -61,6 +61,17 @@ class RayTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify_map(seed["normal"], seed["certificate"], balanced=False)
 
+    def test_new_auxiliary_seed(self):
+        seeds = list(iter_records(ROOT, "ray-hmeis"))
+        self.assertEqual(sum(s["kind"] == "HMEC5" for s in seeds), 325)
+        ray = next(r for r in iter_records(ROOT, "rays") if any(
+            seeds[t//120]["kind"] == "HMEC5" for t in r["hmeis"]))
+        self.assertGreaterEqual(ray["graph_record"], 13709)
+        expanded = expand_ray(ROOT, ray)
+        for s in expanded["supports"]:
+            verify_map(s["normal"], s["certificate"], balanced=False)
+        self.assertEqual(modular_rank([s["normal"] for s in expanded["supports"]], 1000033), 50)
+
     def test_graph_reference(self):
         link = next(l for l in iter_records(ROOT, "graph-ray-links") if l["permutation"] != 0)
         g = next(g for g in iter_records(ROOT, "graphs") if g["id"] == link["id"])
