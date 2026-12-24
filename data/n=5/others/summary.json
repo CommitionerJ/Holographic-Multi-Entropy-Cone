@@ -1,8 +1,18 @@
 {
   "family": "others",
-  "source_accepted_orbits": 6835,
-  "portable_rank50_certificates": 6835,
+  "source_accepted_orbits": 8477,
+  "portable_rank50_certificates": 8477,
   "historical_theorems_not_replayed": 0,
   "completeness_claimed": false,
-  "first_global_record": 54508
+  "first_global_record": 54508,
+  "global_ranges_inclusive": [
+    [
+      54508,
+      61342
+    ],
+    [
+      124907,
+      126548
+    ]
+  ]
 }

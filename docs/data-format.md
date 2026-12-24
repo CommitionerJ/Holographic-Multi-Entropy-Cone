@@ -27,8 +27,10 @@ IDs bind the given terminal frame, and historical IDs remain searchable aliases.
 partition (order 12 for type32 and 8 for type221).
 The corresponding order for type1112 is 12. `others` has no fixed second partition.
 `evidence_status` is `PORTABLE_RANK50_CERTIFICATE` for every current record.
-Type1112 spans two global ranges (50,364-54,507 and 61,343-73,667 inclusive);
-all other original records keep their global offsets too. Read `first_record`
+The optional `bell_balanced` flag defaults to true. The five records with
+nonzero Bell responses explicitly set it to false. Type1112 spans two global
+ranges (50,364-54,507 and 61,343-124,906 inclusive); others spans 54,508-61,342
+and 124,907-126,548. All previous records keep their offsets. Read `first_record`
 per shard. Family-local file suffixes are not global row numbers.
 
 `map_record` and `rank_record` are zero-based record numbers in the corresponding
@@ -71,15 +73,15 @@ They are in the **same terminal frame as the facet normal**:
 
 Family `graph-realizations.json` files list distinct `ray_instances` and
 `fallback_graphs` as **unsigned row numbers** in their respective tables.
-In v0.3.0 the shared graph table contains the 5,235 linked models followed
-by the 226 fallback models. The signed reference rule above remains unchanged.
-All bases were reselected; graph and link offsets are local to this release.
-Facet and ray record numbers from v0.2.0 remain stable. Do not join rank
+In v0.4.0 the shared graph table contains 6,676 linked models followed by
+208 fallback models. The signed reference rule above remains unchanged.
+Graph and link offsets are local to this release.
+Facet and ray record numbers from v0.3.0 remain stable. Do not join rank
 rows to a different release's link table or determinant receipts.
 Use [WitnessIndex](../src/hmec/witnesses.py) or `show --certificates` for
 the expanded v1 ID fields `saturated_graph_ids` and `outside_graph_id`.
 Use `show --original-graphs` for the exact models in the current graph
-table, or the v0.2.0 tag for the former bases. The older optional fields
+table, or the v0.3.0 tag for the former bases. The older optional fields
 describing submitted minors, slacks and basis sources do not apply to the
 reselected witnesses; use the current rank receipt instead.
 

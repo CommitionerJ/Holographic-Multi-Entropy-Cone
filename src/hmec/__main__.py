@@ -25,6 +25,8 @@ def main():
     listing = sub.add_parser("list")
     listing.add_argument("--family", choices=("single_Q_702", "type32", "type221", "type1112", "others"))
     listing.add_argument("--limit", type=int, default=20)
+    listing.add_argument("--bell-balance", choices=("balanced", "unbalanced"),
+                         help="filter by zero or nonzero response to the ten Bell pairs")
     rhs = listing.add_mutually_exclusive_group()
     rhs.add_argument("--rhs-max", type=int, help="maximum number of distinct negative coordinates")
     rhs.add_argument("--rhs-exact", type=int, help="exact number of distinct negative coordinates")
@@ -52,6 +54,8 @@ def main():
         count = 0
         for facet in iter_records(args.root, "facets"):
             if args.family and facet["family"] != args.family:
+                continue
+            if args.bell_balance and facet.get("bell_balanced", True) != (args.bell_balance == "balanced"):
                 continue
             terms = sum(x < 0 for x in facet["normal"])
             if args.rhs_max is not None and terms > args.rhs_max:

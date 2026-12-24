@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "compared_facets": 126549,
+  "mixed_bases": 908,
+  "ray_orbits": 28471,
+  "permutations": 120,
+  "slack_bound": 8781954,
+  "integer_kernel_bound": 52784466,
+  "ray_slots": 6326052,
+  "ray_rank_sha256": {
+    "baseline": "49727f2934004f21f45469b05d18996dfe84dfdf1a501c315d20a2ffadbf298a",
+    "additions": "083abb644c1232c7f2f7eb41d399280ab321ee4c65094e4d3e5d4164b0633e6b"
+  },
+  "input_index_sha256": {
+    "facets": "4408684511b8f694552e90d1acee22e49e33e3885a36da0f3e0cc246ceb30c12",
+    "rays": "2914f9d5e801fb59305081868bc751616ef0c1b68303dbce07375ebc34ed7440",
+    "graphs": "00b34f3f99f7bac4ed260abc4ae72f0716fae23b08b48becb2b8b4b298af5df0",
+    "graph-ray-links": "80afbe40ce306b4b9739ab6c623f9967785c50e690da83b8d0a9e3d4354c1249",
+    "rank-certificates": "b366e7fb19159ded4e9f3bc0506f381bfe190c0bae3ba7bc045c541016b54854"
+  },
+  "checker_sha256": "101bfc0de9658daf6cc295d70f243be0162fd4c49bf8531cb19428d3e2406e9d",
+  "meaning": "For each mixed basis, every tight catalogued ray is in the span of its selected rays. All-ray bases already have rank 50 by the rank receipt. Counts hashed as decimal lines."
+}

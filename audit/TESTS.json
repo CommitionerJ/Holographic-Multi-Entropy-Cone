@@ -1,8 +1,8 @@
 {
   "exit_code": 0,
   "status": "PASS",
-  "seconds": 2.5365135418251157,
-  "test_code_sha256": "baedc5920edd99c7a52976b721300973eb5ee795badcc67eb478932510d7e212",
-  "ray_test_code_sha256": "841ab18fb2d77fee8bc3b34f01a349dbb3035387a1e641db045c8b39f947d0e9",
-  "log_sha256": "5daf5052c05493229512d410ab51323e713cc04c9346ce4825a69188b2395ab0"
+  "seconds": 6.555006624665111,
+  "test_code_sha256": "3bdb3fe18eba5acd7db71577fb946be9e9e639d94a33c8d9597b0a66fc6576db",
+  "ray_test_code_sha256": "05475c917cae1c92d30443fb3d7664ee9f1d976c9fe464c314a46d02ed113d85",
+  "log_sha256": "f35cc16de19a9161df8adcc97ff2c5167cc9c0f7fd7757512f2b6ad08e4957c2"
 }

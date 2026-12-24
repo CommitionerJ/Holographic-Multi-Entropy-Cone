@@ -1,18 +1,18 @@
 {
-  "total_source_accepted_orbits": 73668,
+  "total_source_accepted_orbits": 126549,
   "family_counts": {
     "single_Q_702": 702,
     "type32": 23,
     "type221": 49639,
-    "type1112": 16469,
-    "others": 6835
+    "type1112": 67708,
+    "others": 8477
   },
   "portable_rank50_certificates": {
     "single_Q_702": 702,
     "type32": 23,
     "type221": 49639,
-    "type1112": 16469,
-    "others": 6835
+    "type1112": 67708,
+    "others": 8477
   },
   "historical_theorems_not_replayed": {
     "single_Q_702": 0,
@@ -21,12 +21,12 @@
     "type1112": 0,
     "others": 0
   },
-  "unique_graphs": 5461,
+  "unique_graphs": 6884,
   "new_families_complete": false,
   "extreme_ray_catalogue_included": true,
   "extreme_rays": {
-    "orbits": 27892,
-    "labeled": 3215223,
+    "orbits": 28471,
+    "labeled": 3283623,
     "by_source": {
       "both": 5473,
       "F385_only": 788,
@@ -34,13 +34,14 @@
       "facet_pool": 33,
       "corner_search_2026_12": 12926,
       "graph_cut_audit": 842,
-      "HMEC5_cut_search": 415
+      "HMEC5_cut_search": 415,
+      "last_rays_2026_12": 579
     },
     "by_model": {
       "bell": 1,
       "simple_tree": 317,
-      "non_simple_tree": 22780,
-      "bulk_cycle": 4794
+      "non_simple_tree": 22922,
+      "bulk_cycle": 5231
     },
     "simple_tree_crosswalk": {
       "T52": 230,
@@ -48,8 +49,8 @@
     },
     "loop_crosswalk": 101,
     "star_crosswalk": 52,
-    "hmei_seeds": 1957,
-    "facet_graph_links": 5235,
+    "hmei_seeds": 2391,
+    "facet_graph_links": 6676,
     "complete": false
   },
   "rank_reference_encoding": "hmec-ray-first-v2",
@@ -66,9 +67,16 @@
     "proof": "type1112/through-11/PROOF.md"
   },
   "saturated_ray_counts": {
-    "47": 7,
-    "48": 50,
-    "49": 1090,
-    "50": 72521
-  }
+    "41": 1,
+    "42": 1,
+    "43": 3,
+    "44": 9,
+    "45": 6,
+    "46": 53,
+    "47": 52,
+    "48": 125,
+    "49": 658,
+    "50": 125641
+  },
+  "bell_balanced_orbits": 126544
 }

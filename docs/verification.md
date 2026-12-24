@@ -28,13 +28,20 @@ Use `--stage maps`,
 must not be advertised as a PASS of all layers. Output includes input hashes,
 code hashes, interpreter/compiler details, measured elapsed time, and failures.
 
-The full replay covers 73,668 maps and as many rank-50 certificates.
-All bases have been reselected. The v0.2.0 prefix and submitted-minor
-comparisons refer to the former bases; use that tag for historical replay.
+The full replay covers 126,549 maps and as many rank-50 certificates.
+It checks Bell balance for 126,544 records. For the five flagged records it
+checks the precise nonzero Bell responses against their content IDs. The
+map and rank requirements are identical for all records.
 Current checks bind the 275 archival normals and IDs, recompute all new
 minors and positive outside slacks, and verify the entire ray-use histogram.
-The full replay also verifies 27,892 extreme-ray orbits. A PASS does not
+The full replay also verifies 28,471 extreme-ray orbits. A PASS does not
 imply either unrestricted catalogue is complete.
+
+Run `python3 scripts/check_v04_reuse.py` to check that the 908 mixed
+bases use the maximum number of independent tight rays available in
+this catalogue. The scan uses exactly representable integer slacks
+with an absolute-sum bound below 2^53, followed by integer nullspace
+tests; no tolerance is used. See [ray reuse](extreme-rays.md#facet-graph-reuse).
 
 Integer costs are bounded before NumPy operations to avoid overflow. Native
 saturation uses 128-bit integers and modular products use bounded 64-bit values.

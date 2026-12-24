@@ -1,13 +1,16 @@
 test_all_families_maps (test_certificates.DatabaseTests.test_all_families_maps) ... ok
 test_bad_mass_rejected (test_certificates.DatabaseTests.test_bad_mass_rejected) ... ok
 test_bad_pin_rejected (test_certificates.DatabaseTests.test_bad_pin_rejected) ... ok
+test_bell_exceptions_require_exact_response_and_map (test_certificates.DatabaseTests.test_bell_exceptions_require_exact_response_and_map) ... ok
 test_changed_normal_rejected (test_certificates.DatabaseTests.test_changed_normal_rejected) ... ok
+test_cli_bell_filter (test_certificates.DatabaseTests.test_cli_bell_filter) ... ok
 test_cli_eleven (test_certificates.DatabaseTests.test_cli_eleven) ... ok
 test_eleven_term_extension (test_certificates.DatabaseTests.test_eleven_term_extension) ... ok
 test_five_parallel_families (test_certificates.DatabaseTests.test_five_parallel_families) ... ok
 test_full_rank_reference (test_certificates.DatabaseTests.test_full_rank_reference) ... ok
 test_invalid_or_bypassed_ray_reference (test_certificates.DatabaseTests.test_invalid_or_bypassed_ray_reference) ... ok
 test_missing_domain_point_rejected (test_certificates.DatabaseTests.test_missing_domain_point_rejected) ... ok
+test_mixed_graph_expansion (test_certificates.DatabaseTests.test_mixed_graph_expansion) ... ok
 test_native_rejects_dependent_witnesses (test_certificates.DatabaseTests.test_native_rejects_dependent_witnesses) ... ok
 test_old_offsets_and_new_shards (test_certificates.DatabaseTests.test_old_offsets_and_new_shards) ... ok
 test_ray_use_per_facet (test_certificates.DatabaseTests.test_ray_use_per_facet) ... ok
@@ -15,6 +18,7 @@ test_repaired_certificate (test_certificates.DatabaseTests.test_repaired_certifi
 test_rotation_rejects_bad_side (test_certificates.DatabaseTests.test_rotation_rejects_bad_side) ... ok
 test_shared_graph_references_resolve (test_certificates.DatabaseTests.test_shared_graph_references_resolve) ... ok
 test_through_ten_census (test_certificates.DatabaseTests.test_through_ten_census) ... ok
+test_twelve_term_catalogue (test_certificates.DatabaseTests.test_twelve_term_catalogue) ... ok
 test_bell_rank (test_certificates.ExactCoreTests.test_bell_rank) ... ok
 test_budget_is_not_a_value (test_certificates.ExactCoreTests.test_budget_is_not_a_value) ... ok
 test_dependent_rows (test_certificates.ExactCoreTests.test_dependent_rows) ... ok
@@ -35,6 +39,6 @@ test_relabeling_direction_and_scale (test_rays.RayTests.test_relabeling_directio
 test_zero_and_bad_code (test_rays.RayTests.test_zero_and_bad_code) ... ok
 
 ----------------------------------------------------------------------
-Ran 35 tests in 2.471s
+Ran 39 tests in 6.483s
 
 OK

@@ -3,7 +3,7 @@ message: "When citing or using this database, please consider also citing Xin-Xi
 type: dataset
 license: MIT
 title: "Holographic Multi-Entropy Cone Database"
-version: "0.3.0"
+version: "0.4.0"
 authors:
   - family-names: Ju
     given-names: Xin-Xiang
@@ -15,7 +15,7 @@ keywords:
   - multicontraction maps
   - graph realizations
   - computational certificates
-abstract: "Five-label holographic multi-entropy cone: 73,668 facet orbits and 27,892 certified extreme-ray orbits. Includes exact rank witnesses, multicontraction maps and a replayable completeness proof for Bell-balanced type1112 facets with at most eleven distinct RHS terms. Neither unrestricted catalogue is exhaustive."
+abstract: "Five-label holographic multi-entropy cone: 126,549 certified facet orbits and 28,471 certified extreme-ray orbits. Includes exact rank witnesses, multicontraction maps and a replayable completeness proof for Bell-balanced type1112 facets with at most eleven distinct RHS terms. Counts for the full cone are lower bounds."
 references:
   - type: article
     title: "The Holographic Multi-Entropy Cone"

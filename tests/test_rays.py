@@ -63,7 +63,7 @@ class RayTests(unittest.TestCase):
 
     def test_new_auxiliary_seed(self):
         seeds = list(iter_records(ROOT, "ray-hmeis"))
-        self.assertEqual(sum(s["kind"] == "HMEC5" for s in seeds), 325)
+        self.assertEqual(sum(s["kind"] == "HMEC5" for s in seeds), 707)
         ray = next(r for r in iter_records(ROOT, "rays") if any(
             seeds[t//120]["kind"] == "HMEC5" for t in r["hmeis"]))
         self.assertGreaterEqual(ray["graph_record"], 13709)

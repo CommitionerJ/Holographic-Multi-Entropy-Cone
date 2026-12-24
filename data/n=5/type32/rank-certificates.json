@@ -6,9 +6,9 @@
       "path": "rank-certificates-shards/0000.jsonl.gz",
       "first_record": 702,
       "records": 23,
-      "bytes": 1388,
-      "sha256": "e0a87a97f0fd7fafd09aa50805f7d3449abeb63b2ca647efd5fff4d016b1aa0f",
-      "uncompressed_sha256": "3c097176c01e9f5f534ad38a2f1c5424a041f38358f140140cda9c6098403838"
+      "bytes": 1387,
+      "sha256": "ce379916201d3e602046bf9fa3ba1fec1db07b459821b126b22b3762cc1c1bb5",
+      "uncompressed_sha256": "3325dab77918d9ccd7c38eca00eb8306522a6f677ec3f231647d628df6bed7b9"
     }
   ],
   "reference_encoding": "hmec-ray-first-v2"

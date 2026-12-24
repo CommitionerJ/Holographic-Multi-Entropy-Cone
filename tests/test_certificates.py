@@ -96,7 +96,8 @@ class DatabaseTests(unittest.TestCase):
     def test_old_offsets_and_new_shards(self):
         for i, family in [(50364, "type1112"), (54507, "type1112"), (54508, "others"),
                           (61342, "others"), (61343, "type1112"), (73285, "type1112"),
-                          (73286, "type1112"), (73667, "type1112")]:
+                          (73286, "type1112"), (73667, "type1112"), (73668, "type1112"),
+                          (124906, "type1112"), (124907, "others"), (126548, "others")]:
             f = get_record(ROOT, "facets", i)
             self.assertEqual(f["number"], i)
             self.assertEqual(f["family"], family)
@@ -138,7 +139,7 @@ class DatabaseTests(unittest.TestCase):
         self.assertEqual(len(rows), 1551)
         self.assertEqual(sum(f["S5_orbit_size"] for f in rows), 181050)
         self.assertEqual([f["number"] for f in rows if f["number"] >= 73286], list(range(73286, 73668)))
-        for i, expected in [(73286, 50), (73377, 49)]:
+        for i, expected in [(73286, 50), (73377, 50)]:
             f = get_record(ROOT, "facets", i)
             r = get_record(ROOT, "rank-certificates", i)
             self.assertEqual(sum(t >= 0 for t in r["saturated_refs"]), expected)
@@ -158,11 +159,63 @@ class DatabaseTests(unittest.TestCase):
 
     def test_ray_use_per_facet(self):
         # Independent saturation-span scan, in original and appended facet order.
-        reference = json.loads((ROOT / "audit/V03_CROSSCHECK.json").read_text())
+        reference = json.loads((ROOT / "audit/V04_CROSSCHECK.json").read_text())
         counts = [sum(t >= 0 for t in r["saturated_refs"]) for r in iter_records(ROOT, "rank-certificates")]
-        for part, filename in [(counts[:73286], "baseline"), (counts[73286:], "additions")]:
+        self.assertEqual(counts[:73668], [50]*73668)
+        self.assertEqual(counts.count(50), 125641)
+        self.assertEqual(sum(counts), 6326052)
+        for part, filename in [(counts[:73668], "baseline"), (counts[73668:], "additions")]:
             payload = "".join(str(n) + "\n" for n in part).encode("ascii")
             self.assertEqual(hashlib.sha256(payload).hexdigest(), reference["ray_rank_sha256"][filename])
+
+    def test_bell_exceptions_require_exact_response_and_map(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from verify_database import verify_facet_map
+        bells = [[int(p[i]!=p[j]) for p in PARTITIONS] for i,j in itertools.combinations(range(5),2)]
+        rows = [f for f in iter_records(ROOT, "others/facets") if not f.get("bell_balanced", True)]
+        self.assertEqual(len(rows), 5)
+        for f in rows:
+            cert = get_record(ROOT, "maps", f["number"])
+            with self.assertRaisesRegex(ValueError, "Bell balance"):
+                verify_map(f["normal"], cert)
+            verify_facet_map(f, cert, bells)
+            with self.assertRaisesRegex(ValueError, "Bell flag"):
+                verify_facet_map(dict(f, id="not-registered"), cert, bells)
+            with self.assertRaisesRegex(ValueError, "Bell response"):
+                verify_facet_map(dict(f, normal=[0]*51), cert, bells)
+            cert["domain"].pop()
+            with self.assertRaisesRegex(ValueError, "full product"):
+                verify_facet_map(f, cert, bells)
+
+    def test_twelve_term_catalogue(self):
+        rows = [f for f in iter_records(ROOT,"type1112/facets") if sum(x<0 for x in f["normal"])==12]
+        self.assertEqual(len(rows), 5511)
+        self.assertEqual(sum(f["number"] >= 73668 for f in rows), 3133)
+        self.assertEqual(sum(f["S5_orbit_size"] for f in rows), 650910)
+        cat = json.loads((ROOT / "data/n=5/catalogue.json").read_text())
+        self.assertEqual(cat["type1112_complete_subclass"]["max_distinct_rhs_terms"], 11)
+
+    def test_cli_bell_filter(self):
+        result = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/hmec.py"), "list",
+                                 "--bell-balance", "unbalanced"], check=True, capture_output=True, text=True)
+        ids = [line.split()[0] for line in result.stdout.splitlines()]
+        self.assertEqual(ids, json.loads((ROOT / "audit/V04_IMPORT.json").read_text())["non_bell_balanced"])
+
+    def test_mixed_graph_expansion(self):
+        f = get_record(ROOT, "facets", 126484)
+        rank = get_record(ROOT, "rank-certificates", f["rank_record"])
+        expanded = self.index.expand(rank)
+        self.assertEqual(len(expanded["graphs"]), 51)
+        self.assertEqual(len(expanded["graph_ray_links"]), 42)  # 41 tight plus one outside
+        rows = []
+        for g in expanded["graphs"]:
+            v = [exact_cut(g, p) for p in PARTITIONS]
+            self.assertEqual(v, [x*g["edge_weight_denominator"] for x in g["vector_numerators"]])
+            rows.append(v)
+        slacks = [sum(a*b for a,b in zip(f["normal"], v)) for v in rows]
+        self.assertEqual(slacks[:50], [0]*50)
+        self.assertGreater(slacks[50], 0)
+        self.assertEqual(modular_rank(rows, 1000033), 51)
 
     def test_rotation_rejects_bad_side(self):
         sys.path.insert(0, str(ROOT / "scripts"))

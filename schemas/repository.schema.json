@@ -25,7 +25,7 @@
         "vector": {"$ref": "#/$defs/vector", "items": {"type": "integer", "minimum": 0}},
         "orbit_size": {"type": "integer", "minimum": 1, "maximum": 120},
         "source": {"enum": ["both", "F385_only", "F702_only", "facet_pool", "star_pool",
-                            "corner_search_2026_12", "graph_cut_audit", "HMEC5_cut_search"]},
+                            "corner_search_2026_12", "graph_cut_audit", "HMEC5_cut_search", "last_rays_2026_12"]},
         "model": {"enum": ["bell", "simple_tree", "non_simple_tree", "bulk_cycle", "forest", "general"]},
         "graph_record": {"type": "integer", "minimum": 0},
         "hmeis": {"type": "array", "minItems": 50, "maxItems": 50, "uniqueItems": true,
@@ -77,6 +77,7 @@
       "properties": {
         "id": {"type": "string", "pattern": "^HMEC5-"},
         "family": {"enum": ["single_Q_702", "type32", "type221", "type1112", "others"]},
+        "bell_balanced": {"type": "boolean", "default": true},
         "evidence_status": {"enum": ["PORTABLE_RANK50_CERTIFICATE"]},
         "normal": {"$ref": "#/$defs/vector"},
         "latex": {"type": "string"},

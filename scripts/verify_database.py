@@ -22,6 +22,24 @@ from verify_through10 import verify_through10
 from hmec.rays import APPLY
 from hmec.witnesses import ENCODING, WitnessIndex
 
+# Nonzero responses in AB, AC, AD, AE, BC, BD, BE, CD, CE, DE order.
+NONZERO_BELL = {
+    "HMEC5-others-72d7315a533068979b653742": (0,1,1,0,0,0,0,0,0,0),
+    "HMEC5-others-9726d7576306fb6b35269844": (1,0,0,0,0,0,0,0,0,0),
+    "HMEC5-others-0f4e2c763fd4a7723886cdec": (0,0,0,0,2,0,0,0,0,0),
+    "HMEC5-others-7befd540dfb71515f2a5f81b": (0,0,0,0,2,0,0,0,0,0),
+    "HMEC5-others-a5c85f56e398e88c6041e18b": (0,0,2,0,0,0,0,0,0,0),
+}
+
+
+def verify_facet_map(facet, certificate, bells):
+    expected = NONZERO_BELL.get(facet["id"])
+    require(facet.get("bell_balanced", True) is (expected is None), "Bell flag mismatch")
+    if expected is not None:
+        response = tuple(sum(a*b for a,b in zip(facet["normal"], row)) for row in bells)
+        require(response == expected, "Bell response mismatch")
+    return verify_map(facet["normal"], certificate, balanced=expected is None)
+
 
 def verify_family_files(catalogue):
     base = ROOT / "data/n=5"
@@ -102,8 +120,10 @@ def main():
                 {k: v for k, v in catalogue["portable_rank50_certificates"].items() if v}, "portable census")
         require(historical_count == sum(catalogue["historical_theorems_not_replayed"].values()) == 0,
                 "partial certificates are not accepted in v2")
-        require(counts["type1112"] == 16469 and counts["others"] == 6835 and
-                sum(f["S5_orbit_size"] for f in facets) == 8615219, "additional families")
+        require(counts["type1112"] == 67708 and counts["others"] == 8477 and
+                sum(f["S5_orbit_size"] for f in facets) == 14900831, "additional families")
+        require({f["id"] for f in facets if not f.get("bell_balanced", True)} == NONZERO_BELL.keys()
+                and catalogue["bell_balanced_orbits"] == len(facets)-len(NONZERO_BELL), "Bell census")
         report["facethood_scope"] = {"source_accepted_records": len(facets), "portable_rank50_certificates": len(portable),
             "historical_theorems_not_replayed": historical_count, "all_catalogued_facethood_replayed": False}
         seen = set()
@@ -159,19 +179,32 @@ def main():
         migration = audit / "V03_IMPORT.json"
         report["v03_import_sha256"] = file_hash(migration)
         delta = read_json(migration)
-        require(delta["saturated_ray_counts"] == catalogue["saturated_ray_counts"] ==
+        require(delta["saturated_ray_counts"] ==
                 {"47":7, "48":50, "49":1090, "50":72521} and delta["added_facets"] == 382 and
-                delta["added_rays"] == 14183 and catalogue["extreme_rays"]["orbits"] == 27892 and
+                delta["added_rays"] == 14183 and
                 delta["importer_sha256"] == file_hash(ROOT / "scripts/integrate_v03.py"), "v0.3 delta")
+        current = audit / "V04_IMPORT.json"
+        report["v04_import_sha256"] = file_hash(current)
+        delta = read_json(current)
+        require(delta["baseline"] == "v0.3.0" and delta["added_facets"] == 52881 and
+                delta["new_discoveries"] == 52874 and delta["old_bases_completed"] == 1147 and
+                delta["first_new_facet"] == 73668 and delta["first_new_ray"] == 27892 and
+                delta["added_rays"] == 579 and catalogue["extreme_rays"]["orbits"] == 28471 and
+                delta["crosswalk_facets"] == [f["id"] for f in facets[-7:]] and
+                set(delta["non_bell_balanced"]) == NONZERO_BELL.keys() and
+                delta["saturated_ray_counts"] == catalogue["saturated_ray_counts"] and
+                delta["importer_sha256"] == file_hash(ROOT / "scripts/integrate_v04.py"), "v0.4 delta")
         if through10 or args.stage == "maps":
             pairs, checked = 0, 0
             for facet, certificate in itertools.zip_longest(facets, iter_records(ROOT, "maps")):
                 require(facet is not None and certificate is not None and facet["id"] == certificate["id"], "map binding/count")
-                pairs += verify_map(facet["normal"], certificate)
+                pairs += verify_facet_map(facet, certificate, bells)
                 checked += 1
                 if checked % 10000 == 0:
                     print(f"Maps: {checked}; all product-space pairs checked", flush=True)
-            report["maps"] = {"passed": checked, "pair_checks": pairs}
+            report["maps"] = {"passed": checked, "pair_checks": pairs,
+                              "bell_balanced": checked-len(NONZERO_BELL),
+                              "nonzero_bell_responses": NONZERO_BELL}
         if through10 or args.stage in ("graphs", "ranks", "rays"):
             witnesses = WitnessIndex(ROOT)
             graph_list = witnesses.graphs
@@ -226,6 +259,7 @@ def main():
                         repaired.add(f["id"])
                     require(outside >= 0 and ids == sorted(ids, key=lambda j:j < 0), "ray-first order")
                     distribution[str(sum(j >= 0 for j in ids))] += 1
+                    require(f["number"] >= 73668 or min(ids) >= 0, "old facet needs a fallback")
                     require(len(ids) == len(set(ids)) == 50 and c["required_rank"] == 50 and c["rank_prime"] == 1000003, "rank witness count/prime")
                     output.write(f["id"] + " " + " ".join(map(str, f["normal"])) + " "
                                  + " ".join(str(offsets[g]) for g in ids) + " "

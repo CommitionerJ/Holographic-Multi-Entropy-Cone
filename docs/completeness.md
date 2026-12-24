@@ -59,7 +59,7 @@ with positive slack establishes the extra ambient dimension. These finite
 certificates recheck **individual facethood**, independently of the completeness
 claim. They do not, by themselves, exclude undiscovered facets of other types.
 
-The 16,469 type1112 and 6,835 other records also have complete portable proofs.
+The 67,708 type1112 and 8,477 other records also have complete portable proofs.
 The [bounded type1112 theorem](type1112-proof.md) proves completeness for at
 most eleven distinct RHS terms, with 1,922 orbits. It does not cover longer
 inequalities. There is no completeness claim for the others collection.

@@ -1,6 +1,6 @@
 {
   "format": "hmec-jsonl-gzip-v1",
-  "records": 27892,
+  "records": 28471,
   "shards": [
     {
       "path": "rays-shards/0000.jsonl.gz",
@@ -233,6 +233,14 @@
       "bytes": 21371,
       "sha256": "1af0c34cb7cc94e70873c50c32996f494e6da6e72baf15fff446c7bf1decafa3",
       "uncompressed_sha256": "dd164dd4641fab94eb6f33374b3f80ff941c0d9158901a913265a0df9be86568"
+    },
+    {
+      "path": "rays-shards/0029.jsonl.gz",
+      "first_record": 27892,
+      "records": 579,
+      "bytes": 71371,
+      "sha256": "e9d2eece5a1b990d56933bf52b01687a88ade31bfc481d54d252751aba0e3ef9",
+      "uncompressed_sha256": "92d85af4635d6346ced5d789723bcdbd84f07fbb8c1c39f749cc1d6b5b91b7d9"
     }
   ]
 }

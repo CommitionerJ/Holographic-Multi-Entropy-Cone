@@ -1,6 +1,7 @@
 # others
 
-6,835 source-accepted orbit representatives. 6,835 have portable rank-50 graph certificates; 0 retain historical theorem proofs not independently replayed in this export.
+8,477 certified facet orbits, including 8,472 Bell-balanced and five with
+nonzero Bell responses. All have portable rank-50 graph certificates.
 
 Files: `facets.json` (normals and LaTeX), `maps.json` (full-product multicontraction maps), `rank-certificates.json` (graph bindings), `graph-realizations.json` (shared explicit graph models), and `expressions.tex`. Index offsets use global record numbers.
 

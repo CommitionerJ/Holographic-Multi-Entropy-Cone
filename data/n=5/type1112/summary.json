@@ -1,7 +1,7 @@
 {
   "family": "type1112",
-  "source_accepted_orbits": 16469,
-  "portable_rank50_certificates": 16469,
+  "source_accepted_orbits": 67708,
+  "portable_rank50_certificates": 67708,
   "historical_theorems_not_replayed": 0,
   "completeness_claimed": false,
   "first_global_record": 50364,
@@ -24,7 +24,7 @@
     ],
     [
       61343,
-      73667
+      124906
     ]
   ]
 }

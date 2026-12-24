@@ -7,24 +7,27 @@ Maintainer: Xin-Xiang Ju
 ## Overview
 
 For five boundary labels including the purifier, this database contains
-**73,668 certified facet orbits** and **27,892 certified extreme-ray orbits**.
+**126,549 certified facet orbits** and **28,471 certified extreme-ray orbits**.
+Version 0.4.0 adds 52,874 new facet orbits, seven previously known orbits
+not in v0.3.0, and 579 extreme-ray orbits.
 The [bounded classification](data/n=5/type1112/through-11/PROOF.md) proves
 that exactly **1,922 Bell-balanced type1112 facet orbits** have at most
-eleven distinct RHS terms. See the [v0.3.0 changes](docs/release-v0.3.0.md)
+eleven distinct RHS terms. See the [v0.4.0 changes](docs/release-v0.4.0.md)
 and [rank reference format](docs/data-format.md#graphs-and-ranks).
 
 ## Extreme Rays
 
-The [ray catalogue](data/n=5/rays.json) contains **27,892 certified orbits**
-(3,215,223 labeled rays). Each has one [graph](data/n=5/ray-graphs.json) and
+The [ray catalogue](data/n=5/rays.json) contains **28,471 certified orbits**
+(3,283,623 labeled rays). Each has one [graph](data/n=5/ray-graphs.json) and
 50 linearly independent, globally valid HMEIs that vanish on the ray.
 The graph and dual proofs are checked in all 51 coordinates. This is a lower
 bound, **not** an enumeration of all extreme rays.
 
-The [graph-to-ray index](data/n=5/graph-ray-links.json) resolves 5,235 shared
-instances to 786 ray representatives with a permutation and positive scale.
-**72,521 facets use rays for all 50 tight witnesses.** The other 1,147
-use 47 to 49 rays and complete their bases with ordinary graphs.
+The [graph-to-ray index](data/n=5/graph-ray-links.json) resolves 6,676 shared
+instances to 1,071 ray representatives with a permutation and positive scale.
+**125,641 facets use rays for all 50 tight witnesses**, including every
+facet in v0.3.0. The other 908 use 41 to 49 independent rays and complete
+their bases with ordinary graphs.
 Every outside witness is a certified ray.
 See [Extreme Rays](docs/extreme-rays.md) for provenance, graph types, compressed
 proofs, and the precise scope of this reuse.
@@ -32,25 +35,30 @@ proofs, and the precise scope of this reuse.
 ## Facet Statistics
 
 Counts refer to primitive representatives modulo positive scale and S5.
-All 73,668 records have a verified validity map, 50 independent tight graphs
-and an outside graph. There are 8,615,219 labeled facets in the catalogue.
+All 126,549 records have a verified validity map, 50 independent tight graphs
+and an outside graph. There are 14,900,831 labeled facets in the catalogue.
 
 | Class | Facet orbits | Scope of completeness |
 | --- | ---: | --- |
 | [702 / Single-Q](data/n=5/single_Q_702) | 702 | Complete within this Bell-balanced class |
 | [32](data/n=5/type32) | 23 | Complete within this Bell-balanced class |
 | [221](data/n=5/type221) | 49,639 | Complete within this Bell-balanced class |
-| [1112](data/n=5/type1112) | 16,469 | Complete through eleven distinct RHS terms |
-| [Others](data/n=5/others) | 6,835 | Not established |
-| **Total** | **73,668** | **Not a complete enumeration of HMEC5** |
+| [1112](data/n=5/type1112) | 67,708 | Complete through eleven distinct RHS terms |
+| [Others](data/n=5/others) | 8,477 | Certified examples |
+| **Total** | **126,549** | **Lower bound for HMEC5** |
 
 The [type1112 proof](docs/type1112-proof.md) combines the previous 371 orbits
-through ten terms with **1,551 at exactly eleven**. Of those, 1,169 were
-already catalogued and **382 are new**. The count refers to distinct negative
-coordinates after cancellation, not the sum of coefficients.
+through ten terms with **1,551 at exactly eleven**. The catalogue also
+contains 5,511 certified examples with exactly twelve distinct RHS terms.
+Count distinct negative coordinates after cancellation, not the sum of coefficients.
 
-Ray references fill **3,682,189 of 3,683,400** tight slots (99.9671%).
-The remaining 1,211 slots reuse 226 explicit graph models.
+Of the facet orbits, 126,544 are Bell-balanced. Five in the
+[others collection](docs/additional-families.md#others) have nonzero Bell
+responses and are explicitly marked. They pass the same global validity
+and full-dimensional rank checks.
+
+Ray references fill **6,326,052 of 6,327,450** tight slots (99.9779%).
+The remaining 1,398 slots reuse 208 explicit graph models.
 
 **We prove completeness of the facet classifications in the first three specified
 families.** The classification, the construction of the facets, and the proofs of
@@ -100,6 +108,8 @@ From the repository directory, Python 3.11 or later is sufficient to read data:
 python3 scripts/hmec.py list --family type32 --limit 23
 python3 scripts/hmec.py list --family type1112 --rhs-max 11 --limit 1922
 python3 scripts/hmec.py list --family type1112 --rhs-exact 11 --limit 1551
+python3 scripts/hmec.py list --family type1112 --rhs-exact 12 --limit 5511
+python3 scripts/hmec.py list --bell-balance unbalanced
 python3 scripts/hmec.py list --family others --limit 10
 python3 scripts/hmec.py show 0119aa6f45742cc1a182 --certificates
 python3 scripts/hmec.py rays --model non_simple_tree --limit 5
@@ -111,7 +121,7 @@ python3 scripts/hmec.py stats
 The `show --certificates` output includes the inequality, its contraction map,
 rank witness references, and explicit graphs, preferring certified ray models.
 Use `--original-graphs` for the stored models of the current bases. The
-v0.2.0 tag retains the previous bases and graph indices. All LaTeX lists
+v0.3.0 tag retains the previous bases and graph indices. All LaTeX lists
 are also directly available in [data/n=5/expressions](data/n=5/expressions).
 The five family directories are parallel. Each contains normal, map, graph-reference,
 and rank indices plus an English README. Exact graph models are stored once in
@@ -130,7 +140,7 @@ integer min-sum elimination, with exhaustive reference checks on small graphs.
 The batch rank verifier needs a C++17 compiler (`clang++` or `g++`) and uses exact
 integer saturation and nonzero modular minors. There is no floating-point rank,
 MILP tolerance, or randomized acceptance criterion. See [Verification](docs/verification.md).
-Full replay checks 73,668 facet certificates, 27,892 extreme-ray certificates
+Full replay checks 126,549 facet certificates, 28,471 extreme-ray certificates
 and regenerates the bounded type1112 classification through eleven terms.
 It does not re-enumerate
 the three older complete families.

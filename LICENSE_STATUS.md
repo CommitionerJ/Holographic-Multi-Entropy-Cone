@@ -30,3 +30,10 @@ Third-party contributions retain their existing terms. The bounded proof
 uses an independent reconstruction of the eleven-term enumeration and
 its computational evidence. See [the new import receipt](audit/V03_IMPORT.json)
 and [proof](data/n=5/type1112/through-11/PROOF.md).
+
+## Additional contributions in v0.4.0
+
+Eli Root supplied the December 23 facet and extreme-ray certificates,
+including the seven previously listed facets and the updated table of
+ray witnesses. These contributions retain their existing terms.
+See the [import receipt](audit/V04_IMPORT.json).
