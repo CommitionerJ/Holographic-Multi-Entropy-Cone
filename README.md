@@ -4,6 +4,18 @@
 
 Maintainer: Xin-Xiang Ju
 
+## Contributing
+
+Community updates are welcome through **pull requests**, without direct write
+access to the database. New facet submissions must pass exact automated
+certificate verification and **Xin-Xiang Ju's required review** before merging.
+Read the [contribution guide](CONTRIBUTING.md),
+[submission format](docs/submission-format.md), and
+[credit and authorship policy](docs/credit-policy.md).
+The workflow preserves discovery and proof attribution, including Xin-Xiang Ju's
+702-facet results and existing contributions by Eli Root. Passing CI does not
+establish completeness or automatically grant paper coauthorship.
+
 ## Overview
 
 For five boundary labels including the purifier, this database contains
